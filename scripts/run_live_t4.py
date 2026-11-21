@@ -85,6 +85,16 @@ def parse_args():
     p.add_argument("--drag-prob", type=float, default=0.85)
     p.add_argument("--remove-prob", type=float, default=0.7)
     p.add_argument("--revenge-prob", type=float, default=0.75)
+    p.add_argument("--contracts-fixed", type=int, default=None)
+    p.add_argument("--drag-min", type=float, default=8.0)
+    p.add_argument("--drag-max", type=float, default=20.0)
+    p.add_argument("--cut-winner-prob", type=float, default=0.4)
+    p.add_argument("--cut-winner-min", type=float, default=1.5)
+    p.add_argument("--cut-winner-max", type=float, default=4.0)
+    p.add_argument("--panic-prob", type=float, default=0.5)
+    p.add_argument("--multi-drag", action="store_true")
+    p.add_argument("--max-trades-per-day", type=int, default=None)
+    p.add_argument("--slippage-ticks-per-side", type=float, default=0.0)
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
     return p.parse_args()
 
@@ -109,6 +119,16 @@ async def main():
         drag_prob=args.drag_prob,
         remove_prob=args.remove_prob,
         revenge_prob=args.revenge_prob,
+        contracts_fixed=args.contracts_fixed,
+        drag_min=args.drag_min,
+        drag_max=args.drag_max,
+        cut_winner_prob=args.cut_winner_prob,
+        cut_winner_min=args.cut_winner_min,
+        cut_winner_max=args.cut_winner_max,
+        panic_prob=args.panic_prob,
+        multi_drag=args.multi_drag,
+        max_trades_per_day=args.max_trades_per_day,
+        slippage_ticks_per_side=args.slippage_ticks_per_side,
     )
     bridge = LiveTraderBridge(client, agent, dry_run=dry_run)
     out_path = Path(args.actions_out)

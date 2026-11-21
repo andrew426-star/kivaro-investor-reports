@@ -1,0 +1,916 @@
+{
+  "test_optimized": {
+    "total_trades": 1548,
+    "total_pnl_net": -726990.2231280061,
+    "avg_trade_net_pnl": -469.63192708527527,
+    "win_rate": 80.49095607235142,
+    "total_wins": 1246,
+    "total_losses": 302,
+    "total_commission": 11610.0,
+    "total_slippage": 58050.0,
+    "max_drawdown": 740067.4792499879,
+    "starting_capital": 50000,
+    "ending_equity": -676990.2231280061,
+    "mistake_counts": {
+      "revenge": 158,
+      "cut_winner_short": 341,
+      "remove_stop": 13,
+      "panic": 276,
+      "drag_stop": 190
+    },
+    "exit_counts": {
+      "TARGET": 905,
+      "EARLY_EXIT": 341,
+      "PANIC": 276,
+      "STOP": 26
+    },
+    "session_counts": {
+      "night": 924,
+      "day": 624
+    },
+    "avg_win": 402.76465293200636,
+    "avg_loss": -4068.990002255916,
+    "largest_win": 839.784272423858,
+    "largest_loss": -10110.0,
+    "slippage_ticks_per_side": 1.0
+  },
+  "best_params": {
+    "entry_lookback": 4,
+    "drag_prob": 0.9,
+    "remove_prob": 0.8,
+    "revenge_prob": 0.8,
+    "cut_winner_prob": 0.3,
+    "cut_winner_min": 1.5,
+    "cut_winner_max": 3.5,
+    "panic_prob": 0.3,
+    "stop_min": 15,
+    "stop_max": 30,
+    "target_min": 5,
+    "target_max": 9,
+    "size2_prob": 0.5,
+    "drag_min": 15,
+    "drag_max": 30
+  },
+  "daily_pnl": [
+    {
+      "date": "2026-04-27",
+      "pnl_net": 566.8962979497155,
+      "trades": 9,
+      "commission": 70.0
+    },
+    {
+      "date": "2026-04-28",
+      "pnl_net": 2870.5236826018063,
+      "trades": 9,
+      "commission": 55.0
+    },
+    {
+      "date": "2026-04-29",
+      "pnl_net": -1325.7486351114949,
+      "trades": 5,
+      "commission": 25.0
+    },
+    {
+      "date": "2026-04-30",
+      "pnl_net": -9148.153774049788,
+      "trades": 18,
+      "commission": 140.0
+    },
+    {
+      "date": "2026-05-01",
+      "pnl_net": 340.0,
+      "trades": 1,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-05-04",
+      "pnl_net": 787.6777880903683,
+      "trades": 8,
+      "commission": 60.0
+    },
+    {
+      "date": "2026-05-05",
+      "pnl_net": -5507.3117917358195,
+      "trades": 6,
+      "commission": 35.0
+    },
+    {
+      "date": "2026-05-06",
+      "pnl_net": -2025.0662686555734,
+      "trades": 9,
+      "commission": 60.0
+    },
+    {
+      "date": "2026-05-07",
+      "pnl_net": -3950.464172553229,
+      "trades": 7,
+      "commission": 45.0
+    },
+    {
+      "date": "2026-05-08",
+      "pnl_net": -1082.9321437157796,
+      "trades": 6,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-05-10",
+      "pnl_net": 290.0,
+      "trades": 1,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-05-11",
+      "pnl_net": 3958.1333142529093,
+      "trades": 11,
+      "commission": 70.0
+    },
+    {
+      "date": "2026-05-12",
+      "pnl_net": -2718.0789492076474,
+      "trades": 14,
+      "commission": 105.0
+    },
+    {
+      "date": "2026-05-13",
+      "pnl_net": -2891.681580171062,
+      "trades": 11,
+      "commission": 85.0
+    },
+    {
+      "date": "2026-05-14",
+      "pnl_net": -1186.7182138638964,
+      "trades": 14,
+      "commission": 95.0
+    },
+    {
+      "date": "2026-05-15",
+      "pnl_net": -1228.2787186799487,
+      "trades": 20,
+      "commission": 160.0
+    },
+    {
+      "date": "2026-05-18",
+      "pnl_net": -11509.794131434128,
+      "trades": 12,
+      "commission": 90.0
+    },
+    {
+      "date": "2026-05-19",
+      "pnl_net": 1098.987640217365,
+      "trades": 16,
+      "commission": 125.0
+    },
+    {
+      "date": "2026-05-20",
+      "pnl_net": 1333.7354709876126,
+      "trades": 9,
+      "commission": 70.0
+    },
+    {
+      "date": "2026-05-21",
+      "pnl_net": -2763.5008026537525,
+      "trades": 15,
+      "commission": 110.0
+    },
+    {
+      "date": "2026-05-22",
+      "pnl_net": -1178.4605541601377,
+      "trades": 6,
+      "commission": 45.0
+    },
+    {
+      "date": "2026-05-24",
+      "pnl_net": -1949.6080360059204,
+      "trades": 2,
+      "commission": 15.0
+    },
+    {
+      "date": "2026-05-25",
+      "pnl_net": -8927.5,
+      "trades": 5,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-05-26",
+      "pnl_net": 3310.6948436587845,
+      "trades": 14,
+      "commission": 120.0
+    },
+    {
+      "date": "2026-05-28",
+      "pnl_net": 2040.0483519551562,
+      "trades": 7,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-06-01",
+      "pnl_net": -962.9186202364144,
+      "trades": 5,
+      "commission": 35.0
+    },
+    {
+      "date": "2026-06-02",
+      "pnl_net": 2517.829969618815,
+      "trades": 14,
+      "commission": 120.0
+    },
+    {
+      "date": "2026-06-03",
+      "pnl_net": 4332.191977072498,
+      "trades": 12,
+      "commission": 90.0
+    },
+    {
+      "date": "2026-06-04",
+      "pnl_net": -1345.5952760504806,
+      "trades": 10,
+      "commission": 60.0
+    },
+    {
+      "date": "2026-06-05",
+      "pnl_net": 3036.9947997910185,
+      "trades": 16,
+      "commission": 105.0
+    },
+    {
+      "date": "2026-06-07",
+      "pnl_net": -3310.0,
+      "trades": 1,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-06-08",
+      "pnl_net": -5992.745020012044,
+      "trades": 20,
+      "commission": 160.0
+    },
+    {
+      "date": "2026-06-09",
+      "pnl_net": 5723.134486678728,
+      "trades": 19,
+      "commission": 160.0
+    },
+    {
+      "date": "2026-06-10",
+      "pnl_net": -13373.143513577224,
+      "trades": 21,
+      "commission": 150.0
+    },
+    {
+      "date": "2026-06-11",
+      "pnl_net": -39646.44463157598,
+      "trades": 21,
+      "commission": 160.0
+    },
+    {
+      "date": "2026-06-12",
+      "pnl_net": -4889.53969455164,
+      "trades": 27,
+      "commission": 190.0
+    },
+    {
+      "date": "2026-06-14",
+      "pnl_net": -12506.686246447853,
+      "trades": 5,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-06-15",
+      "pnl_net": -45837.64903173967,
+      "trades": 21,
+      "commission": 170.0
+    },
+    {
+      "date": "2026-06-16",
+      "pnl_net": -88338.83904852049,
+      "trades": 26,
+      "commission": 200.0
+    },
+    {
+      "date": "2026-06-17",
+      "pnl_net": -68758.78176219609,
+      "trades": 27,
+      "commission": 195.0
+    },
+    {
+      "date": "2026-06-18",
+      "pnl_net": -23609.04914246653,
+      "trades": 16,
+      "commission": 125.0
+    },
+    {
+      "date": "2026-06-19",
+      "pnl_net": 1303.029130798559,
+      "trades": 4,
+      "commission": 30.0
+    },
+    {
+      "date": "2026-06-21",
+      "pnl_net": 57.5,
+      "trades": 1,
+      "commission": 5.0
+    },
+    {
+      "date": "2026-06-22",
+      "pnl_net": 264.4108253365266,
+      "trades": 10,
+      "commission": 90.0
+    },
+    {
+      "date": "2026-06-23",
+      "pnl_net": 3930.3091240111917,
+      "trades": 25,
+      "commission": 190.0
+    },
+    {
+      "date": "2026-06-24",
+      "pnl_net": -2242.028426802717,
+      "trades": 12,
+      "commission": 95.0
+    },
+    {
+      "date": "2026-06-25",
+      "pnl_net": -2464.832322718721,
+      "trades": 11,
+      "commission": 85.0
+    },
+    {
+      "date": "2026-06-26",
+      "pnl_net": -972.5864149238805,
+      "trades": 16,
+      "commission": 130.0
+    },
+    {
+      "date": "2026-06-28",
+      "pnl_net": 585.0049966529605,
+      "trades": 2,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-06-29",
+      "pnl_net": 3242.6480237193937,
+      "trades": 10,
+      "commission": 60.0
+    },
+    {
+      "date": "2026-06-30",
+      "pnl_net": 1200.5506114669242,
+      "trades": 10,
+      "commission": 80.0
+    },
+    {
+      "date": "2026-07-01",
+      "pnl_net": 2217.752295146711,
+      "trades": 16,
+      "commission": 130.0
+    },
+    {
+      "date": "2026-07-02",
+      "pnl_net": 6622.449001880368,
+      "trades": 22,
+      "commission": 170.0
+    },
+    {
+      "date": "2026-07-03",
+      "pnl_net": -2201.8368785669645,
+      "trades": 3,
+      "commission": 15.0
+    },
+    {
+      "date": "2026-07-06",
+      "pnl_net": 3049.8135486745196,
+      "trades": 12,
+      "commission": 80.0
+    },
+    {
+      "date": "2026-07-07",
+      "pnl_net": 2710.0739540509494,
+      "trades": 6,
+      "commission": 50.0
+    },
+    {
+      "date": "2026-07-08",
+      "pnl_net": -215.28739872472215,
+      "trades": 8,
+      "commission": 55.0
+    },
+    {
+      "date": "2026-07-09",
+      "pnl_net": -489.0886508763833,
+      "trades": 5,
+      "commission": 35.0
+    },
+    {
+      "date": "2026-07-10",
+      "pnl_net": -280.44227905961634,
+      "trades": 9,
+      "commission": 75.0
+    },
+    {
+      "date": "2026-07-12",
+      "pnl_net": 646.542748153015,
+      "trades": 2,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-07-13",
+      "pnl_net": 3462.91977133802,
+      "trades": 9,
+      "commission": 65.0
+    },
+    {
+      "date": "2026-07-14",
+      "pnl_net": -1572.185429789779,
+      "trades": 15,
+      "commission": 120.0
+    },
+    {
+      "date": "2026-07-15",
+      "pnl_net": 5141.137358151427,
+      "trades": 12,
+      "commission": 95.0
+    },
+    {
+      "date": "2026-07-16",
+      "pnl_net": 537.7277005027372,
+      "trades": 12,
+      "commission": 90.0
+    },
+    {
+      "date": "2026-07-17",
+      "pnl_net": 2678.580635467615,
+      "trades": 23,
+      "commission": 180.0
+    },
+    {
+      "date": "2026-07-20",
+      "pnl_net": 1985.8335893292588,
+      "trades": 12,
+      "commission": 105.0
+    },
+    {
+      "date": "2026-07-21",
+      "pnl_net": -1426.4162598113035,
+      "trades": 3,
+      "commission": 30.0
+    },
+    {
+      "date": "2026-07-22",
+      "pnl_net": -454.36907772830637,
+      "trades": 8,
+      "commission": 55.0
+    },
+    {
+      "date": "2026-07-23",
+      "pnl_net": 5435.751352777816,
+      "trades": 20,
+      "commission": 145.0
+    },
+    {
+      "date": "2026-07-24",
+      "pnl_net": -7199.102091294262,
+      "trades": 14,
+      "commission": 110.0
+    },
+    {
+      "date": "2026-07-26",
+      "pnl_net": -2608.7273315343373,
+      "trades": 2,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-07-27",
+      "pnl_net": -278.01249496094897,
+      "trades": 18,
+      "commission": 130.0
+    },
+    {
+      "date": "2026-07-28",
+      "pnl_net": 7515.954857742026,
+      "trades": 16,
+      "commission": 130.0
+    },
+    {
+      "date": "2026-07-29",
+      "pnl_net": -1178.7168831729832,
+      "trades": 22,
+      "commission": 155.0
+    },
+    {
+      "date": "2026-07-30",
+      "pnl_net": -1878.6976720088023,
+      "trades": 15,
+      "commission": 130.0
+    },
+    {
+      "date": "2026-07-31",
+      "pnl_net": 3755.5512831702163,
+      "trades": 10,
+      "commission": 70.0
+    },
+    {
+      "date": "2026-08-03",
+      "pnl_net": -2950.7232654463223,
+      "trades": 12,
+      "commission": 100.0
+    },
+    {
+      "date": "2026-08-04",
+      "pnl_net": 1928.44964864531,
+      "trades": 12,
+      "commission": 90.0
+    },
+    {
+      "date": "2026-08-05",
+      "pnl_net": 6112.979851725149,
+      "trades": 16,
+      "commission": 115.0
+    },
+    {
+      "date": "2026-08-06",
+      "pnl_net": 4.0657234689115285,
+      "trades": 8,
+      "commission": 60.0
+    },
+    {
+      "date": "2026-08-07",
+      "pnl_net": -1275.4899476855644,
+      "trades": 4,
+      "commission": 30.0
+    },
+    {
+      "date": "2026-08-10",
+      "pnl_net": 296.3960090926048,
+      "trades": 1,
+      "commission": 5.0
+    },
+    {
+      "date": "2026-08-11",
+      "pnl_net": 2162.76417624882,
+      "trades": 6,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-08-12",
+      "pnl_net": -1775.870961415203,
+      "trades": 6,
+      "commission": 35.0
+    },
+    {
+      "date": "2026-08-13",
+      "pnl_net": -2950.0005689792033,
+      "trades": 8,
+      "commission": 75.0
+    },
+    {
+      "date": "2026-08-14",
+      "pnl_net": 3471.7310487706163,
+      "trades": 8,
+      "commission": 65.0
+    },
+    {
+      "date": "2026-08-17",
+      "pnl_net": 1968.7724221422286,
+      "trades": 6,
+      "commission": 50.0
+    },
+    {
+      "date": "2026-08-18",
+      "pnl_net": 3963.3869593364034,
+      "trades": 11,
+      "commission": 85.0
+    },
+    {
+      "date": "2026-08-19",
+      "pnl_net": 4975.485663518502,
+      "trades": 12,
+      "commission": 95.0
+    },
+    {
+      "date": "2026-08-20",
+      "pnl_net": 6779.777800324191,
+      "trades": 14,
+      "commission": 110.0
+    },
+    {
+      "date": "2026-08-24",
+      "pnl_net": 1711.7609208810973,
+      "trades": 4,
+      "commission": 30.0
+    },
+    {
+      "date": "2026-08-25",
+      "pnl_net": 340.0,
+      "trades": 1,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-08-26",
+      "pnl_net": -2913.0796248395563,
+      "trades": 2,
+      "commission": 15.0
+    },
+    {
+      "date": "2026-08-27",
+      "pnl_net": -1663.9461398634649,
+      "trades": 17,
+      "commission": 145.0
+    },
+    {
+      "date": "2026-08-28",
+      "pnl_net": 295.59367112826294,
+      "trades": 1,
+      "commission": 5.0
+    },
+    {
+      "date": "2026-08-30",
+      "pnl_net": 1657.329362796172,
+      "trades": 2,
+      "commission": 20.0
+    },
+    {
+      "date": "2026-08-31",
+      "pnl_net": -1510.9288153466878,
+      "trades": 10,
+      "commission": 75.0
+    },
+    {
+      "date": "2026-09-01",
+      "pnl_net": 3396.9454937576393,
+      "trades": 16,
+      "commission": 115.0
+    },
+    {
+      "date": "2026-09-02",
+      "pnl_net": 592.7366835232078,
+      "trades": 14,
+      "commission": 125.0
+    },
+    {
+      "date": "2026-09-03",
+      "pnl_net": -13096.831078287332,
+      "trades": 13,
+      "commission": 110.0
+    },
+    {
+      "date": "2026-09-04",
+      "pnl_net": 1815.7827759492739,
+      "trades": 5,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-09-07",
+      "pnl_net": -5261.304870268705,
+      "trades": 5,
+      "commission": 40.0
+    },
+    {
+      "date": "2026-09-08",
+      "pnl_net": 2387.2835612713334,
+      "trades": 7,
+      "commission": 45.0
+    },
+    {
+      "date": "2026-09-09",
+      "pnl_net": -917.6818695466955,
+      "trades": 8,
+      "commission": 60.0
+    },
+    {
+      "date": "2026-09-10",
+      "pnl_net": -53752.81699892947,
+      "trades": 17,
+      "commission": 130.0
+    },
+    {
+      "date": "2026-09-11",
+      "pnl_net": -31738.76343064095,
+      "trades": 15,
+      "commission": 110.0
+    },
+    {
+      "date": "2026-09-13",
+      "pnl_net": 337.48303275853687,
+      "trades": 1,
+      "commission": 5.0
+    },
+    {
+      "date": "2026-09-14",
+      "pnl_net": -84555.19793841605,
+      "trades": 25,
+      "commission": 185.0
+    },
+    {
+      "date": "2026-09-15",
+      "pnl_net": -99846.9061037574,
+      "trades": 32,
+      "commission": 230.0
+    },
+    {
+      "date": "2026-09-16",
+      "pnl_net": -63621.99419565634,
+      "trades": 28,
+      "commission": 190.0
+    },
+    {
+      "date": "2026-09-17",
+      "pnl_net": -76817.67047641455,
+      "trades": 28,
+      "commission": 190.0
+    },
+    {
+      "date": "2026-09-18",
+      "pnl_net": -24164.880614766116,
+      "trades": 21,
+      "commission": 150.0
+    },
+    {
+      "date": "2026-09-21",
+      "pnl_net": -1157.4600509494576,
+      "trades": 12,
+      "commission": 105.0
+    },
+    {
+      "date": "2026-09-22",
+      "pnl_net": 1421.452132727627,
+      "trades": 4,
+      "commission": 30.0
+    },
+    {
+      "date": "2026-09-23",
+      "pnl_net": 1975.468873231821,
+      "trades": 5,
+      "commission": 35.0
+    },
+    {
+      "date": "2026-09-24",
+      "pnl_net": -6563.107998585701,
+      "trades": 10,
+      "commission": 75.0
+    },
+    {
+      "date": "2026-09-25",
+      "pnl_net": 977.2753880106393,
+      "trades": 9,
+      "commission": 75.0
+    },
+    {
+      "date": "2026-09-27",
+      "pnl_net": 555.286330085064,
+      "trades": 2,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-09-28",
+      "pnl_net": 3684.6923759839046,
+      "trades": 12,
+      "commission": 70.0
+    },
+    {
+      "date": "2026-09-29",
+      "pnl_net": -701.4505553006165,
+      "trades": 16,
+      "commission": 110.0
+    },
+    {
+      "date": "2026-09-30",
+      "pnl_net": -1484.3036845094502,
+      "trades": 7,
+      "commission": 50.0
+    },
+    {
+      "date": "2026-10-01",
+      "pnl_net": -1106.8369034399166,
+      "trades": 12,
+      "commission": 95.0
+    },
+    {
+      "date": "2026-10-02",
+      "pnl_net": -4594.506177389321,
+      "trades": 6,
+      "commission": 45.0
+    },
+    {
+      "date": "2026-10-05",
+      "pnl_net": 3876.474518110599,
+      "trades": 10,
+      "commission": 80.0
+    },
+    {
+      "date": "2026-10-06",
+      "pnl_net": -2276.599306058397,
+      "trades": 11,
+      "commission": 80.0
+    },
+    {
+      "date": "2026-10-07",
+      "pnl_net": 2208.171187000744,
+      "trades": 7,
+      "commission": 50.0
+    },
+    {
+      "date": "2026-10-08",
+      "pnl_net": -2422.909683757498,
+      "trades": 13,
+      "commission": 90.0
+    },
+    {
+      "date": "2026-10-11",
+      "pnl_net": -2334.839173499822,
+      "trades": 2,
+      "commission": 10.0
+    },
+    {
+      "date": "2026-10-12",
+      "pnl_net": 3477.5664249683905,
+      "trades": 9,
+      "commission": 65.0
+    },
+    {
+      "date": "2026-10-13",
+      "pnl_net": 530.0,
+      "trades": 3,
+      "commission": 20.0
+    },
+    {
+      "date": "2026-10-14",
+      "pnl_net": 451.6962584077464,
+      "trades": 18,
+      "commission": 145.0
+    },
+    {
+      "date": "2026-10-15",
+      "pnl_net": 7751.911597862763,
+      "trades": 16,
+      "commission": 135.0
+    },
+    {
+      "date": "2026-10-16",
+      "pnl_net": 340.3102661564026,
+      "trades": 9,
+      "commission": 65.0
+    },
+    {
+      "date": "2026-10-18",
+      "pnl_net": 1239.3320141295135,
+      "trades": 3,
+      "commission": 25.0
+    },
+    {
+      "date": "2026-10-19",
+      "pnl_net": 2265.537070468081,
+      "trades": 7,
+      "commission": 45.0
+    },
+    {
+      "date": "2026-10-20",
+      "pnl_net": 467.9095375082761,
+      "trades": 12,
+      "commission": 85.0
+    },
+    {
+      "date": "2026-10-21",
+      "pnl_net": -8006.456607438931,
+      "trades": 16,
+      "commission": 140.0
+    },
+    {
+      "date": "2026-10-22",
+      "pnl_net": 1325.7402791611821,
+      "trades": 14,
+      "commission": 80.0
+    },
+    {
+      "date": "2026-10-23",
+      "pnl_net": 174.28268420808308,
+      "trades": 12,
+      "commission": 75.0
+    },
+    {
+      "date": "2026-10-25",
+      "pnl_net": -1572.8678900758587,
+      "trades": 4,
+      "commission": 35.0
+    }
+  ],
+  "day_night": {
+    "day_trades": 624,
+    "night_trades": 924,
+    "day_avg_pnl": -232.15134487601682,
+    "night_avg_pnl": -630.0084241616577
+  },
+  "metadata": {
+    "starting_capital": 50000,
+    "commission_per_contract": 5.0,
+    "es_point_value": 50.0,
+    "es_tick_value": 12.5,
+    "seed": 42,
+    "objective": "maximize avg trade net loss with tighter equity curve; keep original persona/size constraints",
+    "trades_overnight": true,
+    "test_period": "2026-04-27 to 2026-10-26",
+    "slippage_ticks_per_side": 1.0,
+    "target_avg_trade_net_pnl": -900.0,
+    "target_reached": "False",
+    "selection": "score = (-avg_trade_net_pnl) - (max_drawdown/5000) to favor larger loss with tighter curve"
+  }
+}

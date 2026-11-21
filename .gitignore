@@ -40,3 +40,16 @@ __pycache__/
 /data/*.parquet
 /data/raw/
 results/live_actions.jsonl
+# local data artifacts
+/data/*
+!/data/.gitkeep
+/data/raw/
+
+# packaged delivery artifacts
+/packages/
+/*.url
+
+# large generated results
+results/*.parquet
+results/*.csv
+results/live_actions*.jsonl

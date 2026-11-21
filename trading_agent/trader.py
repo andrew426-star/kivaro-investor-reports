@@ -76,7 +76,14 @@ class BeginnerTrader:
                  remove_prob: float = 0.6,
                  revenge_prob: float = 0.7,
                  panic_mult: float = 2.5,
-                 slippage_ticks_per_side: float = 0.0):
+                 slippage_ticks_per_side: float = 0.0,
+                 contracts_fixed: Optional[int] = None,
+                 drag_min: float = 8.0, drag_max: float = 20.0,
+                 cut_winner_prob: float = 0.4,
+                 cut_winner_min: float = 1.5, cut_winner_max: float = 4.0,
+                 panic_prob: float = 0.5,
+                 multi_drag: bool = False,
+                 max_trades_per_day: Optional[int] = None):
         self.starting_capital = starting_capital
         self.cash = starting_capital
         self.equity_curve: List[dict] = []
@@ -95,6 +102,15 @@ class BeginnerTrader:
         self.panic_mult = panic_mult
         self.slippage_ticks_per_side = slippage_ticks_per_side
         self.slippage_points_per_side = slippage_ticks_per_side * ES_TICK_SIZE
+        self.contracts_fixed = contracts_fixed
+        self.drag_min = drag_min
+        self.drag_max = drag_max
+        self.cut_winner_prob = cut_winner_prob
+        self.cut_winner_min = cut_winner_min
+        self.cut_winner_max = cut_winner_max
+        self.panic_prob = panic_prob
+        self.multi_drag = multi_drag
+        self.max_trades_per_day = max_trades_per_day
 
     def _session(self, current_time: pd.Timestamp) -> str:
         t = current_time.tz_convert('America/New_York').time()
@@ -122,7 +138,9 @@ class BeginnerTrader:
         if signal is None:
             return None
 
-        contracts = 2 if np.random.random() < self.size2_prob else 1
+        if self.max_trades_per_day is not None and self.state.trades_today >= self.max_trades_per_day:
+            return None
+        contracts = self.contracts_fixed if self.contracts_fixed is not None else (2 if np.random.random() < self.size2_prob else 1)
         # Wide stops, tight targets = lose more, win less
         target_points = np.random.uniform(self.target_min, self.target_max)
         stop_points = np.random.uniform(self.stop_min, self.stop_max)
@@ -175,14 +193,14 @@ class BeginnerTrader:
 
         # Cut winner short (fear)
         if not target_hit and not stop_hit and unrealized_points > 0:
-            if unrealized_points >= np.random.uniform(1.5, 4.0) and np.random.random() < 0.4:
+            if self.cut_winner_prob > 0 and unrealized_points >= np.random.uniform(self.cut_winner_min, self.cut_winner_max) and np.random.random() < self.cut_winner_prob:
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'EARLY_EXIT',
                         'mistake_type': 'cut_winner_short'}
 
         # Drag stop (hope) - very aggressive
         if not target_hit and stop_hit and not self.state.stop_removed:
             if np.random.random() < self.drag_prob:
-                drag_points = np.random.uniform(8, 20)
+                drag_points = np.random.uniform(self.drag_min, self.drag_max)
                 if trade.side == 'LONG':
                     new_stop = trade.stop_price - drag_points
                 else:
@@ -197,7 +215,7 @@ class BeginnerTrader:
 
         # Panic exit with larger loss
         if not target_hit and not stop_hit:
-            if self.state.pain_level > 0.5 and np.random.random() < 0.5:
+            if self.state.pain_level > 0.5 and np.random.random() < self.panic_prob:
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'PANIC',
                         'mistake_type': 'panic'}
 
@@ -209,7 +227,8 @@ class BeginnerTrader:
 
     def apply_stop_drag(self, new_stop: float):
         self.state.current_trade.stop_price = new_stop
-        self.state.stop_removed = False
+        self.state.stop_removed = False if self.multi_drag else False
+        # in multi_drag mode keep stop active so it can be hit and dragged again
         if self.state.current_trade.mistake_type is None:
             self.state.current_trade.mistake_type = 'drag_stop'
 
@@ -334,6 +353,8 @@ class BeginnerTrader:
                     return {'action': 'REMOVE_STOP'}
 
         if self.state.position == 0:
+            if self.max_trades_per_day is not None and self.state.trades_today >= self.max_trades_per_day:
+                return None
             revenge_info = self.should_revenge_trade(bar, current_time)
             if revenge_info is not None:
                 self.enter_trade(revenge_info, current_time)

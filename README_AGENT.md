@@ -42,6 +42,22 @@ All off by default (no extra random draws, so v3–v11 seeds reproduce exactly).
 - **Tuning result (v12):** only the speed reversal helped: v11 40–80 + `flip_speed_pts=20, flip_speed_bars=3, flip_prob=0.15, flip_back_prob=0.9` → `results/v12_winner_flip_20_3.json`. Tilt (either direction on panic) and the day mindset did not beat v11 on avg $/contract and stay off. Grid: `scripts/_v12_tune.py` → `results/v12_tune.json`.
 - Trades record `tilt_level`, `mindset` (normal/escalate/no_loss/flip) and `flip_count`; `get_stats()` adds `mindset_counts`. Comparison: `scripts/_v12_tilt_flip.py` → `results/v12_tilt_flip.json`.
 
+## Current best: v13 (meets −$100/contract on both windows)
+v12 settings with one change: `cut_winner_prob=0.0`, so the trader never takes a small early profit and lets winners run to target. Params: `results/v13_winner_no_cut.json`.
+The early profit-taking added about 115 small winners per run (+$131 each), which diluted the per-contract average.
+
+Gross $/contract, night session, 50 seeds:
+
+| | Test v13 | Test v12 | Train v13 | Train v12 |
+|---|---|---|---|---|
+| Mean | −114.4 | −99.7 | −127.3 | −105.1 |
+| Median | −108.2 | −102.3 | −130.0 | −104.5 |
+| Seeds ≤ −100 | 27 | 27 | 38 | 32 |
+| Seeds ≤ −80 | 39 | 36 | 47 | 41 |
+
+Two combinations that also set `entry_lookback=20` (one also sets `remove_prob=1.0`) were slightly better on test (−116 and −119) but worse on train (about −114), so v13 keeps the single change. Deeper or rarer panic exits did not help. Live: `run_live_t4.py ... --cut-winner-prob 0` plus the v12 flags.
+Tuning: `scripts/_v13_tune.py` (stages: broad, combo, confirm) → `results/v13_tune.json`.
+
 ## T4 live (always-on, not serverless)
 Run `scripts/run_live_t4_resilient.py` on a VPS/container worker. It reconnects on websocket drops and writes `results/t4_live_health.json`. Dry-run is the default; use `--live-orders` only with explicit authorization.
 

@@ -1,0 +1,4205 @@
+{
+  "diag": {
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011
+    ],
+    "ranked": [
+      {
+        "name": "v12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -125.58733493572431,
+        "median": -135.550447304616,
+        "worst": -67.0161268921885,
+        "std": 39.48896237519669,
+        "pass66": 12,
+        "pass80": 9,
+        "pass100": 7,
+        "trades": 541.8333333333334,
+        "total": -68022.17337977319,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 111.7,
+            "avg": 131.8,
+            "contrib": 27.2
+          },
+          "FLIP": {
+            "n": 21.4,
+            "avg": -3010.7,
+            "contrib": -119.0
+          },
+          "PANIC": {
+            "n": 21.0,
+            "avg": -4622.6,
+            "contrib": -179.2
+          },
+          "STOP": {
+            "n": 1.9,
+            "avg": -2708.4,
+            "contrib": -9.6
+          },
+          "TARGET": {
+            "n": 385.8,
+            "avg": 218.9,
+            "contrib": 155.9
+          }
+        }
+      }
+    ]
+  },
+  "panic": {
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011
+    ],
+    "ranked": [
+      {
+        "name": "v12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -125.58733493572431,
+        "median": -135.550447304616,
+        "worst": -67.0161268921885,
+        "std": 39.48896237519669,
+        "pass66": 12,
+        "pass80": 9,
+        "pass100": 7,
+        "trades": 541.8333333333334,
+        "total": -68022.17337977319,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 111.7,
+            "avg": 131.8,
+            "contrib": 27.2
+          },
+          "FLIP": {
+            "n": 21.4,
+            "avg": -3010.7,
+            "contrib": -119.0
+          },
+          "PANIC": {
+            "n": 21.0,
+            "avg": -4622.6,
+            "contrib": -179.2
+          },
+          "STOP": {
+            "n": 1.9,
+            "avg": -2708.4,
+            "contrib": -9.6
+          },
+          "TARGET": {
+            "n": 385.8,
+            "avg": 218.9,
+            "contrib": 155.9
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.8_panic_0.2",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -125.58733493572431,
+        "median": -135.550447304616,
+        "worst": -67.0161268921885,
+        "std": 39.48896237519669,
+        "pass66": 12,
+        "pass80": 9,
+        "pass100": 7,
+        "trades": 541.8333333333334,
+        "total": -68022.17337977319,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 111.7,
+            "avg": 131.8,
+            "contrib": 27.2
+          },
+          "FLIP": {
+            "n": 21.4,
+            "avg": -3010.7,
+            "contrib": -119.0
+          },
+          "PANIC": {
+            "n": 21.0,
+            "avg": -4622.6,
+            "contrib": -179.2
+          },
+          "STOP": {
+            "n": 1.9,
+            "avg": -2708.4,
+            "contrib": -9.6
+          },
+          "TARGET": {
+            "n": 385.8,
+            "avg": 218.9,
+            "contrib": 155.9
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.97_panic_0.05",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.05,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -114.80407590399,
+        "median": -113.93592804222683,
+        "worst": -31.6958284005503,
+        "std": 56.976954765799555,
+        "pass66": 8,
+        "pass80": 8,
+        "pass100": 7,
+        "trades": 483.5833333333333,
+        "total": -54707.324982151076,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 99.2,
+            "avg": 133.5,
+            "contrib": 27.4
+          },
+          "FLIP": {
+            "n": 22.1,
+            "avg": -3501.7,
+            "contrib": -159.9
+          },
+          "PANIC": {
+            "n": 11.1,
+            "avg": -5732.1,
+            "contrib": -131.4
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -2671.0,
+            "contrib": -7.4
+          },
+          "TARGET": {
+            "n": 349.9,
+            "avg": 218.6,
+            "contrib": 158.2
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.97_panic_0.5",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -100.60810963327451,
+        "median": -101.98806252869952,
+        "worst": -21.548193356020356,
+        "std": 47.44697678636547,
+        "pass66": 9,
+        "pass80": 7,
+        "pass100": 6,
+        "trades": 506.5833333333333,
+        "total": -49258.83561128562,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 99.9,
+            "avg": 130.1,
+            "contrib": 25.7
+          },
+          "FLIP": {
+            "n": 19.8,
+            "avg": -3017.0,
+            "contrib": -118.1
+          },
+          "PANIC": {
+            "n": 13.9,
+            "avg": -5577.4,
+            "contrib": -153.2
+          },
+          "STOP": {
+            "n": 2.2,
+            "avg": -3063.0,
+            "contrib": -13.1
+          },
+          "TARGET": {
+            "n": 370.8,
+            "avg": 219.8,
+            "contrib": 160.8
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.8_panic_0.05",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.05,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -97.55320956571488,
+        "median": -88.78167267578584,
+        "worst": -45.10861252545822,
+        "std": 33.884257739036045,
+        "pass66": 11,
+        "pass80": 8,
+        "pass100": 4,
+        "trades": 541.8333333333334,
+        "total": -51379.69542379424,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 110.8,
+            "avg": 131.3,
+            "contrib": 26.9
+          },
+          "FLIP": {
+            "n": 20.9,
+            "avg": -3145.9,
+            "contrib": -121.4
+          },
+          "PANIC": {
+            "n": 17.2,
+            "avg": -4889.2,
+            "contrib": -155.7
+          },
+          "STOP": {
+            "n": 1.1,
+            "avg": -2811.0,
+            "contrib": -5.6
+          },
+          "TARGET": {
+            "n": 391.7,
+            "avg": 220.1,
+            "contrib": 159.1
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.97_panic_0.2",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -92.9048062633167,
+        "median": -90.48624048006481,
+        "worst": -44.09994468692284,
+        "std": 36.6752254053192,
+        "pass66": 7,
+        "pass80": 6,
+        "pass100": 6,
+        "trades": 493.1666666666667,
+        "total": -43719.692447486595,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 100.3,
+            "avg": 132.6,
+            "contrib": 27.0
+          },
+          "FLIP": {
+            "n": 20.2,
+            "avg": -3350.1,
+            "contrib": -137.0
+          },
+          "PANIC": {
+            "n": 11.4,
+            "avg": -5671.1,
+            "contrib": -131.3
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -2835.1,
+            "contrib": -10.1
+          },
+          "TARGET": {
+            "n": 359.5,
+            "avg": 219.6,
+            "contrib": 160.1
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.8_panic_1.0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 1.0,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -91.14415914250306,
+        "median": -86.8257112663668,
+        "worst": -25.3757606830618,
+        "std": 35.875872584742716,
+        "pass66": 9,
+        "pass80": 8,
+        "pass100": 3,
+        "trades": 568.5,
+        "total": -52887.305999945216,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 111.9,
+            "avg": 133.1,
+            "contrib": 26.2
+          },
+          "FLIP": {
+            "n": 19.2,
+            "avg": -2935.8,
+            "contrib": -99.0
+          },
+          "PANIC": {
+            "n": 21.7,
+            "avg": -4418.3,
+            "contrib": -168.4
+          },
+          "STOP": {
+            "n": 1.8,
+            "avg": -2927.7,
+            "contrib": -9.4
+          },
+          "TARGET": {
+            "n": 413.9,
+            "avg": 219.3,
+            "contrib": 159.6
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.8_panic_0.5",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -88.64381109998301,
+        "median": -84.51624895341911,
+        "worst": -65.41445185119748,
+        "std": 18.176006957633255,
+        "pass66": 11,
+        "pass80": 8,
+        "pass100": 3,
+        "trades": 584.0833333333334,
+        "total": -52175.763390738844,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 117.9,
+            "avg": 132.6,
+            "contrib": 26.8
+          },
+          "FLIP": {
+            "n": 19.9,
+            "avg": -2995.9,
+            "contrib": -102.2
+          },
+          "PANIC": {
+            "n": 20.7,
+            "avg": -4639.6,
+            "contrib": -164.2
+          },
+          "STOP": {
+            "n": 1.6,
+            "avg": -3152.7,
+            "contrib": -8.5
+          },
+          "TARGET": {
+            "n": 424.0,
+            "avg": 220.0,
+            "contrib": 159.7
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.97_panic_1.0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 1.0,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -86.94743449161045,
+        "median": -83.96075886418464,
+        "worst": -35.837142887658665,
+        "std": 38.9985483402844,
+        "pass66": 8,
+        "pass80": 7,
+        "pass100": 3,
+        "trades": 520.8333333333334,
+        "total": -43878.50474556191,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 99.4,
+            "avg": 130.9,
+            "contrib": 25.0
+          },
+          "FLIP": {
+            "n": 18.7,
+            "avg": -3036.6,
+            "contrib": -108.8
+          },
+          "PANIC": {
+            "n": 14.6,
+            "avg": -5543.4,
+            "contrib": -155.2
+          },
+          "STOP": {
+            "n": 1.6,
+            "avg": -2762.1,
+            "contrib": -8.4
+          },
+          "TARGET": {
+            "n": 386.6,
+            "avg": 219.1,
+            "contrib": 162.6
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.9_panic_0.5",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.9,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -81.79962570655329,
+        "median": -75.20206043813879,
+        "worst": -41.83852408966346,
+        "std": 33.97801148169339,
+        "pass66": 8,
+        "pass80": 5,
+        "pass100": 4,
+        "trades": 541.0,
+        "total": -42263.36609648381,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 112.0,
+            "avg": 132.9,
+            "contrib": 27.5
+          },
+          "FLIP": {
+            "n": 20.2,
+            "avg": -3053.6,
+            "contrib": -113.8
+          },
+          "PANIC": {
+            "n": 14.9,
+            "avg": -5309.4,
+            "contrib": -146.4
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -2856.9,
+            "contrib": -7.0
+          },
+          "TARGET": {
+            "n": 392.6,
+            "avg": 220.3,
+            "contrib": 159.8
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.4_panic_1.0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 1.0,
+          "panic_pain_min": 0.4,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -80.45727242446218,
+        "median": -80.8863467856919,
+        "worst": -35.78645470152687,
+        "std": 25.04180639755196,
+        "pass66": 8,
+        "pass80": 6,
+        "pass100": 2,
+        "trades": 794.5,
+        "total": -66409.99388198937,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 152.2,
+            "avg": 130.9,
+            "contrib": 25.1
+          },
+          "FLIP": {
+            "n": 13.0,
+            "avg": -2594.3,
+            "contrib": -42.4
+          },
+          "PANIC": {
+            "n": 71.2,
+            "avg": -2387.5,
+            "contrib": -214.1
+          },
+          "STOP": {
+            "n": 0.7,
+            "avg": -2568.3,
+            "contrib": -2.2
+          },
+          "TARGET": {
+            "n": 557.3,
+            "avg": 219.4,
+            "contrib": 153.9
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.4_panic_0.05",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.05,
+          "panic_pain_min": 0.4,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -80.1044479797542,
+        "median": -73.18398697216146,
+        "worst": -51.29281792331795,
+        "std": 21.71758992897657,
+        "pass66": 8,
+        "pass80": 4,
+        "pass100": 2,
+        "trades": 712.0833333333334,
+        "total": -57270.83582706117,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 142.6,
+            "avg": 131.1,
+            "contrib": 26.3
+          },
+          "FLIP": {
+            "n": 15.5,
+            "avg": -2774.9,
+            "contrib": -60.4
+          },
+          "PANIC": {
+            "n": 51.3,
+            "avg": -2733.4,
+            "contrib": -197.1
+          },
+          "STOP": {
+            "n": 1.1,
+            "avg": -2813.8,
+            "contrib": -4.3
+          },
+          "TARGET": {
+            "n": 501.6,
+            "avg": 221.0,
+            "contrib": 155.6
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.6_panic_1.0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 1.0,
+          "panic_pain_min": 0.6,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -79.57398846916884,
+        "median": -79.61967663566203,
+        "worst": -39.33438896627138,
+        "std": 24.602629271495626,
+        "pass66": 8,
+        "pass80": 5,
+        "pass100": 2,
+        "trades": 651.0833333333334,
+        "total": -49658.77867346943,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 128.1,
+            "avg": 133.1,
+            "contrib": 26.2
+          },
+          "FLIP": {
+            "n": 18.7,
+            "avg": -2715.1,
+            "contrib": -77.8
+          },
+          "PANIC": {
+            "n": 33.2,
+            "avg": -3543.0,
+            "contrib": -180.5
+          },
+          "STOP": {
+            "n": 1.5,
+            "avg": -2640.8,
+            "contrib": -6.1
+          },
+          "TARGET": {
+            "n": 469.7,
+            "avg": 219.7,
+            "contrib": 158.5
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.9_panic_0.2",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.9,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -78.00779833449168,
+        "median": -68.157129842691,
+        "worst": -10.579129642616792,
+        "std": 35.01265678101393,
+        "pass66": 6,
+        "pass80": 5,
+        "pass100": 3,
+        "trades": 550.25,
+        "total": -41656.49045599022,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 112.2,
+            "avg": 132.8,
+            "contrib": 27.1
+          },
+          "FLIP": {
+            "n": 20.8,
+            "avg": -3006.0,
+            "contrib": -113.8
+          },
+          "PANIC": {
+            "n": 15.2,
+            "avg": -5205.7,
+            "contrib": -144.3
+          },
+          "STOP": {
+            "n": 1.2,
+            "avg": -2965.9,
+            "contrib": -6.3
+          },
+          "TARGET": {
+            "n": 400.8,
+            "avg": 219.6,
+            "contrib": 159.9
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.9_panic_1.0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 1.0,
+          "panic_pain_min": 0.9,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -77.18955938304235,
+        "median": -72.6525316283435,
+        "worst": -29.224558808215583,
+        "std": 34.02555479104836,
+        "pass66": 6,
+        "pass80": 6,
+        "pass100": 3,
+        "trades": 538.0,
+        "total": -40511.76593491737,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 106.2,
+            "avg": 133.4,
+            "contrib": 26.3
+          },
+          "FLIP": {
+            "n": 19.3,
+            "avg": -2822.3,
+            "contrib": -101.4
+          },
+          "PANIC": {
+            "n": 16.5,
+            "avg": -5164.6,
+            "contrib": -158.4
+          },
+          "STOP": {
+            "n": 0.8,
+            "avg": -3141.0,
+            "contrib": -4.4
+          },
+          "TARGET": {
+            "n": 395.3,
+            "avg": 219.2,
+            "contrib": 161.0
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.6_panic_0.05",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.05,
+          "panic_pain_min": 0.6,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -76.12027054714993,
+        "median": -71.83834400293503,
+        "worst": -52.586142157337854,
+        "std": 25.49915663967676,
+        "pass66": 7,
+        "pass80": 3,
+        "pass100": 2,
+        "trades": 615.8333333333334,
+        "total": -45869.177106964904,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 125.5,
+            "avg": 132.5,
+            "contrib": 27.0
+          },
+          "FLIP": {
+            "n": 22.1,
+            "avg": -2975.6,
+            "contrib": -106.7
+          },
+          "PANIC": {
+            "n": 23.1,
+            "avg": -3874.5,
+            "contrib": -145.2
+          },
+          "STOP": {
+            "n": 1.9,
+            "avg": -2841.1,
+            "contrib": -8.8
+          },
+          "TARGET": {
+            "n": 443.2,
+            "avg": 219.6,
+            "contrib": 158.1
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.4_panic_0.2",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.4,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -75.41180422331573,
+        "median": -69.84115743095438,
+        "worst": -39.717253878346824,
+        "std": 21.809001438380854,
+        "pass66": 7,
+        "pass80": 4,
+        "pass100": 3,
+        "trades": 774.5833333333334,
+        "total": -59378.574074012344,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 158.4,
+            "avg": 131.9,
+            "contrib": 27.0
+          },
+          "FLIP": {
+            "n": 16.9,
+            "avg": -2743.5,
+            "contrib": -59.9
+          },
+          "PANIC": {
+            "n": 59.9,
+            "avg": -2482.8,
+            "contrib": -192.1
+          },
+          "STOP": {
+            "n": 1.0,
+            "avg": -2611.5,
+            "contrib": -3.4
+          },
+          "TARGET": {
+            "n": 538.3,
+            "avg": 220.4,
+            "contrib": 153.2
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.9_panic_0.05",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.05,
+          "panic_pain_min": 0.9,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -74.07776347753389,
+        "median": -69.65987545941772,
+        "worst": -34.89444954533313,
+        "std": 24.6705949276022,
+        "pass66": 9,
+        "pass80": 3,
+        "pass100": 2,
+        "trades": 513.75,
+        "total": -37341.86006773645,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 101.2,
+            "avg": 132.6,
+            "contrib": 26.1
+          },
+          "FLIP": {
+            "n": 20.3,
+            "avg": -3209.8,
+            "contrib": -126.5
+          },
+          "PANIC": {
+            "n": 12.3,
+            "avg": -5307.5,
+            "contrib": -126.6
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -2883.3,
+            "contrib": -7.5
+          },
+          "TARGET": {
+            "n": 378.8,
+            "avg": 220.0,
+            "contrib": 162.2
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.6_panic_0.5",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.6,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -72.59584431236644,
+        "median": -72.08102210251707,
+        "worst": -31.678511354908604,
+        "std": 28.457135867258913,
+        "pass66": 7,
+        "pass80": 5,
+        "pass100": 2,
+        "trades": 632.0833333333334,
+        "total": -44001.33459984838,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 129.1,
+            "avg": 131.4,
+            "contrib": 26.8
+          },
+          "FLIP": {
+            "n": 17.7,
+            "avg": -2699.4,
+            "contrib": -75.4
+          },
+          "PANIC": {
+            "n": 30.3,
+            "avg": -3657.2,
+            "contrib": -175.0
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -2702.6,
+            "contrib": -6.1
+          },
+          "TARGET": {
+            "n": 453.7,
+            "avg": 219.7,
+            "contrib": 157.7
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.6_panic_0.2",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.6,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -66.12717279465546,
+        "median": -68.17945865752296,
+        "worst": -30.80714657980468,
+        "std": 21.743775881602986,
+        "pass66": 6,
+        "pass80": 3,
+        "pass100": 1,
+        "trades": 631.1666666666666,
+        "total": -39991.98629576092,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 126.5,
+            "avg": 131.1,
+            "contrib": 26.3
+          },
+          "FLIP": {
+            "n": 16.8,
+            "avg": -2894.6,
+            "contrib": -77.2
+          },
+          "PANIC": {
+            "n": 29.2,
+            "avg": -3623.5,
+            "contrib": -167.9
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -2722.8,
+            "contrib": -6.1
+          },
+          "TARGET": {
+            "n": 457.2,
+            "avg": 219.6,
+            "contrib": 159.1
+          }
+        }
+      },
+      {
+        "name": "pn_panic_0.4_panic_0.5",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.4,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -64.33588989061629,
+        "median": -71.41743681855081,
+        "worst": -34.19470478925562,
+        "std": 20.10265875610349,
+        "pass66": 7,
+        "pass80": 2,
+        "pass100": 1,
+        "trades": 797.0833333333334,
+        "total": -51092.24101585068,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 157.3,
+            "avg": 132.0,
+            "contrib": 26.1
+          },
+          "FLIP": {
+            "n": 13.1,
+            "avg": -2609.6,
+            "contrib": -42.8
+          },
+          "PANIC": {
+            "n": 65.2,
+            "avg": -2432.5,
+            "contrib": -198.9
+          },
+          "STOP": {
+            "n": 1.0,
+            "avg": -2439.2,
+            "contrib": -3.1
+          },
+          "TARGET": {
+            "n": 560.5,
+            "avg": 219.6,
+            "contrib": 154.4
+          }
+        }
+      }
+    ]
+  },
+  "broad": {
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029
+    ],
+    "ranked": [
+      {
+        "name": "cut0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -134.87938064965095,
+        "median": -137.25130788871166,
+        "worst": -67.5983528650077,
+        "std": 39.55505611817833,
+        "pass66": 30,
+        "pass80": 27,
+        "pass100": 24,
+        "trades": 501.3666666666667,
+        "total": -67132.65061039319,
+        "exits": {
+          "FLIP": {
+            "n": 21.7,
+            "avg": -2957.3,
+            "contrib": -127.8
+          },
+          "PANIC": {
+            "n": 22.0,
+            "avg": -4608.0,
+            "contrib": -202.2
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -2886.3,
+            "contrib": -7.7
+          },
+          "TARGET": {
+            "n": 456.4,
+            "avg": 224.3,
+            "contrib": 204.1
+          }
+        }
+      },
+      {
+        "name": "rem100",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -123.75491402407864,
+        "median": -122.11382785238332,
+        "worst": -53.011047776271724,
+        "std": 39.49769405213172,
+        "pass66": 27,
+        "pass80": 25,
+        "pass100": 20,
+        "trades": 545.8,
+        "total": -67336.23063470509,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 111.9,
+            "avg": 132.8,
+            "contrib": 27.2
+          },
+          "FLIP": {
+            "n": 22.9,
+            "avg": -3073.4,
+            "contrib": -129.0
+          },
+          "PANIC": {
+            "n": 21.1,
+            "avg": -4588.4,
+            "contrib": -177.4
+          },
+          "TARGET": {
+            "n": 389.9,
+            "avg": 219.4,
+            "contrib": 156.7
+          }
+        }
+      },
+      {
+        "name": "look20",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -119.2593303004232,
+        "median": -119.2379570588792,
+        "worst": -49.64185994414013,
+        "std": 40.72150434718691,
+        "pass66": 26,
+        "pass80": 24,
+        "pass100": 21,
+        "trades": 489.23333333333335,
+        "total": -58441.5885048467,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 105.4,
+            "avg": 130.8,
+            "contrib": 28.2
+          },
+          "FLIP": {
+            "n": 18.5,
+            "avg": -3171.5,
+            "contrib": -119.9
+          },
+          "PANIC": {
+            "n": 17.7,
+            "avg": -4734.8,
+            "contrib": -171.0
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -2925.3,
+            "contrib": -10.0
+          },
+          "TARGET": {
+            "n": 346.0,
+            "avg": 218.9,
+            "contrib": 154.9
+          }
+        }
+      },
+      {
+        "name": "pan97_50",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -112.40943902477999,
+        "median": -121.79425658589774,
+        "worst": -21.548193356020356,
+        "std": 44.65760364634135,
+        "pass66": 24,
+        "pass80": 22,
+        "pass100": 18,
+        "trades": 492.23333333333335,
+        "total": -54254.73029177533,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 96.3,
+            "avg": 129.9,
+            "contrib": 25.4
+          },
+          "FLIP": {
+            "n": 21.1,
+            "avg": -3164.6,
+            "contrib": -135.4
+          },
+          "PANIC": {
+            "n": 13.5,
+            "avg": -5506.7,
+            "contrib": -150.7
+          },
+          "STOP": {
+            "n": 1.8,
+            "avg": -2970.8,
+            "contrib": -10.7
+          },
+          "TARGET": {
+            "n": 359.7,
+            "avg": 220.0,
+            "contrib": 160.8
+          }
+        }
+      },
+      {
+        "name": "v12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -109.39539637647756,
+        "median": -102.16015231879774,
+        "worst": -48.93948141791192,
+        "std": 39.21001353978252,
+        "pass66": 25,
+        "pass80": 21,
+        "pass100": 15,
+        "trades": 551.8666666666667,
+        "total": -60094.99884900588,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 114.0,
+            "avg": 132.4,
+            "contrib": 27.3
+          },
+          "FLIP": {
+            "n": 21.5,
+            "avg": -3077.2,
+            "contrib": -119.7
+          },
+          "PANIC": {
+            "n": 19.9,
+            "avg": -4570.0,
+            "contrib": -164.5
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -2783.2,
+            "contrib": -8.7
+          },
+          "TARGET": {
+            "n": 394.8,
+            "avg": 219.8,
+            "contrib": 157.3
+          }
+        }
+      },
+      {
+        "name": "tgt3_10",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 10,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -108.44795320280993,
+        "median": -100.82800638971183,
+        "worst": -9.467504277275332,
+        "std": 48.39310860259922,
+        "pass66": 23,
+        "pass80": 22,
+        "pass100": 15,
+        "trades": 485.8666666666667,
+        "total": -52212.84775113042,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 181.2,
+            "avg": 165.1,
+            "contrib": 61.6
+          },
+          "FLIP": {
+            "n": 20.2,
+            "avg": -3119.1,
+            "contrib": -129.9
+          },
+          "PANIC": {
+            "n": 20.1,
+            "avg": -4540.1,
+            "contrib": -187.5
+          },
+          "STOP": {
+            "n": 1.5,
+            "avg": -2939.2,
+            "contrib": -9.3
+          },
+          "TARGET": {
+            "n": 262.8,
+            "avg": 292.6,
+            "contrib": 158.3
+          }
+        }
+      },
+      {
+        "name": "rev50",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.5,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -106.93932534884134,
+        "median": -108.98462017926782,
+        "worst": -14.335318559568737,
+        "std": 37.66867279230963,
+        "pass66": 25,
+        "pass80": 24,
+        "pass100": 18,
+        "trades": 554.4666666666667,
+        "total": -58811.01570144125,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 113.8,
+            "avg": 131.7,
+            "contrib": 27.0
+          },
+          "FLIP": {
+            "n": 20.7,
+            "avg": -2987.2,
+            "contrib": -111.3
+          },
+          "PANIC": {
+            "n": 20.1,
+            "avg": -4712.2,
+            "contrib": -171.1
+          },
+          "STOP": {
+            "n": 1.5,
+            "avg": -2913.0,
+            "contrib": -8.1
+          },
+          "TARGET": {
+            "n": 398.3,
+            "avg": 219.6,
+            "contrib": 157.8
+          }
+        }
+      },
+      {
+        "name": "noflip",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": null,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.0,
+          "flip_back_prob": 0.0,
+          "max_flips_per_day": 6
+        },
+        "mean": -99.30870791961613,
+        "median": -107.06111596929813,
+        "worst": -5.112115250257323,
+        "std": 44.51658020233701,
+        "pass66": 23,
+        "pass80": 21,
+        "pass100": 16,
+        "trades": 498.03333333333336,
+        "total": -48479.48554284704,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 99.2,
+            "avg": 130.4,
+            "contrib": 26.0
+          },
+          "PANIC": {
+            "n": 29.7,
+            "avg": -4585.9,
+            "contrib": -273.2
+          },
+          "STOP": {
+            "n": 1.8,
+            "avg": -3043.8,
+            "contrib": -11.2
+          },
+          "TARGET": {
+            "n": 367.3,
+            "avg": 219.5,
+            "contrib": 161.9
+          }
+        }
+      },
+      {
+        "name": "flip30",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.3,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -97.74393254246789,
+        "median": -96.1580558240205,
+        "worst": -51.90403628558759,
+        "std": 27.335325230316897,
+        "pass66": 26,
+        "pass80": 19,
+        "pass100": 14,
+        "trades": 608.2,
+        "total": -59266.833347323496,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 124.0,
+            "avg": 131.9,
+            "contrib": 26.9
+          },
+          "FLIP": {
+            "n": 36.0,
+            "avg": -2988.3,
+            "contrib": -176.7
+          },
+          "PANIC": {
+            "n": 13.2,
+            "avg": -4536.8,
+            "contrib": -98.7
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -2692.5,
+            "contrib": -5.8
+          },
+          "TARGET": {
+            "n": 433.7,
+            "avg": 220.0,
+            "contrib": 156.9
+          }
+        }
+      },
+      {
+        "name": "rev100",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 1.0,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -92.21363954470685,
+        "median": -89.94213518481055,
+        "worst": -26.507270741991043,
+        "std": 36.98687662488018,
+        "pass66": 21,
+        "pass80": 19,
+        "pass100": 13,
+        "trades": 554.4666666666667,
+        "total": -50729.32920986626,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 112.1,
+            "avg": 132.4,
+            "contrib": 26.8
+          },
+          "FLIP": {
+            "n": 20.0,
+            "avg": -3002.5,
+            "contrib": -108.5
+          },
+          "PANIC": {
+            "n": 19.4,
+            "avg": -4607.1,
+            "contrib": -161.2
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -2828.1,
+            "contrib": -7.0
+          },
+          "TARGET": {
+            "n": 401.6,
+            "avg": 219.3,
+            "contrib": 158.9
+          }
+        }
+      },
+      {
+        "name": "pan90_20",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.9,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -91.18802605996818,
+        "median": -92.85866001047847,
+        "worst": -10.579129642616792,
+        "std": 37.41852708367976,
+        "pass66": 21,
+        "pass80": 19,
+        "pass100": 13,
+        "trades": 540.1333333333333,
+        "total": -48896.07799150936,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 110.4,
+            "avg": 131.8,
+            "contrib": 26.9
+          },
+          "FLIP": {
+            "n": 19.8,
+            "avg": -3094.0,
+            "contrib": -113.6
+          },
+          "PANIC": {
+            "n": 16.4,
+            "avg": -5148.5,
+            "contrib": -156.0
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -3088.3,
+            "contrib": -7.4
+          },
+          "TARGET": {
+            "n": 392.2,
+            "avg": 220.0,
+            "contrib": 159.7
+          }
+        }
+      },
+      {
+        "name": "look2",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 2,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -83.83138380119975,
+        "median": -79.4436145530525,
+        "worst": -3.9759629750494367,
+        "std": 34.01070636955458,
+        "pass66": 23,
+        "pass80": 15,
+        "pass100": 8,
+        "trades": 585.8,
+        "total": -48623.731494632695,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 121.2,
+            "avg": 131.1,
+            "contrib": 27.1
+          },
+          "FLIP": {
+            "n": 20.7,
+            "avg": -3025.9,
+            "contrib": -107.1
+          },
+          "PANIC": {
+            "n": 19.7,
+            "avg": -4575.6,
+            "contrib": -154.1
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -3012.1,
+            "contrib": -6.9
+          },
+          "TARGET": {
+            "n": 422.8,
+            "avg": 219.2,
+            "contrib": 158.2
+          }
+        }
+      },
+      {
+        "name": "tgt2_4",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 2,
+          "target_max": 4,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -82.24003132081336,
+        "median": -82.05050636454418,
+        "worst": -25.301828078909637,
+        "std": 26.463973287191404,
+        "pass66": 22,
+        "pass80": 17,
+        "pass100": 6,
+        "trades": 721.5,
+        "total": -59603.5667023245,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 51.5,
+            "avg": 106.6,
+            "contrib": 7.6
+          },
+          "FLIP": {
+            "n": 19.0,
+            "avg": -3206.6,
+            "contrib": -84.6
+          },
+          "PANIC": {
+            "n": 19.5,
+            "avg": -4668.4,
+            "contrib": -126.4
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -3044.1,
+            "contrib": -7.0
+          },
+          "TARGET": {
+            "n": 629.8,
+            "avg": 147.9,
+            "contrib": 129.1
+          }
+        }
+      },
+      {
+        "name": "pan99_10",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.1,
+          "panic_pain_min": 0.99,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -77.964782129327,
+        "median": -77.17842930611823,
+        "worst": -16.523142155349515,
+        "std": 35.70266198059027,
+        "pass66": 18,
+        "pass80": 13,
+        "pass100": 9,
+        "trades": 491.23333333333335,
+        "total": -37630.015648582696,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 96.9,
+            "avg": 131.8,
+            "contrib": 26.0
+          },
+          "FLIP": {
+            "n": 21.7,
+            "avg": -3365.6,
+            "contrib": -148.4
+          },
+          "PANIC": {
+            "n": 9.2,
+            "avg": -5788.0,
+            "contrib": -108.0
+          },
+          "STOP": {
+            "n": 1.5,
+            "avg": -3048.2,
+            "contrib": -9.3
+          },
+          "TARGET": {
+            "n": 362.0,
+            "avg": 219.8,
+            "contrib": 162.0
+          }
+        }
+      },
+      {
+        "name": "cut6",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.6,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -77.79566247720781,
+        "median": -74.29006804747046,
+        "worst": -31.120047310699142,
+        "std": 26.81818349818792,
+        "pass66": 21,
+        "pass80": 13,
+        "pass100": 7,
+        "trades": 639.9,
+        "total": -49311.22885586338,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 262.9,
+            "avg": 126.5,
+            "contrib": 51.9
+          },
+          "FLIP": {
+            "n": 19.8,
+            "avg": -3032.4,
+            "contrib": -93.8
+          },
+          "PANIC": {
+            "n": 19.2,
+            "avg": -4660.9,
+            "contrib": -139.8
+          },
+          "STOP": {
+            "n": 1.8,
+            "avg": -2756.3,
+            "contrib": -7.9
+          },
+          "TARGET": {
+            "n": 336.2,
+            "avg": 214.4,
+            "contrib": 112.6
+          }
+        }
+      },
+      {
+        "name": "pan60_20",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.6,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -77.58060840370197,
+        "median": -78.31581897661638,
+        "worst": -30.80714657980468,
+        "std": 26.271890938997743,
+        "pass66": 21,
+        "pass80": 14,
+        "pass100": 6,
+        "trades": 631.9666666666667,
+        "total": -47356.52721049671,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 127.6,
+            "avg": 131.1,
+            "contrib": 26.5
+          },
+          "FLIP": {
+            "n": 18.9,
+            "avg": -2812.9,
+            "contrib": -84.0
+          },
+          "PANIC": {
+            "n": 29.6,
+            "avg": -3643.1,
+            "contrib": -170.6
+          },
+          "STOP": {
+            "n": 1.6,
+            "avg": -2833.6,
+            "contrib": -7.0
+          },
+          "TARGET": {
+            "n": 454.4,
+            "avg": 219.7,
+            "contrib": 157.9
+          }
+        }
+      },
+      {
+        "name": "look8",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 8,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -69.24630236043544,
+        "median": -62.650513916198406,
+        "worst": -4.774904080511615,
+        "std": 33.41895602358021,
+        "pass66": 13,
+        "pass80": 10,
+        "pass100": 4,
+        "trades": 544.0666666666667,
+        "total": -37240.00164779216,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 113.0,
+            "avg": 131.9,
+            "contrib": 27.4
+          },
+          "FLIP": {
+            "n": 18.0,
+            "avg": -3002.9,
+            "contrib": -99.3
+          },
+          "PANIC": {
+            "n": 17.4,
+            "avg": -4632.1,
+            "contrib": -148.1
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -2873.1,
+            "contrib": -7.6
+          },
+          "TARGET": {
+            "n": 394.2,
+            "avg": 220.0,
+            "contrib": 159.4
+          }
+        }
+      },
+      {
+        "name": "look12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 12,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -65.80957779569887,
+        "median": -59.365409826882654,
+        "worst": -10.93130027218752,
+        "std": 30.799263373630012,
+        "pass66": 12,
+        "pass80": 6,
+        "pass100": 5,
+        "trades": 518.0333333333333,
+        "total": -33803.86713949172,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 112.3,
+            "avg": 130.6,
+            "contrib": 28.3
+          },
+          "FLIP": {
+            "n": 17.8,
+            "avg": -3022.3,
+            "contrib": -103.7
+          },
+          "PANIC": {
+            "n": 15.4,
+            "avg": -4710.4,
+            "contrib": -140.0
+          },
+          "STOP": {
+            "n": 1.3,
+            "avg": -2862.4,
+            "contrib": -7.0
+          },
+          "TARGET": {
+            "n": 371.3,
+            "avg": 219.5,
+            "contrib": 157.4
+          }
+        }
+      }
+    ]
+  },
+  "combo": {
+    "seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026,
+      2027,
+      2028,
+      2029
+    ],
+    "ranked": [
+      {
+        "name": "cb_cut01_rem1_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -130.1551948560504,
+        "median": -117.03037072548646,
+        "worst": -51.92451729285667,
+        "std": 52.362534642967375,
+        "pass66": 26,
+        "pass80": 25,
+        "pass100": 19,
+        "trades": 435.53333333333336,
+        "total": -57847.35776271292,
+        "exits": {
+          "FLIP": {
+            "n": 19.3,
+            "avg": -3134.2,
+            "contrib": -139.1
+          },
+          "PANIC": {
+            "n": 18.3,
+            "avg": -4648.4,
+            "contrib": -195.0
+          },
+          "TARGET": {
+            "n": 397.9,
+            "avg": 224.8,
+            "contrib": 205.4
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -124.68280601986949,
+        "median": -121.35210907408103,
+        "worst": -54.88625197346253,
+        "std": 38.09705179340341,
+        "pass66": 28,
+        "pass80": 25,
+        "pass100": 21,
+        "trades": 440.03333333333336,
+        "total": -55369.78471877019,
+        "exits": {
+          "FLIP": {
+            "n": 19.5,
+            "avg": -3139.8,
+            "contrib": -138.9
+          },
+          "PANIC": {
+            "n": 17.2,
+            "avg": -4598.3,
+            "contrib": -180.1
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -2863.2,
+            "contrib": -9.3
+          },
+          "TARGET": {
+            "n": 401.9,
+            "avg": 224.6,
+            "contrib": 205.2
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look0_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -116.61063954043614,
+        "median": -110.38720844077514,
+        "worst": -57.506380856625334,
+        "std": 36.15396380292308,
+        "pass66": 28,
+        "pass80": 23,
+        "pass100": 20,
+        "trades": 503.26666666666665,
+        "total": -58856.24042549075,
+        "exits": {
+          "FLIP": {
+            "n": 21.3,
+            "avg": -3062.7,
+            "contrib": -129.8
+          },
+          "PANIC": {
+            "n": 20.1,
+            "avg": -4559.9,
+            "contrib": -181.8
+          },
+          "STOP": {
+            "n": 1.6,
+            "avg": -2904.5,
+            "contrib": -9.2
+          },
+          "TARGET": {
+            "n": 460.3,
+            "avg": 224.7,
+            "contrib": 205.5
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem1_look1_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -113.84801035107259,
+        "median": -109.06326131800782,
+        "worst": -12.221500497931222,
+        "std": 49.172579497543204,
+        "pass66": 26,
+        "pass80": 23,
+        "pass100": 18,
+        "trades": 389.93333333333334,
+        "total": -43871.391473461204,
+        "exits": {
+          "FLIP": {
+            "n": 18.2,
+            "avg": -3318.1,
+            "contrib": -154.6
+          },
+          "PANIC": {
+            "n": 11.7,
+            "avg": -5518.5,
+            "contrib": -165.1
+          },
+          "TARGET": {
+            "n": 360.1,
+            "avg": 224.4,
+            "contrib": 207.2
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem1_look0_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -112.7966807739792,
+        "median": -122.34871004871407,
+        "worst": -47.32480899405447,
+        "std": 29.57055826356688,
+        "pass66": 27,
+        "pass80": 24,
+        "pass100": 20,
+        "trades": 501.1,
+        "total": -56629.19612969252,
+        "exits": {
+          "FLIP": {
+            "n": 20.6,
+            "avg": -3078.8,
+            "contrib": -126.4
+          },
+          "PANIC": {
+            "n": 20.8,
+            "avg": -4624.1,
+            "contrib": -192.2
+          },
+          "TARGET": {
+            "n": 459.7,
+            "avg": 224.7,
+            "contrib": 206.1
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem0_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -111.5256077831078,
+        "median": -109.89125723521175,
+        "worst": -37.30051745050803,
+        "std": 39.49638779674392,
+        "pass66": 26,
+        "pass80": 23,
+        "pass100": 17,
+        "trades": 490.03333333333336,
+        "total": -54182.73172256858,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 106.6,
+            "avg": 131.1,
+            "contrib": 28.5
+          },
+          "FLIP": {
+            "n": 17.2,
+            "avg": -3214.7,
+            "contrib": -112.6
+          },
+          "PANIC": {
+            "n": 18.1,
+            "avg": -4752.1,
+            "contrib": -175.2
+          },
+          "STOP": {
+            "n": 1.1,
+            "avg": -2952.1,
+            "contrib": -6.4
+          },
+          "TARGET": {
+            "n": 347.1,
+            "avg": 219.8,
+            "contrib": 155.7
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look1_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -107.44572009086794,
+        "median": -108.29577017971431,
+        "worst": -36.25441812833169,
+        "std": 38.59078012141255,
+        "pass66": 26,
+        "pass80": 23,
+        "pass100": 17,
+        "trades": 403.3666666666667,
+        "total": -42979.73100878344,
+        "exits": {
+          "FLIP": {
+            "n": 18.7,
+            "avg": -3250.4,
+            "contrib": -151.0
+          },
+          "PANIC": {
+            "n": 11.1,
+            "avg": -5512.9,
+            "contrib": -152.2
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -2870.2,
+            "contrib": -10.2
+          },
+          "TARGET": {
+            "n": 372.1,
+            "avg": 224.6,
+            "contrib": 207.1
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem1_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -104.38960338081431,
+        "median": -93.5451053079058,
+        "worst": -22.625093506855706,
+        "std": 46.75794635253121,
+        "pass66": 25,
+        "pass80": 18,
+        "pass100": 14,
+        "trades": 492.8333333333333,
+        "total": -51357.24929797598,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 105.9,
+            "avg": 132.3,
+            "contrib": 28.4
+          },
+          "FLIP": {
+            "n": 18.7,
+            "avg": -3146.1,
+            "contrib": -119.6
+          },
+          "PANIC": {
+            "n": 17.3,
+            "avg": -4805.3,
+            "contrib": -168.4
+          },
+          "TARGET": {
+            "n": 350.9,
+            "avg": 219.9,
+            "contrib": 156.6
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem1_look0_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -101.82634512842836,
+        "median": -91.91813960362481,
+        "worst": -48.007646629850214,
+        "std": 39.18231456214662,
+        "pass66": 25,
+        "pass80": 19,
+        "pass100": 11,
+        "trades": 450.6666666666667,
+        "total": -46368.82451228218,
+        "exits": {
+          "FLIP": {
+            "n": 19.7,
+            "avg": -3203.0,
+            "contrib": -140.0
+          },
+          "PANIC": {
+            "n": 14.1,
+            "avg": -5417.6,
+            "contrib": -169.1
+          },
+          "TARGET": {
+            "n": 416.9,
+            "avg": 224.8,
+            "contrib": 208.0
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem1_look0_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -100.49465699031632,
+        "median": -97.04306215299749,
+        "worst": -40.21924062376285,
+        "std": 34.58031791100179,
+        "pass66": 27,
+        "pass80": 22,
+        "pass100": 14,
+        "trades": 559.6333333333333,
+        "total": -55462.69985487876,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 112.6,
+            "avg": 131.4,
+            "contrib": 26.4
+          },
+          "FLIP": {
+            "n": 20.8,
+            "avg": -2984.1,
+            "contrib": -111.1
+          },
+          "PANIC": {
+            "n": 21.1,
+            "avg": -4626.2,
+            "contrib": -174.1
+          },
+          "TARGET": {
+            "n": 405.1,
+            "avg": 219.7,
+            "contrib": 159.1
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look0_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -96.73536035163303,
+        "median": -102.01035251667216,
+        "worst": -41.01673133145425,
+        "std": 32.6735010573437,
+        "pass66": 23,
+        "pass80": 23,
+        "pass100": 15,
+        "trades": 454.2,
+        "total": -44661.07235365688,
+        "exits": {
+          "FLIP": {
+            "n": 19.6,
+            "avg": -3230.4,
+            "contrib": -139.4
+          },
+          "PANIC": {
+            "n": 13.0,
+            "avg": -5368.7,
+            "contrib": -153.3
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -3032.5,
+            "contrib": -11.3
+          },
+          "TARGET": {
+            "n": 419.9,
+            "avg": 224.7,
+            "contrib": 207.7
+          }
+        }
+      },
+      {
+        "name": "v12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -96.00462734948545,
+        "median": -96.48152427472658,
+        "worst": -18.545358825218287,
+        "std": 31.867221363700235,
+        "pass66": 26,
+        "pass80": 22,
+        "pass100": 11,
+        "trades": 564.3,
+        "total": -53329.24648090285,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 116.0,
+            "avg": 131.9,
+            "contrib": 27.1
+          },
+          "FLIP": {
+            "n": 20.6,
+            "avg": -3018.4,
+            "contrib": -110.0
+          },
+          "PANIC": {
+            "n": 19.6,
+            "avg": -4667.1,
+            "contrib": -162.1
+          },
+          "STOP": {
+            "n": 1.5,
+            "avg": -2851.9,
+            "contrib": -7.7
+          },
+          "TARGET": {
+            "n": 406.6,
+            "avg": 219.1,
+            "contrib": 157.9
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem0_look0_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -90.112733434157,
+        "median": -96.11127454625864,
+        "worst": -3.3387771639138424,
+        "std": 39.1851775452561,
+        "pass66": 20,
+        "pass80": 17,
+        "pass100": 13,
+        "trades": 505.6,
+        "total": -45583.80662909723,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 100.3,
+            "avg": 131.6,
+            "contrib": 26.1
+          },
+          "FLIP": {
+            "n": 19.6,
+            "avg": -3124.4,
+            "contrib": -121.1
+          },
+          "PANIC": {
+            "n": 13.7,
+            "avg": -5438.6,
+            "contrib": -147.4
+          },
+          "STOP": {
+            "n": 1.4,
+            "avg": -3018.0,
+            "contrib": -8.2
+          },
+          "TARGET": {
+            "n": 370.6,
+            "avg": 219.5,
+            "contrib": 160.9
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem1_look0_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -89.4009401406199,
+        "median": -87.34923546400637,
+        "worst": -3.3387771639138424,
+        "std": 38.56527159897689,
+        "pass66": 19,
+        "pass80": 17,
+        "pass100": 11,
+        "trades": 505.6,
+        "total": -45011.10894394259,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 100.4,
+            "avg": 132.1,
+            "contrib": 26.2
+          },
+          "FLIP": {
+            "n": 19.7,
+            "avg": -3115.7,
+            "contrib": -121.2
+          },
+          "PANIC": {
+            "n": 14.2,
+            "avg": -5495.0,
+            "contrib": -154.7
+          },
+          "TARGET": {
+            "n": 371.3,
+            "avg": 219.1,
+            "contrib": 160.9
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem0_look1_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -85.71112319194656,
+        "median": -78.78925031690997,
+        "worst": 7.2607203936281115,
+        "std": 44.88517042030646,
+        "pass66": 20,
+        "pass80": 14,
+        "pass100": 12,
+        "trades": 457.7,
+        "total": -38482.44281583457,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 95.5,
+            "avg": 130.4,
+            "contrib": 27.2
+          },
+          "FLIP": {
+            "n": 17.4,
+            "avg": -3284.5,
+            "contrib": -125.1
+          },
+          "PANIC": {
+            "n": 10.9,
+            "avg": -5645.7,
+            "contrib": -134.5
+          },
+          "STOP": {
+            "n": 1.8,
+            "avg": -2808.7,
+            "contrib": -11.0
+          },
+          "TARGET": {
+            "n": 332.1,
+            "avg": 219.7,
+            "contrib": 159.4
+          }
+        }
+      },
+      {
+        "name": "cb_cut00_rem1_look1_pan1",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.5,
+          "panic_pain_min": 0.97,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -80.38410787885731,
+        "median": -87.0650821165683,
+        "worst": 46.56146769921453,
+        "std": 44.8204863530662,
+        "pass66": 18,
+        "pass80": 16,
+        "pass100": 11,
+        "trades": 450.8,
+        "total": -35473.29602702429,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 94.2,
+            "avg": 130.5,
+            "contrib": 27.3
+          },
+          "FLIP": {
+            "n": 17.3,
+            "avg": -3284.6,
+            "contrib": -126.3
+          },
+          "PANIC": {
+            "n": 11.0,
+            "avg": -5718.9,
+            "contrib": -139.5
+          },
+          "TARGET": {
+            "n": 328.2,
+            "avg": 219.7,
+            "contrib": 160.0
+          }
+        }
+      }
+    ]
+  },
+  "confirm": {
+    "test50": [
+      {
+        "name": "cb_cut01_rem1_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -118.98428160569625,
+        "median": -122.09361490046095,
+        "worst": -27.54059371260945,
+        "std": 44.4673971715226,
+        "pass66": 45,
+        "pass80": 39,
+        "pass100": 32,
+        "trades": 444.8,
+        "total": -52866.692004034,
+        "exits": {
+          "FLIP": {
+            "n": 19.4,
+            "avg": -3149.5,
+            "contrib": -137.4
+          },
+          "PANIC": {
+            "n": 17.9,
+            "avg": -4640.2,
+            "contrib": -186.5
+          },
+          "TARGET": {
+            "n": 407.5,
+            "avg": 224.7,
+            "contrib": 205.8
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -116.0780302763877,
+        "median": -111.66852296674708,
+        "worst": -27.54059371260945,
+        "std": 46.52908998435771,
+        "pass66": 44,
+        "pass80": 37,
+        "pass100": 30,
+        "trades": 448.6,
+        "total": -51985.71562472661,
+        "exits": {
+          "FLIP": {
+            "n": 19.1,
+            "avg": -3176.9,
+            "contrib": -135.1
+          },
+          "PANIC": {
+            "n": 17.1,
+            "avg": -4598.3,
+            "contrib": -175.5
+          },
+          "STOP": {
+            "n": 1.5,
+            "avg": -2873.5,
+            "contrib": -9.7
+          },
+          "TARGET": {
+            "n": 410.9,
+            "avg": 224.6,
+            "contrib": 205.7
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look0_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -114.40816041896183,
+        "median": -108.18363066494369,
+        "worst": -50.28629878381788,
+        "std": 40.14194713102569,
+        "pass66": 44,
+        "pass80": 39,
+        "pass100": 27,
+        "trades": 505.26,
+        "total": -57990.69892902378,
+        "exits": {
+          "FLIP": {
+            "n": 20.9,
+            "avg": -3093.0,
+            "contrib": -128.1
+          },
+          "PANIC": {
+            "n": 20.2,
+            "avg": -4522.8,
+            "contrib": -181.0
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -2951.1,
+            "contrib": -9.7
+          },
+          "TARGET": {
+            "n": 462.5,
+            "avg": 224.4,
+            "contrib": 205.4
+          }
+        }
+      },
+      {
+        "name": "v12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -99.73486684371979,
+        "median": -102.33612787852601,
+        "worst": -42.37367662802131,
+        "std": 31.030479719994336,
+        "pass66": 42,
+        "pass80": 36,
+        "pass100": 27,
+        "trades": 555.1,
+        "total": -54647.795371541826,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 115.4,
+            "avg": 131.1,
+            "contrib": 27.2
+          },
+          "FLIP": {
+            "n": 20.0,
+            "avg": -3001.8,
+            "contrib": -107.9
+          },
+          "PANIC": {
+            "n": 20.0,
+            "avg": -4629.1,
+            "contrib": -167.0
+          },
+          "STOP": {
+            "n": 1.7,
+            "avg": -2894.5,
+            "contrib": -8.7
+          },
+          "TARGET": {
+            "n": 398.1,
+            "avg": 219.9,
+            "contrib": 157.7
+          }
+        }
+      }
+    ],
+    "train50": [
+      {
+        "name": "cb_cut01_rem0_look0_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -127.24830394463724,
+        "median": -130.01308836689827,
+        "worst": -60.19209316234138,
+        "std": 29.526570036444344,
+        "pass66": 49,
+        "pass80": 47,
+        "pass100": 38,
+        "trades": 1136.4,
+        "total": -145848.347989913,
+        "exits": {
+          "FLIP": {
+            "n": 57.7,
+            "avg": -2965.4,
+            "contrib": -150.5
+          },
+          "PANIC": {
+            "n": 39.8,
+            "avg": -4876.6,
+            "contrib": -170.7
+          },
+          "STOP": {
+            "n": 3.8,
+            "avg": -2927.3,
+            "contrib": -9.8
+          },
+          "TARGET": {
+            "n": 1035.1,
+            "avg": 224.3,
+            "contrib": 204.3
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem1_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 1.0,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -114.20492486441833,
+        "median": -117.4546900567284,
+        "worst": -32.48219455351635,
+        "std": 26.302111252444647,
+        "pass66": 48,
+        "pass80": 46,
+        "pass100": 36,
+        "trades": 955.54,
+        "total": -110845.04236484128,
+        "exits": {
+          "FLIP": {
+            "n": 46.9,
+            "avg": -3023.9,
+            "contrib": -148.4
+          },
+          "PANIC": {
+            "n": 33.9,
+            "avg": -4815.2,
+            "contrib": -170.8
+          },
+          "TARGET": {
+            "n": 874.8,
+            "avg": 224.3,
+            "contrib": 205.3
+          }
+        }
+      },
+      {
+        "name": "cb_cut01_rem0_look1_pan0",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 20,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.0,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -113.34050017993388,
+        "median": -115.20681700722577,
+        "worst": -62.44176237182604,
+        "std": 24.14175609906395,
+        "pass66": 48,
+        "pass80": 44,
+        "pass100": 37,
+        "trades": 953.9,
+        "total": -109352.45930600898,
+        "exits": {
+          "FLIP": {
+            "n": 45.8,
+            "avg": -3013.4,
+            "contrib": -144.7
+          },
+          "PANIC": {
+            "n": 32.5,
+            "avg": -4816.2,
+            "contrib": -163.9
+          },
+          "STOP": {
+            "n": 3.1,
+            "avg": -2986.3,
+            "contrib": -9.6
+          },
+          "TARGET": {
+            "n": 872.6,
+            "avg": 224.4,
+            "contrib": 205.3
+          }
+        }
+      },
+      {
+        "name": "v12",
+        "params": {
+          "contracts_fixed": 1,
+          "size2_prob": 0.5,
+          "slippage_ticks_per_side": 0.0,
+          "cut_winner_min": 1.0,
+          "remove_before_drag": false,
+          "entry_lookback": 4,
+          "drag_prob": 0.1,
+          "remove_prob": 0.95,
+          "revenge_prob": 0.9,
+          "cut_winner_prob": 0.2,
+          "cut_winner_max": 2.5,
+          "panic_prob": 0.2,
+          "panic_pain_min": 0.8,
+          "stop_min": 40,
+          "stop_max": 80,
+          "target_min": 3,
+          "target_max": 6,
+          "drag_min": 40,
+          "drag_max": 80,
+          "remove_mae_min": 0.0,
+          "flip_speed_pts": 20,
+          "flip_speed_bars": 3,
+          "flip_prob": 0.15,
+          "flip_back_prob": 0.9,
+          "max_flips_per_day": 6
+        },
+        "mean": -105.11668400463952,
+        "median": -104.53206355022239,
+        "worst": -12.723746356423163,
+        "std": 29.780163309759033,
+        "pass66": 44,
+        "pass80": 41,
+        "pass100": 32,
+        "trades": 1324.82,
+        "total": -139773.68627031543,
+        "exits": {
+          "EARLY_EXIT": {
+            "n": 359.0,
+            "avg": 126.3,
+            "contrib": 34.2
+          },
+          "FLIP": {
+            "n": 56.0,
+            "avg": -2989.0,
+            "contrib": -126.4
+          },
+          "PANIC": {
+            "n": 39.6,
+            "avg": -4897.7,
+            "contrib": -146.2
+          },
+          "STOP": {
+            "n": 4.0,
+            "avg": -2967.1,
+            "contrib": -9.0
+          },
+          "TARGET": {
+            "n": 866.2,
+            "avg": 218.6,
+            "contrib": 142.9
+          }
+        }
+      }
+    ]
+  }
+}

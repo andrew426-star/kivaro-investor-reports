@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "es-trading-agent"
+version = "0.1.0"
+description = "ES futures max-loss trading agent, backtest, and T4 sim/live adapter"
+readme = "README_AGENT.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2,<3",
+  "numpy>=1.26,<3",
+  "pyarrow>=16,<24",
+  "zstandard>=0.22,<1",
+  "websockets>=13,<17",
+  "databento>=0.40,<1",
+  "gdown>=5,<6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.8,<1"]
+
+[tool.setuptools.packages.find]
+include = ["trading_agent*"]
+

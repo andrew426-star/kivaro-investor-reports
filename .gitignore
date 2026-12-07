@@ -53,3 +53,7 @@ results/live_actions.jsonl
 results/*.parquet
 results/*.csv
 results/live_actions*.jsonl
+
+# runtime health file (machine-specific)
+results/t4_live_health.json
+results/_night_frames.pkl

@@ -54,11 +54,14 @@ class T4NodeBridge:
         self._lock = asyncio.Lock()
 
     async def start(self):
-        bridge_js = Path(__file__).with_name("t4_proto_bridge.js")
-        if not bridge_js.exists():
-            self._write_bridge(bridge_js)
+        # Prefer the tracked .js bridge; otherwise generate a .txt copy (node runs it as CJS)
+        bridge_path = Path(__file__).with_name("t4_proto_bridge.js")
+        if not bridge_path.exists():
+            bridge_path = bridge_path.with_suffix(".txt")
+            if not bridge_path.exists():
+                self._write_bridge(bridge_path)
         self.proc = await asyncio.create_subprocess_exec(
-            "node", str(bridge_js), str(self.desc_path),
+            "node", str(bridge_path), str(self.desc_path),
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,

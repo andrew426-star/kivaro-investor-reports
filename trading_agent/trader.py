@@ -39,6 +39,9 @@ class Trade:
     max_adverse_excursion: float = 0.0
     max_favorable_excursion: float = 0.0
     session: str = "day"  # day or night
+    tilt_level: float = 0.0     # loss-memory level when the trade was opened
+    mindset: str = "normal"     # normal | escalate | no_loss | flip
+    flip_count: int = 0         # how many reversals in this yo-yo chain led here
 
 
 @dataclass
@@ -61,6 +64,10 @@ class AgentState:
     last_trade_won: bool = False
     trades_today: int = 0
     last_day: Optional[pd.Timestamp] = None
+    tilt: float = 0.0               # weighted average of recent losses (0..1)
+    day_mode: Optional[str] = None  # None | escalate | no_loss | quit (set once per day)
+    flips_today: int = 0
+    bars_in_trade: int = 0
 
 
 class BeginnerTrader:
@@ -83,7 +90,27 @@ class BeginnerTrader:
                  cut_winner_min: float = 1.5, cut_winner_max: float = 4.0,
                  panic_prob: float = 0.5,
                  multi_drag: bool = False,
-                 max_trades_per_day: Optional[int] = None):
+                 max_trades_per_day: Optional[int] = None,
+                 remove_mae_min: Optional[float] = None,
+                 panic_pain_min: float = 0.5,
+                 remove_before_drag: bool = False,
+                 # --- Tilt: weighted memory of recent losers (Tyson, Dec 2026) ---
+                 tilt_decay: float = 0.0,
+                 tilt_loss_ref: float = 1000.0,
+                 tilt_size_extra: float = 0.0,
+                 tilt_max_contracts: int = 4,
+                 tilt_stop_widen: float = 0.0,
+                 tilt_revenge_boost: float = 0.0,
+                 tilt_panic_cut: float = 0.0,
+                 tilt_day_loss: Optional[float] = None,
+                 tilt_hold_prob: float = 0.0,
+                 tilt_quit_prob: float = 0.0,
+                 # --- Speed of adverse move -> reverse / yo-yo ---
+                 flip_speed_pts: Optional[float] = None,
+                 flip_speed_bars: int = 2,
+                 flip_prob: float = 0.0,
+                 flip_back_prob: float = 0.0,
+                 max_flips_per_day: int = 6):
         self.starting_capital = starting_capital
         self.cash = starting_capital
         self.equity_curve: List[dict] = []
@@ -111,6 +138,120 @@ class BeginnerTrader:
         self.panic_prob = panic_prob
         self.multi_drag = multi_drag
         self.max_trades_per_day = max_trades_per_day
+        self.remove_mae_min = remove_mae_min
+        self.panic_pain_min = panic_pain_min
+        self.remove_before_drag = remove_before_drag
+        self.tilt_decay = tilt_decay
+        self.tilt_loss_ref = tilt_loss_ref
+        self.tilt_size_extra = tilt_size_extra
+        self.tilt_max_contracts = tilt_max_contracts
+        self.tilt_stop_widen = tilt_stop_widen
+        self.tilt_revenge_boost = tilt_revenge_boost
+        self.tilt_panic_cut = tilt_panic_cut
+        self.tilt_day_loss = tilt_day_loss
+        self.tilt_hold_prob = tilt_hold_prob
+        self.tilt_quit_prob = tilt_quit_prob
+        self.flip_speed_pts = flip_speed_pts
+        self.flip_speed_bars = flip_speed_bars
+        self.flip_prob = flip_prob
+        self.flip_back_prob = flip_back_prob
+        self.max_flips_per_day = max_flips_per_day
+        # Every new behaviour below is gated on these flags so that, at defaults, no extra
+        # random numbers are drawn and older seeded results (v3-v11) reproduce exactly.
+        self._tilt_on = tilt_decay > 0
+        self._flip_on = flip_speed_pts is not None and (flip_prob > 0 or flip_back_prob > 0)
+
+    # ------------------------------------------------------------------ tilt
+    def _update_tilt(self, pnl: float):
+        """Exponentially weighted memory of losers: each loss pushes tilt toward 1 in
+        proportion to its size (vs tilt_loss_ref); each win lets it decay toward 0."""
+        if not self._tilt_on:
+            return
+        signal = min(1.0, -pnl / self.tilt_loss_ref) if pnl < 0 else 0.0
+        self.state.tilt = self.tilt_decay * self.state.tilt + (1 - self.tilt_decay) * signal
+
+    def _check_day_mode(self):
+        """Once per day, when the day's loss crosses tilt_day_loss, pick a mindset:
+        'no_loss' (refuse to take another loss: hold every loser), 'quit' (done for the
+        day), else 'escalate' (keep trading, bigger)."""
+        if self.tilt_day_loss is None or self.state.day_mode is not None:
+            return
+        if self.state.daily_pnl > -self.tilt_day_loss:
+            return
+        r = np.random.random()
+        if r < self.tilt_hold_prob:
+            self.state.day_mode = 'no_loss'
+        elif r < self.tilt_hold_prob + self.tilt_quit_prob:
+            self.state.day_mode = 'quit'
+        else:
+            self.state.day_mode = 'escalate'
+
+    def _apply_tilt(self, info: dict) -> dict:
+        """Scale size and stop width by the current tilt level (more risk after losers)."""
+        if not self._tilt_on:
+            return info
+        t = self.state.tilt
+        if self.state.day_mode == 'escalate':
+            t = 1.0  # down big on the day and pressing: full tilt
+        info['tilt_level'] = t
+        if t <= 0:
+            return info
+        if self.tilt_size_extra > 0:
+            extra = int(np.floor(t * self.tilt_size_extra + np.random.random()))
+            if extra > 0:
+                info['contracts'] = min(self.tilt_max_contracts, info['contracts'] + extra)
+                info.setdefault('mindset', 'escalate')
+        if self.tilt_stop_widen > 0:
+            widen = 1.0 + self.tilt_stop_widen * t
+            entry = info['entry_price']
+            info['stop_price'] = entry + (info['stop_price'] - entry) * widen
+            info.setdefault('mindset', 'escalate')
+        return info
+
+    def _panic_prob(self) -> float:
+        """Tilted traders dig in ("not taking another loss"): panic exits fade with tilt."""
+        if not self._tilt_on or self.tilt_panic_cut == 0:
+            return self.panic_prob
+        # >0: digs in (panics less); <0: capitulates (panics more) as tilt rises
+        return min(1.0, self.panic_prob * max(0.0, 1.0 - self.tilt_panic_cut * self.state.tilt))
+
+    def _revenge_prob(self) -> float:
+        if not self._tilt_on or self.tilt_revenge_boost <= 0:
+            return self.revenge_prob
+        return min(1.0, self.revenge_prob + self.tilt_revenge_boost * self.state.tilt)
+
+    # -------------------------------------------------------- speed / flips
+    def _adverse_speed(self, trade, close: float, lookback: Optional[pd.DataFrame]) -> float:
+        """Points the market moved against the position over the last flip_speed_bars bars
+        (or since entry if the trade is younger than that)."""
+        n = self.flip_speed_bars
+        if lookback is not None and self.state.bars_in_trade >= n and len(lookback) >= n:
+            ref = lookback['close'].iloc[-n]
+        else:
+            ref = trade.entry_price
+        return (ref - close) if trade.side == 'LONG' else (close - ref)
+
+    def _build_flip(self, trade, close: float, current_time: pd.Timestamp) -> dict:
+        side = 'SHORT' if trade.side == 'LONG' else 'LONG'
+        stop_points = np.random.uniform(self.stop_min, self.stop_max)
+        target_points = np.random.uniform(self.target_min, self.target_max)
+        if side == 'LONG':
+            target_price, stop_price = close + target_points, close - stop_points
+        else:
+            target_price, stop_price = close - target_points, close + stop_points
+        return self._apply_tilt({
+            'side': side, 'contracts': trade.contracts, 'entry_price': close,
+            'target_price': target_price, 'stop_price': stop_price,
+            'session': self._session(current_time), 'mindset': 'flip',
+            'flip_count': trade.flip_count + 1,
+        })
+
+    def _mae_allows_remove(self, trade) -> bool:
+        # None keeps the legacy v3-v9 rule (MAE strictly > 5pt) so old results reproduce;
+        # an explicit threshold (v10+) uses MAE >= remove_mae_min, so 0.0 always allows.
+        if self.remove_mae_min is None:
+            return trade.max_adverse_excursion > 5
+        return trade.max_adverse_excursion >= self.remove_mae_min
 
     def _session(self, current_time: pd.Timestamp) -> str:
         t = current_time.tz_convert('America/New_York').time()
@@ -153,13 +294,14 @@ class BeginnerTrader:
             target_price = entry_price - target_points
             stop_price = entry_price + stop_points
 
-        return {
+        return self._apply_tilt({
             'side': signal, 'contracts': contracts,
             'entry_price': entry_price, 'target_price': target_price,
             'stop_price': stop_price, 'session': self._session(current_time),
-        }
+        })
 
-    def check_exit(self, bar: pd.Series, current_time: pd.Timestamp) -> Optional[dict]:
+    def check_exit(self, bar: pd.Series, current_time: pd.Timestamp,
+                   lookback: Optional[pd.DataFrame] = None) -> Optional[dict]:
         if self.state.position == 0 or self.state.current_trade is None:
             return None
         trade = self.state.current_trade
@@ -191,11 +333,31 @@ class BeginnerTrader:
             if trade.stop_price is not None and high >= trade.stop_price:
                 stop_hit = True
 
+        no_loss = self.state.day_mode == 'no_loss'
+
+        # Fast move against us: reverse to go with the market (and yo-yo back on a snap-back)
+        if (self._flip_on and not target_hit and self.state.flips_today < self.max_flips_per_day
+                and self._adverse_speed(trade, close, lookback) >= self.flip_speed_pts):
+            prob = self.flip_back_prob if trade.flip_count > 0 else self.flip_prob
+            if np.random.random() < prob:
+                return {'exit': True, 'exit_price': close, 'exit_reason': 'FLIP',
+                        'mistake_type': 'flip',
+                        'flip_into': self._build_flip(trade, close, current_time)}
+
+        # "I'm not taking another loss today": stop hit -> pull it and hold
+        if no_loss and stop_hit and not target_hit and not self.state.stop_removed:
+            return {'exit': False, 'action': 'REMOVE_STOP', 'mistake_type': 'no_loss_hold'}
+
         # Cut winner short (fear)
         if not target_hit and not stop_hit and unrealized_points > 0:
             if self.cut_winner_prob > 0 and unrealized_points >= np.random.uniform(self.cut_winner_min, self.cut_winner_max) and np.random.random() < self.cut_winner_prob:
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'EARLY_EXIT',
                         'mistake_type': 'cut_winner_short'}
+
+        # Remove stop (denial) - can be prioritized to create larger losers
+        if self.remove_before_drag and not target_hit and stop_hit and not self.state.stop_removed:
+            if np.random.random() < self.remove_prob and self._mae_allows_remove(trade):
+                return {'exit': False, 'action': 'REMOVE_STOP', 'mistake_type': 'remove_stop'}
 
         # Drag stop (hope) - very aggressive
         if not target_hit and stop_hit and not self.state.stop_removed:
@@ -210,12 +372,12 @@ class BeginnerTrader:
 
         # Remove stop (denial)
         if not target_hit and stop_hit and not self.state.stop_removed:
-            if np.random.random() < self.remove_prob and trade.max_adverse_excursion > 5:
+            if np.random.random() < self.remove_prob and self._mae_allows_remove(trade):
                 return {'exit': False, 'action': 'REMOVE_STOP', 'mistake_type': 'remove_stop'}
 
         # Panic exit with larger loss
-        if not target_hit and not stop_hit:
-            if self.state.pain_level > 0.5 and np.random.random() < self.panic_prob:
+        if not target_hit and not stop_hit and not no_loss:
+            if self.state.pain_level > self.panic_pain_min and np.random.random() < self._panic_prob():
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'PANIC',
                         'mistake_type': 'panic'}
 
@@ -251,7 +413,7 @@ class BeginnerTrader:
     def should_revenge_trade(self, bar: pd.Series, current_time: pd.Timestamp) -> Optional[dict]:
         if self.state.position != 0 or self.state.last_trade_won:
             return None
-        if np.random.random() < self.revenge_prob:
+        if np.random.random() < self._revenge_prob():
             contracts = 2 if np.random.random() < 0.5 else 1
             entry_price = bar['close']
             side = 'SHORT' if self.state.last_trade_side == 'LONG' else 'LONG'
@@ -263,9 +425,9 @@ class BeginnerTrader:
             else:
                 target_price = entry_price - target_points
                 stop_price = entry_price + stop_points
-            return {'side': side, 'contracts': contracts, 'entry_price': entry_price,
+            return self._apply_tilt({'side': side, 'contracts': contracts, 'entry_price': entry_price,
                     'target_price': target_price, 'stop_price': stop_price,
-                    'is_revenge': True, 'session': self._session(current_time)}
+                    'is_revenge': True, 'session': self._session(current_time)})
         return None
 
     def enter_trade(self, entry_info: dict, current_time: pd.Timestamp):
@@ -281,7 +443,11 @@ class BeginnerTrader:
             fill_entry_price=fill_entry,
             target_price=entry_info['target_price'], stop_price=entry_info['stop_price'],
             session=entry_info.get('session', 'day'),
+            tilt_level=entry_info.get('tilt_level', self.state.tilt),
+            mindset=entry_info.get('mindset', 'normal'),
+            flip_count=entry_info.get('flip_count', 0),
         )
+        self.state.bars_in_trade = 0
         if entry_info.get('is_revenge'):
             trade.mistake_type = 'revenge'
         self.state.current_trade = trade
@@ -317,6 +483,10 @@ class BeginnerTrader:
         self.state.last_trade_side = trade.side
         self.state.daily_pnl += net_pnl
         self.update_emotion(net_pnl)
+        self._update_tilt(net_pnl)
+        self._check_day_mode()
+        if trade.exit_reason == 'FLIP':
+            self.state.flips_today += 1
         self.state.position = 0
         self.state.contracts = 0
         self.state.entry_price = 0.0
@@ -334,12 +504,22 @@ class BeginnerTrader:
             self.state.last_day = bar_date
             self.state.daily_pnl = 0.0
             self.state.trades_today = 0
+            self.state.day_mode = None
+            self.state.flips_today = 0
 
         if self.state.position != 0:
-            exit_info = self.check_exit(bar, current_time)
+            self.state.bars_in_trade += 1
+            exit_info = self.check_exit(bar, current_time, lookback)
             if exit_info is not None:
                 if exit_info.get('exit'):
                     self.exit_trade(exit_info, current_time)
+                    flip_into = exit_info.get('flip_into')
+                    if flip_into is not None:
+                        self.enter_trade(flip_into, current_time)
+                        return {'action': 'FLIP', 'side': flip_into['side'],
+                                'flip_count': flip_into['flip_count']}
+                    if self.state.day_mode == 'quit':
+                        return {'action': 'EXIT', 'reason': exit_info.get('exit_reason')}
                     revenge_info = self.should_revenge_trade(bar, current_time)
                     if revenge_info is not None:
                         self.enter_trade(revenge_info, current_time)
@@ -350,10 +530,15 @@ class BeginnerTrader:
                     return {'action': 'DRAG_STOP'}
                 elif exit_info.get('action') == 'REMOVE_STOP':
                     self.apply_stop_remove()
+                    if exit_info.get('mistake_type') == 'no_loss_hold':
+                        self.state.current_trade.mindset = 'no_loss'
+                        return {'action': 'REMOVE_STOP', 'reason': 'no_loss_hold'}
                     return {'action': 'REMOVE_STOP'}
 
         if self.state.position == 0:
             if self.max_trades_per_day is not None and self.state.trades_today >= self.max_trades_per_day:
+                return None
+            if self.state.day_mode == 'quit':
                 return None
             revenge_info = self.should_revenge_trade(bar, current_time)
             if revenge_info is not None:
@@ -388,7 +573,9 @@ class BeginnerTrader:
         mistake_counts = {}
         exit_counts = {}
         session_counts = {}
+        mindset_counts = {}
         for t in self.state.trades:
+            mindset_counts[t.mindset] = mindset_counts.get(t.mindset, 0) + 1
             if t.mistake_type:
                 mistake_counts[t.mistake_type] = mistake_counts.get(t.mistake_type, 0) + 1
             exit_counts[t.exit_reason] = exit_counts.get(t.exit_reason, 0) + 1
@@ -402,6 +589,7 @@ class BeginnerTrader:
             'starting_capital': self.starting_capital, 'ending_equity': self.cash,
             'mistake_counts': mistake_counts, 'exit_counts': exit_counts,
             'session_counts': session_counts,
+            'mindset_counts': mindset_counts,
             'avg_win': float(np.mean(wins)) if wins else 0,
             'avg_loss': float(np.mean(losses)) if losses else 0,
             'largest_win': float(max(pnls)) if pnls else 0,

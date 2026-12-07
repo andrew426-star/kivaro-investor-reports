@@ -63,6 +63,9 @@ class LiveTraderBridge:
             qty = abs(self.agent.state.position) or self.agent.state.contracts or 1
             if side:
                 await self.client.submit_market(side, qty, tag=f"TJ-{act}")
+        elif act == "FLIP":
+            # Reversal = flatten + opposite entry; needs the same T4 position reconciliation as EXIT.
+            self.client.log(f"Agent FLIP to {action.get('side')} signaled; reconcile with T4 position/brackets before live reversal.", "warn")
         elif act == "EXIT":
             # In dry-run-safe live mode, only flatten if our tracked net matches intent.
             # Do not auto-flatten blindly; real T4 brackets/fills need reconciliation.
@@ -95,6 +98,25 @@ def parse_args():
     p.add_argument("--multi-drag", action="store_true")
     p.add_argument("--max-trades-per-day", type=int, default=None)
     p.add_argument("--slippage-ticks-per-side", type=float, default=0.0)
+    p.add_argument("--remove-mae-min", type=float, default=None,
+                   help="Min MAE (pts) before stop removal; default keeps legacy >5pt rule")
+    p.add_argument("--panic-pain-min", type=float, default=0.5)
+    p.add_argument("--remove-before-drag", action="store_true")
+    p.add_argument("--tilt-decay", type=float, default=0.0)
+    p.add_argument("--tilt-loss-ref", type=float, default=1000.0)
+    p.add_argument("--tilt-size-extra", type=float, default=0.0)
+    p.add_argument("--tilt-max-contracts", type=int, default=4)
+    p.add_argument("--tilt-stop-widen", type=float, default=0.0)
+    p.add_argument("--tilt-revenge-boost", type=float, default=0.0)
+    p.add_argument("--tilt-panic-cut", type=float, default=0.0)
+    p.add_argument("--tilt-day-loss", type=float, default=None)
+    p.add_argument("--tilt-hold-prob", type=float, default=0.0)
+    p.add_argument("--tilt-quit-prob", type=float, default=0.0)
+    p.add_argument("--flip-speed-pts", type=float, default=None)
+    p.add_argument("--flip-speed-bars", type=int, default=2)
+    p.add_argument("--flip-prob", type=float, default=0.0)
+    p.add_argument("--flip-back-prob", type=float, default=0.0)
+    p.add_argument("--max-flips-per-day", type=int, default=6)
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
     return p.parse_args()
 
@@ -129,6 +151,24 @@ async def main():
         multi_drag=args.multi_drag,
         max_trades_per_day=args.max_trades_per_day,
         slippage_ticks_per_side=args.slippage_ticks_per_side,
+        remove_mae_min=args.remove_mae_min,
+        panic_pain_min=args.panic_pain_min,
+        remove_before_drag=args.remove_before_drag,
+        tilt_decay=args.tilt_decay,
+        tilt_loss_ref=args.tilt_loss_ref,
+        tilt_size_extra=args.tilt_size_extra,
+        tilt_max_contracts=args.tilt_max_contracts,
+        tilt_stop_widen=args.tilt_stop_widen,
+        tilt_revenge_boost=args.tilt_revenge_boost,
+        tilt_panic_cut=args.tilt_panic_cut,
+        tilt_day_loss=args.tilt_day_loss,
+        tilt_hold_prob=args.tilt_hold_prob,
+        tilt_quit_prob=args.tilt_quit_prob,
+        flip_speed_pts=args.flip_speed_pts,
+        flip_speed_bars=args.flip_speed_bars,
+        flip_prob=args.flip_prob,
+        flip_back_prob=args.flip_back_prob,
+        max_flips_per_day=args.max_flips_per_day,
     )
     bridge = LiveTraderBridge(client, agent, dry_run=dry_run)
     out_path = Path(args.actions_out)

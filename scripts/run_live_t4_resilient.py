@@ -1,0 +1,42 @@
+import sys, time, subprocess, os, argparse, json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def parse_args():
+    p = argparse.ArgumentParser(description="Resilient T4 live runner with reconnect/backoff")
+    p.add_argument("--max-retries", type=int, default=int(os.environ.get("T4_MAX_RETRIES", "0")), help="0 = infinite")
+    p.add_argument("--backoff-initial", type=float, default=float(os.environ.get("T4_BACKOFF_INITIAL", "5")))
+    p.add_argument("--backoff-max", type=float, default=float(os.environ.get("T4_BACKOFF_MAX", "120")))
+    p.add_argument("--health-file", default=os.environ.get("T4_HEALTH_FILE", "results/t4_live_health.json"))
+    p.add_argument("live_args", nargs=argparse.REMAINDER)
+    return p.parse_args()
+
+def write_health(path, **data):
+    p = ROOT / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **data}
+    p.write_text(json.dumps(payload, indent=2))
+
+def main():
+    args = parse_args()
+    live_args = [a for a in args.live_args if a != "--"]
+    cmd = [sys.executable, "scripts/run_live_t4.py"] + live_args
+    attempt = 0
+    backoff = args.backoff_initial
+    while True:
+        attempt += 1
+        write_health(args.health_file, status="starting", attempt=attempt, cmd=cmd)
+        rc = subprocess.run(cmd, cwd=ROOT).returncode
+        write_health(args.health_file, status="exited", attempt=attempt, returncode=rc, backoff=backoff)
+        if rc == 0:
+            return 0
+        if args.max_retries and attempt >= args.max_retries:
+            write_health(args.health_file, status="failed", attempt=attempt, returncode=rc)
+            return rc
+        print(f"[t4-supervisor] attempt {attempt} exited rc={rc}; reconnecting in {backoff:.1f}s", flush=True)
+        time.sleep(backoff)
+        backoff = min(args.backoff_max, max(args.backoff_initial, backoff * 2))
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -9,6 +9,8 @@ def parse_args():
     p.add_argument("--backoff-initial", type=float, default=float(os.environ.get("T4_BACKOFF_INITIAL", "5")))
     p.add_argument("--backoff-max", type=float, default=float(os.environ.get("T4_BACKOFF_MAX", "120")))
     p.add_argument("--health-file", default=os.environ.get("T4_HEALTH_FILE", "results/t4_live_health.json"))
+    p.add_argument("--until", default=None,
+                   help="ISO time with offset: keep reconnecting until then, and pass it on as --stop-at")
     p.add_argument("live_args", nargs=argparse.REMAINDER)
     return p.parse_args()
 
@@ -22,6 +24,11 @@ def main():
     args = parse_args()
     live_args = [a for a in args.live_args if a != "--"]
     cmd = [sys.executable, "scripts/run_live_t4.py"] + live_args
+    until = None
+    if args.until:
+        from datetime import datetime, timezone
+        until = datetime.fromisoformat(args.until)
+        cmd += ["--stop-at", args.until]
     attempt = 0
     backoff = args.backoff_initial
     while True:
@@ -29,8 +36,16 @@ def main():
         write_health(args.health_file, status="starting", attempt=attempt, cmd=cmd)
         rc = subprocess.run(cmd, cwd=ROOT).returncode
         write_health(args.health_file, status="exited", attempt=attempt, returncode=rc, backoff=backoff)
-        if rc == 0:
+        if until is not None:
+            from datetime import datetime, timezone
+            if datetime.now(timezone.utc) >= until:
+                write_health(args.health_file, status="done", attempt=attempt, returncode=rc)
+                return 0
+        elif rc == 0:
             return 0
+        if rc == 2:
+            write_health(args.health_file, status="failed", attempt=attempt, returncode=rc, reason="login refused")
+            return rc
         if args.max_retries and attempt >= args.max_retries:
             write_health(args.health_file, status="failed", attempt=attempt, returncode=rc)
             return rc

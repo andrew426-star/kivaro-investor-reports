@@ -57,3 +57,4 @@ results/live_actions*.jsonl
 # runtime health file (machine-specific)
 results/t4_live_health.json
 results/_night_frames.pkl
+results/t4_night_*

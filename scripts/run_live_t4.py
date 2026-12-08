@@ -118,6 +118,9 @@ def parse_args():
     p.add_argument("--flip-back-prob", type=float, default=0.0)
     p.add_argument("--max-flips-per-day", type=int, default=6)
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
+    p.add_argument("--stop-at", default=None,
+                   help="ISO time with offset (e.g. 2026-12-09T09:30:00-05:00): disconnect cleanly at this time")
+    p.add_argument("--stats-out", default=None, help="Append final agent stats as one JSON line to this file")
     return p.parse_args()
 
 
@@ -174,15 +177,29 @@ async def main():
     out_path = Path(args.actions_out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
+    written = 0
+
+    def flush_actions():
+        nonlocal written
+        if len(bridge.actions) > written:
+            with out_path.open("a", encoding="utf-8") as f:
+                for rec in bridge.actions[written:]:
+                    f.write(json.dumps(rec, default=str) + "\n")
+            written = len(bridge.actions)
+
     async def write_actions():
-        last = 0
         while not client._stop.is_set():
             await asyncio.sleep(5)
-            if len(bridge.actions) > last:
-                with out_path.open("a", encoding="utf-8") as f:
-                    for rec in bridge.actions[last:]:
-                        f.write(json.dumps(rec, default=str) + "\n")
-                last = len(bridge.actions)
+            flush_actions()
+
+    async def stop_at(when: datetime):
+        delay = (when - datetime.now(timezone.utc)).total_seconds()
+        if delay > 0:
+            await asyncio.sleep(delay)
+        client.log(f"Reached --stop-at {when.isoformat()}; disconnecting.", "warn")
+        client._stop.set()
+        if client.ws is not None:
+            await client.ws.close()
 
     def _stop(*_):
         client.log("Stopping live adapter...", "warn")
@@ -194,21 +211,35 @@ async def main():
         except Exception:
             pass
 
+    stop_when = datetime.fromisoformat(args.stop_at) if args.stop_at else None
+    if stop_when is not None and stop_when <= datetime.now(timezone.utc):
+        client.log(f"--stop-at {args.stop_at} already passed; not connecting.", "warn")
+        return 0
     writer = asyncio.create_task(write_actions())
+    stopper = asyncio.create_task(stop_at(stop_when)) if stop_when else None
     try:
         await client.connect()
     finally:
         client._stop.set()
         writer.cancel()
-        # final flush
-        if bridge.actions:
-            with out_path.open("a", encoding="utf-8") as f:
-                for rec in bridge.actions:
-                    pass
+        if stopper:
+            stopper.cancel()
+        flush_actions()
         stats = agent.get_stats()
         client.log(f"Final agent stats snapshot: {json.dumps(stats, default=str)}")
+        if args.stats_out:
+            sp = Path(args.stats_out)
+            sp.parent.mkdir(parents=True, exist_ok=True)
+            with sp.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"ended": datetime.now(timezone.utc).isoformat(), "seed": args.seed,
+                                    "stats": stats}, default=str) + "\n")
         await client.stop()
+    if client.status == "error":
+        return 2   # login refused: retrying will not help
+    if stop_when is not None and datetime.now(timezone.utc) < stop_when:
+        return 1   # connection ended early: let the supervisor reconnect
+    return 0
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    raise SystemExit(asyncio.run(main()) or 0)

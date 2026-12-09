@@ -13,6 +13,7 @@ import signal
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -28,23 +29,34 @@ class LiveTraderBridge:
         self.agent = agent
         self.dry_run = dry_run
         self.actions: list[dict] = []
+        self.bars_seen = 0
+        self.last_bar_t: Optional[int] = None
         client.on_bar_complete = self._on_bar_complete_sync
 
+    @staticmethod
+    def prior_bars(history: list, completed: LiveBar, n: int = 50) -> pd.DataFrame:
+        """Bars BEFORE the completed one, as in the backtest (df.iloc[i-50:i]).
+        The aggregator has already appended `completed` to history; including it made the
+        breakout rule (close > recent high) impossible, so only revenge entries ever fired."""
+        prior = [b for b in history[-(n + 1):] if b.t < completed.t][-n:]
+        return pd.DataFrame([{"open": b.o, "high": b.h, "low": b.l, "close": b.c, "volume": b.v} for b in prior])
+
     def _on_bar_complete_sync(self, bar: LiveBar, client: T4Client):
-        # schedule async handling
+        self.bars_seen += 1
+        self.last_bar_t = bar.t
+        lookback = self.prior_bars(client.aggregator.history, bar)   # snapshot now, before more bars arrive
         try:
             loop = asyncio.get_running_loop()
-            loop.create_task(self.on_bar_complete(bar))
+            loop.create_task(self.on_bar_complete(bar, lookback))
         except RuntimeError:
             pass
 
-    async def on_bar_complete(self, bar: LiveBar):
+    async def on_bar_complete(self, bar: LiveBar, lookback: pd.DataFrame):
         ts = pd.Timestamp(bar.t, unit="ms", tz="UTC")
-        lookback = self.client.aggregator.lookback_df(30)
-        if lookback.empty or len(lookback) < 3:
+        if len(lookback) < 3:
             return
         bar_s = pd.Series({"open": bar.o, "high": bar.h, "low": bar.l, "close": bar.c, "volume": bar.v})
-        action = self.agent.on_bar(bar_s, lookback.iloc[:-1] if len(lookback) > 1 else lookback, ts)
+        action = self.agent.on_bar(bar_s, lookback, ts)
         if not action:
             return
         record = {"time": ts.isoformat(), "bar_close": bar.c, "action": action, "net_pos_state": self.agent.state.position}
@@ -217,6 +229,15 @@ async def main():
         return 0
     writer = asyncio.create_task(write_actions())
     stopper = asyncio.create_task(stop_at(stop_when)) if stop_when else None
+
+    async def status_log():
+        # every 15 min: proves the feed is alive even when the agent is quiet
+        while not client._stop.is_set():
+            await asyncio.sleep(900)
+            last = pd.Timestamp(bridge.last_bar_t, unit="ms", tz="UTC").isoformat() if bridge.last_bar_t else None
+            client.log(f"STATUS bars={bridge.bars_seen} last_bar={last} agent_pos={agent.state.position} "
+                       f"trades={len(agent.state.trades)} actions={len(bridge.actions)}")
+    status = asyncio.create_task(status_log())
     try:
         await client.connect()
     finally:
@@ -224,6 +245,7 @@ async def main():
         writer.cancel()
         if stopper:
             stopper.cancel()
+        status.cancel()
         flush_actions()
         stats = agent.get_stats()
         client.log(f"Final agent stats snapshot: {json.dumps(stats, default=str)}")

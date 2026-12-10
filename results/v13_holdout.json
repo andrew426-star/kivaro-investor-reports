@@ -1,0 +1,250 @@
+{
+  "window": "2025-04-28..2026-04-26 night",
+  "seeds": "0-49",
+  "ranked": [
+    {
+      "name": "v13",
+      "params": {
+        "contracts_fixed": 1,
+        "size2_prob": 0.5,
+        "slippage_ticks_per_side": 0.0,
+        "cut_winner_min": 1.0,
+        "remove_before_drag": false,
+        "entry_lookback": 4,
+        "drag_prob": 0.1,
+        "remove_prob": 0.95,
+        "revenge_prob": 0.9,
+        "cut_winner_prob": 0.0,
+        "cut_winner_max": 2.5,
+        "panic_prob": 0.2,
+        "panic_pain_min": 0.8,
+        "stop_min": 40,
+        "stop_max": 80,
+        "target_min": 3,
+        "target_max": 6,
+        "drag_min": 40,
+        "drag_max": 80,
+        "remove_mae_min": 0.0,
+        "flip_speed_pts": 20,
+        "flip_speed_bars": 3,
+        "flip_prob": 0.15,
+        "flip_back_prob": 0.9,
+        "max_flips_per_day": 6
+      },
+      "mean": -173.07481876164513,
+      "median": -172.53605612275246,
+      "worst": -110.62764963354155,
+      "std": 35.55468886042795,
+      "pass66": 50,
+      "pass80": 50,
+      "pass100": 50,
+      "trades": 912.96,
+      "total": -158429.99027451276,
+      "exits": {
+        "FLIP": {
+          "n": 43.7,
+          "avg": -3209.2,
+          "contrib": -153.7
+        },
+        "PANIC": {
+          "n": 41.1,
+          "avg": -4659.3,
+          "contrib": -209.6
+        },
+        "STOP": {
+          "n": 3.6,
+          "avg": -2862.7,
+          "contrib": -11.2
+        },
+        "TARGET": {
+          "n": 824.6,
+          "avg": 224.2,
+          "contrib": 202.5
+        }
+      }
+    },
+    {
+      "name": "v12",
+      "params": {
+        "contracts_fixed": 1,
+        "size2_prob": 0.5,
+        "slippage_ticks_per_side": 0.0,
+        "cut_winner_min": 1.0,
+        "remove_before_drag": false,
+        "entry_lookback": 4,
+        "drag_prob": 0.1,
+        "remove_prob": 0.95,
+        "revenge_prob": 0.9,
+        "cut_winner_prob": 0.2,
+        "cut_winner_max": 2.5,
+        "panic_prob": 0.2,
+        "panic_pain_min": 0.8,
+        "stop_min": 40,
+        "stop_max": 80,
+        "target_min": 3,
+        "target_max": 6,
+        "drag_min": 40,
+        "drag_max": 80,
+        "remove_mae_min": 0.0,
+        "flip_speed_pts": 20,
+        "flip_speed_bars": 3,
+        "flip_prob": 0.15,
+        "flip_back_prob": 0.9,
+        "max_flips_per_day": 6
+      },
+      "mean": -137.73235410892102,
+      "median": -140.54953431959268,
+      "worst": -66.40796642738152,
+      "std": 29.70257454468222,
+      "pass66": 50,
+      "pass80": 47,
+      "pass100": 42,
+      "trades": 1046.74,
+      "total": -143931.4539507981,
+      "exits": {
+        "EARLY_EXIT": {
+          "n": 239.1,
+          "avg": 128.9,
+          "contrib": 29.4
+        },
+        "FLIP": {
+          "n": 43.9,
+          "avg": -3197.0,
+          "contrib": -134.0
+        },
+        "PANIC": {
+          "n": 39.2,
+          "avg": -4648.5,
+          "contrib": -174.0
+        },
+        "STOP": {
+          "n": 3.4,
+          "avg": -2860.6,
+          "contrib": -9.3
+        },
+        "TARGET": {
+          "n": 721.2,
+          "avg": 219.2,
+          "contrib": 151.0
+        }
+      }
+    },
+    {
+      "name": "v13_alt_look20_rem100",
+      "params": {
+        "contracts_fixed": 1,
+        "size2_prob": 0.5,
+        "slippage_ticks_per_side": 0.0,
+        "cut_winner_min": 1.0,
+        "remove_before_drag": false,
+        "entry_lookback": 20,
+        "drag_prob": 0.1,
+        "remove_prob": 1.0,
+        "revenge_prob": 0.9,
+        "cut_winner_prob": 0.0,
+        "cut_winner_max": 2.5,
+        "panic_prob": 0.2,
+        "panic_pain_min": 0.8,
+        "stop_min": 40,
+        "stop_max": 80,
+        "target_min": 3,
+        "target_max": 6,
+        "drag_min": 40,
+        "drag_max": 80,
+        "remove_mae_min": 0.0,
+        "flip_speed_pts": 20,
+        "flip_speed_bars": 3,
+        "flip_prob": 0.15,
+        "flip_back_prob": 0.9,
+        "max_flips_per_day": 6
+      },
+      "mean": -101.66614703085783,
+      "median": -103.689675555789,
+      "worst": -47.302108277836304,
+      "std": 28.352552169751416,
+      "pass66": 46,
+      "pass80": 38,
+      "pass100": 28,
+      "trades": 843.12,
+      "total": -85667.81453040213,
+      "exits": {
+        "FLIP": {
+          "n": 35.7,
+          "avg": -3121.7,
+          "contrib": -132.3
+        },
+        "PANIC": {
+          "n": 31.3,
+          "avg": -4729.1,
+          "contrib": -175.3
+        },
+        "TARGET": {
+          "n": 776.1,
+          "avg": 224.3,
+          "contrib": 206.4
+        }
+      }
+    },
+    {
+      "name": "v13_alt_look20",
+      "params": {
+        "contracts_fixed": 1,
+        "size2_prob": 0.5,
+        "slippage_ticks_per_side": 0.0,
+        "cut_winner_min": 1.0,
+        "remove_before_drag": false,
+        "entry_lookback": 20,
+        "drag_prob": 0.1,
+        "remove_prob": 0.95,
+        "revenge_prob": 0.9,
+        "cut_winner_prob": 0.0,
+        "cut_winner_max": 2.5,
+        "panic_prob": 0.2,
+        "panic_pain_min": 0.8,
+        "stop_min": 40,
+        "stop_max": 80,
+        "target_min": 3,
+        "target_max": 6,
+        "drag_min": 40,
+        "drag_max": 80,
+        "remove_mae_min": 0.0,
+        "flip_speed_pts": 20,
+        "flip_speed_bars": 3,
+        "flip_prob": 0.15,
+        "flip_back_prob": 0.9,
+        "max_flips_per_day": 6
+      },
+      "mean": -99.97926233096456,
+      "median": -97.88314176960614,
+      "worst": -39.59801572883126,
+      "std": 31.460985607924304,
+      "pass66": 42,
+      "pass80": 34,
+      "pass100": 24,
+      "trades": 850.52,
+      "total": -85710.07443420755,
+      "exits": {
+        "FLIP": {
+          "n": 34.1,
+          "avg": -3085.8,
+          "contrib": -123.9
+        },
+        "PANIC": {
+          "n": 31.5,
+          "avg": -4676.2,
+          "contrib": -173.1
+        },
+        "STOP": {
+          "n": 2.6,
+          "avg": -2886.8,
+          "contrib": -8.9
+        },
+        "TARGET": {
+          "n": 782.3,
+          "avg": 224.3,
+          "contrib": 206.3
+        }
+      }
+    }
+  ]
+}

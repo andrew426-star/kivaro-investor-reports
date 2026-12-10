@@ -58,3 +58,6 @@ results/live_actions*.jsonl
 results/t4_live_health.json
 results/_night_frames.pkl
 results/t4_night_*
+results/live_bars*.jsonl
+results/live_meta*.jsonl
+results/live_orders*.jsonl

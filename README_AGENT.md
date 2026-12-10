@@ -61,6 +61,28 @@ Tuning: `scripts/_v13_tune.py` (stages: broad, combo, confirm) → `results/v13_
 ## T4 live (always-on, not serverless)
 Run `scripts/run_live_t4_resilient.py` on a VPS/container worker. It reconnects on websocket drops and writes `results/t4_live_health.json`. Dry-run is the default; use `--live-orders` only with explicit authorization.
 
+**Unattended runs (Windows):** save the key once with `scripts/t4_save_key.ps1`. This stores it DPAPI-encrypted outside the repo. Then run `scripts/t4_night_v13.ps1`, which stops at the next 9:30 ET. Options:
+- `-Until <ISO time>`: stop at a different time.
+- `-Tag <text>`: suffix for the output file names.
+- `-LiveOrders`: send the agent's trades to the sim account.
+
+Output goes to `results/live_actions_v13_t4_<date>.jsonl` (actions), `results/live_stats_v13_t4*.jsonl` (stats), and `results/t4_night_v13_*.log` (log). A reboot, sleep or logoff ends the run.
+
+**Order routing (`--live-orders`, sim only):**
+- **Orders:** every change in the agent's position (entry, exit, flip, or an exit plus a revenge entry in the same bar) goes out as one market order. Stops and targets are managed by the agent, not held as resting orders at T4, so exits fill at market when a 5-minute bar closes. Live fills will differ from the backtest's assumed target and stop prices.
+- **Start check:** the account must be flat when routing starts. If it isn't, routing is refused. `--flatten-orphans` flattens the position instead (use it only on an account dedicated to the agent).
+- **Position check:** each bar, the T4 net position is compared with what was sent. If they disagree for 2 bars, routing halts, the position is flattened, and the agent continues signal-only.
+- **Clean stop:** at `--stop-at` the position is flattened before disconnecting. A crash or Ctrl-C can leave a position open; the next run's start check catches it.
+- **Tests:** offline replay through a fake account matches `run_backtest` trade for trade, and the start check and mismatch halt were also exercised. The order path has not yet been run against T4 itself.
+
+**Daily replay check:** each run records every bar it receives, plus the seed and parameters each time the runner process starts. After the run, `scripts/t4_replay_check.py --tag <date><tag>` rebuilds the agent and replays those bars. It requires every live decision to match, bar by bar, and the run script calls it automatically.
+- Run-script output: the replay result is appended to the run log and saved to `results/replay_check_v13_<date><tag>.json`.
+- What's recorded: `results/live_bars_*`, `live_meta_*` and `live_orders_*` (raw T4 order updates, for fill analysis).
+- Exit codes: 0 = all decisions match, 1 = a mismatch (the first differing action is printed), 2 = missing input.
+- Each process start (for example after a reconnect) is replayed as its own segment, because a restarted agent starts fresh.
+
+The front-month market is picked by expiry date (3rd Friday), not volume. ES Z26 stays selected until 18 Dec 2026, although volume rolls to H27 about a week earlier.
+
 ## Notes
 - Metrics reported to Tyson: commissions removed and slippage set to 0 (gross trade PnL) unless stated otherwise.
 - Rollover/data caveat: old roll-broken front-month series had ~80pt frequent switches; use corrected continuous/backadjusted data and rebuild parquet before trusting rollover-period performance.

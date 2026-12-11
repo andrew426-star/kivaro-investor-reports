@@ -365,6 +365,10 @@ def parse_args():
 # $1.32-2.64). Monthly; trading ends around the 20th of the month before, so it rolls to the month after next on
 # the 14th. T4 ids checked on the SWillson sim login (11 Dec 2026): XCME_Fo 6E (H27), XCME_NY CL (F27); T4 sends
 # ES/NQ/CL prices x100 and 6E x10000 (price_divisor).
+# MBT/MET (CME Micro Bitcoin 0.1 BTC, Micro Ether 0.1 ETH: $0.10 per $1): trade around the clock ("hours": "24x7";
+# T4 showed them open on Friday 11 Dec at 17:12 ET during the equity halt). 5-minute ranges ~20x and ~0.75x ES's
+# (Yahoo, Oct-Dec 2026, weekends a bit quieter): stops $800-1,600 and $30-60. T4 sends MBT in dollars and MET x100.
+# Monthly, expiring the last Friday of the month: the current month until the 20th, then the next.
 MARKETS = {
     "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0,
            "price_divisor": 100.0},
@@ -374,6 +378,10 @@ MARKETS = {
            "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2, "price_divisor": 10000.0},
     "CL": {"exchange_id": "CME_NY", "point_value": 1000.0, "tick_size": 0.01, "point_scale": 0.033,
            "monthly_roll_day": 14, "seed_offset": 3, "price_divisor": 100.0},
+    "MBT": {"exchange_id": "CME_Eq", "point_value": 0.1, "tick_size": 5.0, "point_scale": 20.0,
+            "monthly_roll_day": 20, "monthly_offset": 0, "seed_offset": 4, "price_divisor": 1.0, "hours": "24x7"},
+    "MET": {"exchange_id": "CME_Eq", "point_value": 0.1, "tick_size": 0.5, "point_scale": 0.75,
+            "monthly_roll_day": 20, "monthly_offset": 0, "seed_offset": 5, "price_divisor": 100.0, "hours": "24x7"},
 }
 POINT_SETTINGS = ("stop_min", "stop_max", "target_min", "target_max", "drag_min", "drag_max",
                   "cut_winner_min", "cut_winner_max", "remove_mae_min", "flip_speed_pts")
@@ -448,7 +456,8 @@ async def main():
                             markets=[MarketSpec(m["contract_id"], m["exchange_id"], m["market_id"],
                                                 roll_days=m.get("roll_days", 0),
                                                 price_divisor=m.get("price_divisor"),
-                                                monthly_roll_day=m.get("monthly_roll_day")) for m in mkts])
+                                                monthly_roll_day=m.get("monthly_roll_day"),
+                                                monthly_offset=m.get("monthly_offset", 1)) for m in mkts])
     client = T4Client(config)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     base = base_agent_kwargs(args)
@@ -526,7 +535,8 @@ async def main():
         except Exception:
             pass
 
-    stop_when = effective_stop(datetime.fromisoformat(args.stop_at)) if args.stop_at else None
+    always_open = all(m.get("hours") == "24x7" for m in mkts)
+    stop_when = effective_stop(datetime.fromisoformat(args.stop_at), always_open) if args.stop_at else None
     if stop_when is not None and stop_when != datetime.fromisoformat(args.stop_at):
         client.log(f"--stop-at {args.stop_at} is while the CME market is closed (or within 10 min of a close); "
                    f"stopping and flattening at {stop_when.isoformat()} instead.", "warn")

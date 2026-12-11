@@ -37,11 +37,14 @@ def last_close_before(when: datetime) -> datetime:
         d -= timedelta(days=1)
 
 
-def effective_stop(stop_at: datetime) -> datetime:
+def effective_stop(stop_at: datetime, always_open: bool = False) -> datetime:
     """When to stop (and flatten) so the flatten order can still fill.
 
     If `stop_at` is while the market is open it is used as is. If it falls in the daily halt or the weekend,
-    the run stops FLATTEN_LEAD before the close that started that halt (e.g. 17:00 -> 16:50 ET)."""
+    the run stops FLATTEN_LEAD before the close that started that halt (e.g. 17:00 -> 16:50 ET).
+    always_open: every market in the run trades around the clock (CME crypto), so `stop_at` stands."""
+    if always_open:
+        return stop_at
     if is_open(stop_at):
         # also pull back a stop in the last few minutes before a close, so the flatten has time to fill
         t = stop_at.astimezone(ET)

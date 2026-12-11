@@ -12,7 +12,7 @@
 # -Account picks the T4 login: swillson (default; the account that has CL) or kjensen. Each key is its own session,
 # so one run per account can go at the same time.
 param([string]$Until, [string]$Tag = '', [switch]$LiveOrders,   # -Until/-Tag: overrides for short test runs
-      [string[]]$Market = @('ES'),   # ES, NQ, 6E (Euro FX), CL (crude) or several: -Market ES,NQ,6E,CL
+      [string[]]$Market = @('ES'),   # ES, NQ, 6E (Euro FX), CL (crude), MBT/MET (micro bitcoin/ether), or several
       [ValidateSet('swillson', 'kjensen')][string]$Account = 'swillson',
       [switch]$Console,   # show the runner's output live in this window as well as logging it
       [switch]$Watch)     # open one window per market that follows that market's live log
@@ -20,8 +20,8 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 $Market = @($Market | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToUpper() } | Select-Object -Unique)
-$bad = $Market | Where-Object { $_ -notin @('ES', 'NQ', '6E', 'CL') }
-if ($bad) { throw "Unknown market(s): $bad (known: ES, NQ, 6E, CL)" }
+$bad = $Market | Where-Object { $_ -notin @('ES', 'NQ', '6E', 'CL', 'MBT', 'MET') }
+if ($bad) { throw "Unknown market(s): $bad (known: ES, NQ, 6E, CL, MBT, MET)" }
 
 $keyFile = Join-Path $env:LOCALAPPDATA $(if ($Account -eq 'kjensen') { 'kivaro\t4_api_key.dpapi' } else { "kivaro\t4_api_key_$Account.dpapi" })
 if (-not (Test-Path $keyFile)) { throw "No saved T4 key for $Account. Run scripts\t4_save_key.ps1 first." }

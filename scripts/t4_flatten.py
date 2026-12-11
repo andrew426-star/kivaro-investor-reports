@@ -21,7 +21,8 @@ async def main() -> int:
     names = [m.strip().upper() for m in args.markets.split(",") if m.strip()]
     specs = [MarketSpec(MARKETS[m].get("contract_id", m), MARKETS[m]["exchange_id"],
                         roll_days=MARKETS[m].get("roll_days", 0), price_divisor=MARKETS[m].get("price_divisor"),
-                        monthly_roll_day=MARKETS[m].get("monthly_roll_day")) for m in names]
+                        monthly_roll_day=MARKETS[m].get("monthly_roll_day"),
+                        monthly_offset=MARKETS[m].get("monthly_offset", 1)) for m in names]
     client = T4Client(T4ClientConfig(api_key=os.environ["T4_API_KEY"], env="sim", dry_run=False, markets=specs))
     task = asyncio.create_task(client.connect())
     for _ in range(60):

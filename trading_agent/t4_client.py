@@ -10,7 +10,7 @@ import json
 import time
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
 
@@ -216,6 +216,8 @@ class MarketSpec:
     contract_id: str
     exchange_id: str = EXCHANGE_ID
     market_id: Optional[str] = None      # None: quarterly front month
+    roll_days: int = 0                   # roll to the next quarter this many days before the 3rd Friday
+    price_divisor: Optional[float] = None  # T4 price units per price point; None: guess (100 above 100000)
 
 
 class MarketFeed:
@@ -228,6 +230,8 @@ class MarketFeed:
         self.market_id: Optional[str] = spec.market_id
         self.market_alt: Optional[str] = None
         self.aggregator = BarAggregator(bar_ms=300_000)
+        if spec.price_divisor is not None:
+            self.aggregator.pscale = spec.price_divisor
         self.net = 0
         self.on_bar_complete: Optional[Callable[[LiveBar, Any], Any]] = None
         self.bar_target: Any = None          # passed as the 2nd arg of on_bar_complete (the MarketView)
@@ -419,8 +423,9 @@ class T4Client:
         return None
 
     def _front_month_id(self, feed: Optional[MarketFeed] = None) -> str:
-        """Quarterly (H/M/U/Z) equity-index front month, rolled on the 3rd Friday: ES, NQ, YM, RTY.
-        Other contracts (e.g. monthly CL) need an explicit market id."""
+        """Quarterly (H/M/U/Z) front month, rolled on the 3rd Friday less the feed's roll_days: ES, NQ (0) and
+        quarterly FX such as Euro FX, whose contract expires the Monday before the 3rd Wednesday.
+        Monthly contracts (e.g. CL) need an explicit market id."""
         codes = {3: "H", 6: "M", 9: "U", 12: "Z"}
         now = datetime.now(timezone.utc)
         for k in range(12):
@@ -432,9 +437,9 @@ class T4Client:
             import calendar
             c = calendar.monthcalendar(year, month)
             fridays = [w[calendar.FRIDAY] for w in c if w[calendar.FRIDAY]]
-            fri3 = datetime(year, month, fridays[2], tzinfo=timezone.utc)
+            f = feed or self.feeds[0]
+            fri3 = datetime(year, month, fridays[2], tzinfo=timezone.utc) - timedelta(days=f.spec.roll_days)
             if now < fri3:
-                f = feed or self.feeds[0]
                 return f"X{f.exchange_id} {f.contract_id} ({codes[month]}{str(year)[2:]})"
         raise RuntimeError("no quarterly front month found; pass a market id")
 

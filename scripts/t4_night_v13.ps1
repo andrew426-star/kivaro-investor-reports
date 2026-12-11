@@ -9,15 +9,15 @@
 # NQ runs the ES-tuned agent at $20/point with every point setting x4 (NQ moves about 4x ES's points per bar) --
 # untuned on NQ. Each market writes its own files (ES keeps the old names, NQ adds _NQ) and its own live log.
 param([string]$Until, [string]$Tag = '', [switch]$LiveOrders,   # -Until/-Tag: overrides for short test runs
-      [string[]]$Market = @('ES'),   # ES, NQ or both: -Market ES,NQ
+      [string[]]$Market = @('ES'),   # ES, NQ, 6E (Euro FX) or several: -Market ES,NQ,6E
       [switch]$Console,   # show the runner's output live in this window as well as logging it
       [switch]$Watch)     # open one window per market that follows that market's live log
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 $Market = @($Market | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToUpper() } | Select-Object -Unique)
-$bad = $Market | Where-Object { $_ -notin @('ES', 'NQ') }
-if ($bad) { throw "Unknown market(s): $bad (known: ES, NQ)" }
+$bad = $Market | Where-Object { $_ -notin @('ES', 'NQ', '6E') }
+if ($bad) { throw "Unknown market(s): $bad (known: ES, NQ, 6E)" }
 
 $keyFile = Join-Path $env:LOCALAPPDATA 'kivaro\t4_api_key.dpapi'
 if (-not (Test-Path $keyFile)) { throw "No saved T4 key. Run scripts\t4_save_key.ps1 first." }

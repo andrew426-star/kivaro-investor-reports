@@ -50,6 +50,8 @@ class LiveTraderBridge:
                  state_key: Optional[dict] = None, history: Optional[list] = None):
         self.client = client
         self.agent = agent
+        tick = getattr(agent, "tick_size", 0.25)
+        self.price_decimals = max(2, len(f"{tick:.10f}".rstrip("0").split(".")[1]))   # log format: 2 (ES), 5 (6E)
         self.dry_run = dry_run
         self.routing = not dry_run
         self.flatten_orphans = flatten_orphans
@@ -131,7 +133,7 @@ class LiveTraderBridge:
             self.save_state()
             tr = self.agent.state.current_trade
             def _px(v):
-                return "none" if v is None else f"{v:.2f}"
+                return "none" if v is None else f"{v:.{self.price_decimals}f}"
             held = ""
             if tr is not None and pos_after:
                 stop = "removed" if self.agent.state.stop_removed else _px(tr.stop_price)
@@ -351,10 +353,19 @@ def parse_args():
 
 
 # Per-market settings for --markets. point_scale carries the ES-tuned point settings to a market that moves more
-# points per bar (NQ ~4x ES). Untuned outside ES.
+# or fewer points per bar (NQ ~4x ES). Untuned outside ES. Optional keys: contract_id (T4 contract, default the
+# name), roll_days (roll to the next quarter this many days before the 3rd Friday), price_divisor (T4 price units
+# per point), seed_offset (added to --seed so each market draws its own random numbers; without it agents on
+# correlated markets make the same random choices on the same bars).
+# 6E (CME Euro FX, $125,000 per 1.0): its median 5-minute bar range is ~0.00025 against ES's ~4.75 points
+# (Yahoo 5-minute bars, Oct-Dec 2026), so ES points x 0.00005 (one 6E tick per ES point): stops 0.0020-0.0040.
+# It expires the Monday before the 3rd Wednesday, so it rolls a week before the 3rd Friday.
 MARKETS = {
     "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0},
-    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 4.0},
+    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 4.0,
+           "seed_offset": 1},
+    "6E": {"exchange_id": "CME_C", "contract_id": "6E", "point_value": 125000.0, "tick_size": 0.00005,
+           "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2},
 }
 POINT_SETTINGS = ("stop_min", "stop_max", "target_min", "target_max", "drag_min", "drag_max",
                   "cut_winner_min", "cut_winner_max", "remove_mae_min", "flip_speed_pts")
@@ -418,14 +429,17 @@ async def main():
         unknown = [m for m in names if m not in MARKETS]
         if unknown or not names or len(set(names)) != len(names):
             raise SystemExit(f"--markets: unknown or repeated market(s) {unknown or names}; known: {sorted(MARKETS)}")
-        mkts = [dict(name=m, contract_id=m, market_id=None, **MARKETS[m]) for m in names]
+        mkts = [dict(name=m, contract_id=MARKETS[m].get("contract_id", m), market_id=None,
+                     **{k: v for k, v in MARKETS[m].items() if k != "contract_id"}) for m in names]
     else:
         mkts = [dict(name=args.contract_id, contract_id=args.contract_id, market_id=args.market_id,
                      exchange_id=args.exchange_id, point_value=args.point_value, tick_size=args.tick_size,
                      point_scale=args.point_scale)]
     multi = len(mkts) > 1
     config = T4ClientConfig(api_key=args.api_key, env=args.env, dry_run=dry_run,
-                            markets=[MarketSpec(m["contract_id"], m["exchange_id"], m["market_id"]) for m in mkts])
+                            markets=[MarketSpec(m["contract_id"], m["exchange_id"], m["market_id"],
+                                                roll_days=m.get("roll_days", 0),
+                                                price_divisor=m.get("price_divisor")) for m in mkts])
     client = T4Client(config)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     base = base_agent_kwargs(args)
@@ -435,9 +449,10 @@ async def main():
         name = m["name"]
         view = MarketView(client, feed, per_market_path(args.log_out, name, multi))
         kw = market_agent_kwargs(base, m["contract_id"], m["point_value"], m["tick_size"], m["point_scale"])
-        agent = BeginnerTrader(starting_capital=args.starting_capital, seed=args.seed, **kw)
+        seed = args.seed + m.get("seed_offset", 0)     # own random draws per market; ES keeps --seed
+        agent = BeginnerTrader(starting_capital=args.starting_capital, seed=seed, **kw)
         state_path = per_market_path(args.state_file, name, multi)
-        state_key = {"seed": args.seed, "starting_capital": args.starting_capital, "agent_kwargs": kw}
+        state_key = {"seed": seed, "starting_capital": args.starting_capital, "agent_kwargs": kw}
         history: list = []
         resumed_from = None
         if state_path is not None:
@@ -450,7 +465,7 @@ async def main():
             meta_path.parent.mkdir(parents=True, exist_ok=True)
             with meta_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"run_id": run_id, "started": datetime.now(timezone.utc).isoformat(),
-                                    "market": name, "seed": args.seed, "starting_capital": args.starting_capital,
+                                    "market": name, "seed": seed, "starting_capital": args.starting_capital,
                                     "live_orders": not dry_run, "agent_kwargs": kw,
                                     "resumed_from": resumed_from}) + "\n")
         bars_path = per_market_path(args.bars_out, name, multi)
@@ -464,7 +479,7 @@ async def main():
         view.log(f"Agent ready: market={name} point_value={m['point_value']} point_scale={m['point_scale']} "
                  f"stop={kw['stop_min']:g}-{kw['stop_max']:g} target={kw['target_min']:g}-{kw['target_max']:g} "
                  f"orders={'SENT to sim' if not dry_run else 'dry-run'}")
-        ctxs.append(dict(name=name, view=view, bridge=bridge, resumed_from=resumed_from,
+        ctxs.append(dict(name=name, seed=seed, view=view, bridge=bridge, resumed_from=resumed_from,
                          stats_out=per_market_path(args.stats_out, name, multi),
                          orders_out=per_market_path(args.orders_out, name, multi)))
 
@@ -537,7 +552,7 @@ async def main():
                 c["stats_out"].parent.mkdir(parents=True, exist_ok=True)
                 with c["stats_out"].open("a", encoding="utf-8") as f:
                     f.write(json.dumps({"ended": datetime.now(timezone.utc).isoformat(), "market": c["name"],
-                                        "seed": args.seed, "run_id": run_id, "resumed_from": c["resumed_from"],
+                                        "seed": c["seed"], "run_id": run_id, "resumed_from": c["resumed_from"],
                                         "stats": stats, "live_orders": not dry_run, "orders_sent": br.orders_sent,
                                         "halt_reason": br.halt_reason, "t4_net_at_end": view.net},
                                        default=str) + "\n")

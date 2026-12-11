@@ -110,12 +110,16 @@ class BeginnerTrader:
                  flip_speed_bars: int = 2,
                  flip_prob: float = 0.0,
                  flip_back_prob: float = 0.0,
-                 max_flips_per_day: int = 6):
+                 max_flips_per_day: int = 6,
+                 # --- Market: defaults are ES; other markets pass their own $/point and tick ---
+                 point_value: float = ES_POINT_VALUE,
+                 tick_size: float = ES_TICK_SIZE):
         self.starting_capital = starting_capital
         self.cash = starting_capital
         self.equity_curve: List[dict] = []
-        if seed is not None:
-            np.random.seed(seed)
+        # Own generator per agent (same sequence as the old global np.random.seed(seed)), so several agents can
+        # run in one process -- e.g. ES and NQ on one T4 login -- without drawing from each other's numbers.
+        self.rng = np.random.RandomState(seed)
         self.state = AgentState()
         self.stop_min = stop_min
         self.stop_max = stop_max
@@ -128,7 +132,9 @@ class BeginnerTrader:
         self.revenge_prob = revenge_prob
         self.panic_mult = panic_mult
         self.slippage_ticks_per_side = slippage_ticks_per_side
-        self.slippage_points_per_side = slippage_ticks_per_side * ES_TICK_SIZE
+        self.point_value = point_value
+        self.tick_size = tick_size
+        self.slippage_points_per_side = slippage_ticks_per_side * tick_size
         self.contracts_fixed = contracts_fixed
         self.drag_min = drag_min
         self.drag_max = drag_max
@@ -178,7 +184,7 @@ class BeginnerTrader:
             return
         if self.state.daily_pnl > -self.tilt_day_loss:
             return
-        r = np.random.random()
+        r = self.rng.random_sample()
         if r < self.tilt_hold_prob:
             self.state.day_mode = 'no_loss'
         elif r < self.tilt_hold_prob + self.tilt_quit_prob:
@@ -197,7 +203,7 @@ class BeginnerTrader:
         if t <= 0:
             return info
         if self.tilt_size_extra > 0:
-            extra = int(np.floor(t * self.tilt_size_extra + np.random.random()))
+            extra = int(np.floor(t * self.tilt_size_extra + self.rng.random_sample()))
             if extra > 0:
                 info['contracts'] = min(self.tilt_max_contracts, info['contracts'] + extra)
                 info.setdefault('mindset', 'escalate')
@@ -233,8 +239,8 @@ class BeginnerTrader:
 
     def _build_flip(self, trade, close: float, current_time: pd.Timestamp) -> dict:
         side = 'SHORT' if trade.side == 'LONG' else 'LONG'
-        stop_points = np.random.uniform(self.stop_min, self.stop_max)
-        target_points = np.random.uniform(self.target_min, self.target_max)
+        stop_points = self.rng.uniform(self.stop_min, self.stop_max)
+        target_points = self.rng.uniform(self.target_min, self.target_max)
         if side == 'LONG':
             target_price, stop_price = close + target_points, close - stop_points
         else:
@@ -281,10 +287,10 @@ class BeginnerTrader:
 
         if self.max_trades_per_day is not None and self.state.trades_today >= self.max_trades_per_day:
             return None
-        contracts = self.contracts_fixed if self.contracts_fixed is not None else (2 if np.random.random() < self.size2_prob else 1)
+        contracts = self.contracts_fixed if self.contracts_fixed is not None else (2 if self.rng.random_sample() < self.size2_prob else 1)
         # Wide stops, tight targets = lose more, win less
-        target_points = np.random.uniform(self.target_min, self.target_max)
-        stop_points = np.random.uniform(self.stop_min, self.stop_max)
+        target_points = self.rng.uniform(self.target_min, self.target_max)
+        stop_points = self.rng.uniform(self.stop_min, self.stop_max)
         entry_price = bar['close']
 
         if signal == 'LONG':
@@ -318,7 +324,7 @@ class BeginnerTrader:
 
         trade.max_favorable_excursion = max(trade.max_favorable_excursion, mfe)
         trade.max_adverse_excursion = max(trade.max_adverse_excursion, mae)
-        unrealized_pnl = unrealized_points * ES_POINT_VALUE * trade.contracts
+        unrealized_pnl = unrealized_points * self.point_value * trade.contracts
         self.state.pain_level = min(max(0, -unrealized_pnl / (STARTING_CAPITAL * 0.10)), 1.0)
 
         target_hit = stop_hit = False
@@ -339,7 +345,7 @@ class BeginnerTrader:
         if (self._flip_on and not target_hit and self.state.flips_today < self.max_flips_per_day
                 and self._adverse_speed(trade, close, lookback) >= self.flip_speed_pts):
             prob = self.flip_back_prob if trade.flip_count > 0 else self.flip_prob
-            if np.random.random() < prob:
+            if self.rng.random_sample() < prob:
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'FLIP',
                         'mistake_type': 'flip',
                         'flip_into': self._build_flip(trade, close, current_time)}
@@ -350,19 +356,19 @@ class BeginnerTrader:
 
         # Cut winner short (fear)
         if not target_hit and not stop_hit and unrealized_points > 0:
-            if self.cut_winner_prob > 0 and unrealized_points >= np.random.uniform(self.cut_winner_min, self.cut_winner_max) and np.random.random() < self.cut_winner_prob:
+            if self.cut_winner_prob > 0 and unrealized_points >= self.rng.uniform(self.cut_winner_min, self.cut_winner_max) and self.rng.random_sample() < self.cut_winner_prob:
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'EARLY_EXIT',
                         'mistake_type': 'cut_winner_short'}
 
         # Remove stop (denial) - can be prioritized to create larger losers
         if self.remove_before_drag and not target_hit and stop_hit and not self.state.stop_removed:
-            if np.random.random() < self.remove_prob and self._mae_allows_remove(trade):
+            if self.rng.random_sample() < self.remove_prob and self._mae_allows_remove(trade):
                 return {'exit': False, 'action': 'REMOVE_STOP', 'mistake_type': 'remove_stop'}
 
         # Drag stop (hope) - very aggressive
         if not target_hit and stop_hit and not self.state.stop_removed:
-            if np.random.random() < self.drag_prob:
-                drag_points = np.random.uniform(self.drag_min, self.drag_max)
+            if self.rng.random_sample() < self.drag_prob:
+                drag_points = self.rng.uniform(self.drag_min, self.drag_max)
                 if trade.side == 'LONG':
                     new_stop = trade.stop_price - drag_points
                 else:
@@ -372,12 +378,12 @@ class BeginnerTrader:
 
         # Remove stop (denial)
         if not target_hit and stop_hit and not self.state.stop_removed:
-            if np.random.random() < self.remove_prob and self._mae_allows_remove(trade):
+            if self.rng.random_sample() < self.remove_prob and self._mae_allows_remove(trade):
                 return {'exit': False, 'action': 'REMOVE_STOP', 'mistake_type': 'remove_stop'}
 
         # Panic exit with larger loss
         if not target_hit and not stop_hit and not no_loss:
-            if self.state.pain_level > self.panic_pain_min and np.random.random() < self._panic_prob():
+            if self.state.pain_level > self.panic_pain_min and self.rng.random_sample() < self._panic_prob():
                 return {'exit': True, 'exit_price': close, 'exit_reason': 'PANIC',
                         'mistake_type': 'panic'}
 
@@ -404,21 +410,21 @@ class BeginnerTrader:
         if pnl > 0:
             self.state.consecutive_wins += 1
             self.state.consecutive_losses = 0
-            self.state.emotion = 'overconfident' if np.random.random() < 0.5 else 'greedy'
+            self.state.emotion = 'overconfident' if self.rng.random_sample() < 0.5 else 'greedy'
         else:
             self.state.consecutive_losses += 1
             self.state.consecutive_wins = 0
-            self.state.emotion = 'angry' if np.random.random() < 0.6 else 'fearful'
+            self.state.emotion = 'angry' if self.rng.random_sample() < 0.6 else 'fearful'
 
     def should_revenge_trade(self, bar: pd.Series, current_time: pd.Timestamp) -> Optional[dict]:
         if self.state.position != 0 or self.state.last_trade_won:
             return None
-        if np.random.random() < self._revenge_prob():
-            contracts = 2 if np.random.random() < 0.5 else 1
+        if self.rng.random_sample() < self._revenge_prob():
+            contracts = 2 if self.rng.random_sample() < 0.5 else 1
             entry_price = bar['close']
             side = 'SHORT' if self.state.last_trade_side == 'LONG' else 'LONG'
-            stop_points = np.random.uniform(self.stop_min, self.stop_max)
-            target_points = np.random.uniform(self.target_min, self.target_max)
+            stop_points = self.rng.uniform(self.stop_min, self.stop_max)
+            target_points = self.rng.uniform(self.target_min, self.target_max)
             if side == 'LONG':
                 target_price = entry_price + target_points
                 stop_price = entry_price - stop_points
@@ -469,9 +475,9 @@ class BeginnerTrader:
             points = trade.fill_exit_price - trade.fill_entry_price
         else:
             points = trade.fill_entry_price - trade.fill_exit_price
-        gross_pnl = points * ES_POINT_VALUE * trade.contracts
+        gross_pnl = points * self.point_value * trade.contracts
         commission = COMMISSION_PER_CONTRACT * trade.contracts
-        slippage_cost = (slip_pts * 2) * ES_POINT_VALUE * trade.contracts
+        slippage_cost = (slip_pts * 2) * self.point_value * trade.contracts
         net_pnl = gross_pnl - commission
         trade.pnl_gross = gross_pnl
         trade.commission = commission

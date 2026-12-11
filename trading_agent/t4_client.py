@@ -212,6 +212,39 @@ class BarAggregator:
 
 
 @dataclass
+class MarketSpec:
+    contract_id: str
+    exchange_id: str = EXCHANGE_ID
+    market_id: Optional[str] = None      # None: quarterly front month
+
+
+class MarketFeed:
+    """One subscribed market on a T4Client: its bars, the account's net position in it, and callbacks."""
+
+    def __init__(self, spec: MarketSpec):
+        self.spec = spec
+        self.exchange_id = spec.exchange_id
+        self.contract_id = spec.contract_id
+        self.market_id: Optional[str] = spec.market_id
+        self.market_alt: Optional[str] = None
+        self.aggregator = BarAggregator(bar_ms=300_000)
+        self.net = 0
+        self.on_bar_complete: Optional[Callable[[LiveBar, Any], Any]] = None
+        self.bar_target: Any = None          # passed as the 2nd arg of on_bar_complete (the MarketView)
+        self.on_log: Optional[Callable[[str], Any]] = None   # per-market log line sink
+
+    def matches(self, market_id: Optional[str], contract_id: Optional[str] = None) -> bool:
+        if market_id and market_id in (self.market_id, self.market_alt):
+            return True
+        if market_id:
+            parts = market_id.split()
+            if len(parts) >= 2 and parts[1] == self.contract_id and parts[0] == f"X{self.exchange_id}":
+                return True
+            return False
+        return contract_id == self.contract_id
+
+
+@dataclass
 class T4ClientConfig:
     api_key: str
     env: str = "sim"
@@ -222,6 +255,7 @@ class T4ClientConfig:
     market_id: Optional[str] = None  # override
     account_id: Optional[str] = None
     dry_run: bool = True  # route signals to callbacks, do not submit orders
+    markets: Optional[list] = None   # list[MarketSpec]: several markets on ONE login (T4 allows one session per key)
 
 
 class T4Client:
@@ -231,21 +265,49 @@ class T4Client:
         self.ws = None
         self.status = "off"
         self.account_id: Optional[str] = config.account_id
-        self.market_id: Optional[str] = config.market_id
-        self.market_alt: Optional[str] = None
+        specs = config.markets or [MarketSpec(config.contract_id, config.exchange_id, config.market_id)]
+        self.feeds: list[MarketFeed] = [MarketFeed(s) for s in specs]
         self.accounts: list[dict] = []
-        self.aggregator = BarAggregator(bar_ms=300_000)
-        self.net = 0
         self.raw_orders: dict[str, dict] = {}
-        self.on_bar_complete: Optional[Callable[[LiveBar, Any], Any]] = None
         self.on_log: Optional[Callable[[str, str], Any]] = None
+        self.was_live = False
         self._hb_task = None
         self._stop = asyncio.Event()
 
-    def log(self, msg: str, kind: str = "info"):
+    # ---- single-market shorthands (the first feed), as before multi-market support ----
+    @property
+    def market_id(self):
+        return self.feeds[0].market_id
+
+    @property
+    def aggregator(self):
+        return self.feeds[0].aggregator
+
+    @property
+    def net(self):
+        return self.feeds[0].net
+
+    @net.setter
+    def net(self, v):
+        self.feeds[0].net = v
+
+    @property
+    def on_bar_complete(self):
+        return self.feeds[0].on_bar_complete
+
+    @on_bar_complete.setter
+    def on_bar_complete(self, cb):
+        self.feeds[0].on_bar_complete = cb
+
+    def log(self, msg: str, kind: str = "info", feed: Optional[MarketFeed] = None):
+        """Print a line; a market's line also goes to that market's log, a client-wide line to every market's."""
         ts = datetime.now(timezone.utc).isoformat()
-        line = f"[{ts}] [{kind}] {msg}"
-        print(line)
+        tag = f"[{feed.contract_id}] " if (feed is not None and len(self.feeds) > 1) else ""
+        line = f"[{ts}] [{kind}] {tag}{msg}"
+        print(line, flush=True)
+        for f in ([feed] if feed is not None else self.feeds):
+            if f.on_log:
+                f.on_log(f"[{ts}] [{kind}] {msg}")
         if self.on_log:
             self.on_log(msg, kind)
 
@@ -317,7 +379,11 @@ class T4Client:
     async def _on_login(self, r: dict):
         res = r.get("result", 0)
         if res != 0:
-            self.log(f"Login refused: result={res} error={r.get('errorMessage')}", "err")
+            if self.was_live:
+                self.log(f"Session ended by T4 (result={res}): another login with this API key took over. "
+                         f"T4 allows one session per key; run every market in ONE runner (--markets).", "err")
+            else:
+                self.log(f"Login refused: result={res} error={r.get('errorMessage')}", "err")
             self.status = "error"
             self._stop.set()
             return
@@ -326,21 +392,35 @@ class T4Client:
             self.account_id = self.accounts[0].get("accountId")
         self.log(f"Logged in. accounts={len(self.accounts)} account_id={self.account_id}")
         await self._send({"accountSubscribe": {"subscribe": 2, "subscribeAllAccounts": True, "uplMode": 1}})
-        market_id = self.config.market_id or self._front_month_id()
-        self.market_id = market_id
-        self.log(f"Subscribing market {self.config.exchange_id}/{self.config.contract_id} {market_id}")
-        await self._send({
-            "marketSubscribe": {
-                "exchangeId": self.config.exchange_id,
-                "contractId": self.config.contract_id,
-                "marketId": market_id,
-                "quotes": 2,
-                "ticker": True,
-            }
-        })
+        for feed in self.feeds:
+            feed.market_id = feed.spec.market_id or self._front_month_id(feed)
+            self.log(f"Subscribing market {feed.exchange_id}/{feed.contract_id} {feed.market_id}", feed=feed)
+            await self._send({
+                "marketSubscribe": {
+                    "exchangeId": feed.exchange_id,
+                    "contractId": feed.contract_id,
+                    "marketId": feed.market_id,
+                    "quotes": 2,
+                    "ticker": True,
+                }
+            })
         self.status = "live"
+        self.was_live = True
 
-    def _front_month_id(self) -> str:
+    def feed_for(self, market_id: Optional[str], contract_id: Optional[str] = None) -> Optional[MarketFeed]:
+        if not market_id and not contract_id and len(self.feeds) == 1:
+            return self.feeds[0]          # unlabelled message on a single-market client: as before
+        for f in self.feeds:
+            if f.matches(market_id, contract_id):
+                if market_id and market_id != f.market_id and f.market_alt is None:
+                    f.market_alt = market_id
+                    self.log(f"Accepting alt market id {market_id}", "warn", feed=f)
+                return f
+        return None
+
+    def _front_month_id(self, feed: Optional[MarketFeed] = None) -> str:
+        """Quarterly (H/M/U/Z) equity-index front month, rolled on the 3rd Friday: ES, NQ, YM, RTY.
+        Other contracts (e.g. monthly CL) need an explicit market id."""
         codes = {3: "H", 6: "M", 9: "U", 12: "Z"}
         now = datetime.now(timezone.utc)
         for k in range(12):
@@ -354,17 +434,9 @@ class T4Client:
             fridays = [w[calendar.FRIDAY] for w in c if w[calendar.FRIDAY]]
             fri3 = datetime(year, month, fridays[2], tzinfo=timezone.utc)
             if now < fri3:
-                return f"XCME_Eq {self.config.contract_id} ({codes[month]}{str(year)[2:]})"
-        return "XCME_Eq ES (Z26)"
-
-    def _mkt_ok(self, market_id: Optional[str]) -> bool:
-        if not market_id or market_id == self.market_id or market_id == self.market_alt:
-            return True
-        if not self.market_alt and self.config.contract_id in (market_id or ""):
-            self.market_alt = market_id
-            self.log(f"Accepting alt market id {market_id}", "warn")
-            return True
-        return False
+                f = feed or self.feeds[0]
+                return f"X{f.exchange_id} {f.contract_id} ({codes[month]}{str(year)[2:]})"
+        raise RuntimeError("no quarterly front month found; pass a market id")
 
     def _num(self, d: Any) -> float:
         if not isinstance(d, dict):
@@ -378,27 +450,29 @@ class T4Client:
             return float("nan")
 
     def _on_market_trade(self, tr: dict):
-        if not self._mkt_ok(tr.get("marketId")):
+        feed = self.feed_for(tr.get("marketId"), tr.get("contractId"))
+        if feed is None:
             return
         if tr.get("dueToSpread"):
             return
-        px = self.aggregator.scale_price(self._num(tr.get("lastTradePrice")))
+        px = feed.aggregator.scale_price(self._num(tr.get("lastTradePrice")))
         vol = self._num(tr.get("lastTradeVolume")) or 0.0
         if not (px == px) or px <= 0:
             return
-        completed = self.aggregator.on_trade(px, vol)
-        if completed and self.on_bar_complete:
-            self.on_bar_complete(completed, self)
+        completed = feed.aggregator.on_trade(px, vol)
+        if completed and feed.on_bar_complete:
+            feed.on_bar_complete(completed, feed.bar_target if feed.bar_target is not None else self)
 
     def _on_position(self, p: dict):
         if p.get("accountId") != self.account_id:
             return
-        if not self._mkt_ok(p.get("marketId")) and p.get("contractId") != self.config.contract_id:
+        feed = self.feed_for(p.get("marketId"), p.get("contractId"))
+        if feed is None:
             return
         buys = int(p.get("buys") or 0)
         sells = int(p.get("sells") or 0)
-        self.net = buys - sells
-        self.log(f"Position update net={self.net} buys={buys} sells={sells}")
+        feed.net = buys - sells
+        self.log(f"Position update net={feed.net} buys={buys} sells={sells}", feed=feed)
 
     def _on_order(self, ou: dict):
         if ou.get("accountId") != self.account_id:
@@ -408,14 +482,16 @@ class T4Client:
             self.raw_orders[uid] = ou
         status = ou.get("status")
         if status == 3:
-            self.log(f"Order rejected: {ou.get('statusDetail')} tag={ou.get('tag')}", "err")
+            self.log(f"Order rejected: {ou.get('statusDetail')} tag={ou.get('tag')}", "err",
+                     feed=self.feed_for(ou.get("marketId"), ou.get("contractId")))
 
-    async def submit_market(self, side: str, qty: int, tag: str = "TJ-ENTRY"):
+    async def submit_market(self, side: str, qty: int, tag: str = "TJ-ENTRY", feed: Optional[MarketFeed] = None):
+        feed = feed or self.feeds[0]
         if self.config.dry_run:
-            self.log(f"DRY RUN market {side} qty={qty} tag={tag}", "warn")
+            self.log(f"DRY RUN market {side} qty={qty} tag={tag}", "warn", feed=feed)
             return None
-        if self.status != "live" or not self.account_id or not self.market_id:
-            self.log("submit_market: not ready", "err")
+        if self.status != "live" or not self.account_id or not feed.market_id:
+            self.log("submit_market: not ready", "err", feed=feed)
             return None
         buy_sell = 1 if side.lower() in ("long", "buy") else 2
         order = {
@@ -429,13 +505,13 @@ class T4Client:
         await self._send({
             "orderSubmit": {
                 "accountId": self.account_id,
-                "marketId": self.market_id,
+                "marketId": feed.market_id,
                 "orderLink": 0,
                 "manualOrderIndicator": True,
                 "orders": [order],
             }
         })
-        self.log(f"Submitted MARKET side={side} qty={qty}")
+        self.log(f"Submitted MARKET side={side} qty={qty}", feed=feed)
         return order["ClOrdId"]
 
     async def flatten(self):
@@ -469,3 +545,57 @@ class T4Client:
     async def stop(self):
         self._stop.set()
         await self.bridge.stop()
+
+
+class MarketView:
+    """What LiveTraderBridge needs from 'its' client, for one market of a multi-market T4Client:
+    net, submit_market, log, dry_run status and an on_bar_complete hook -- all scoped to that market."""
+
+    def __init__(self, client: T4Client, feed: MarketFeed, log_path: Optional[Path] = None):
+        self.client = client
+        self.feed = feed
+        self.config = client.config
+        self.log_path = log_path
+        feed.bar_target = self
+        if log_path is not None:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+
+            def _write(line: str):
+                with log_path.open("a", encoding="utf-8") as f:
+                    f.write(line + "\n")
+            feed.on_log = _write
+
+    @property
+    def label(self):
+        return self.feed.contract_id
+
+    @property
+    def net(self):
+        return self.feed.net
+
+    @property
+    def aggregator(self):
+        return self.feed.aggregator
+
+    @property
+    def status(self):
+        return self.client.status
+
+    @property
+    def on_bar_complete(self):
+        return self.feed.on_bar_complete
+
+    @on_bar_complete.setter
+    def on_bar_complete(self, cb):
+        self.feed.on_bar_complete = cb
+
+    @property
+    def raw_orders(self) -> dict:
+        return {u: o for u, o in self.client.raw_orders.items() if self.feed.matches(o.get("marketId"), o.get("contractId"))}
+
+    def log(self, msg: str, kind: str = "info"):
+        self.client.log(msg, kind, feed=self.feed)
+
+    async def submit_market(self, side: str, qty: int, tag: str = "TJ-ENTRY"):
+        return await self.client.submit_market(side, qty, tag=tag, feed=self.feed)
+

@@ -65,6 +65,10 @@ Run `scripts/run_live_t4_resilient.py` on a VPS/container worker. It reconnects 
 - `-Until <ISO time>`: stop at a different time.
 - `-Tag <text>`: suffix for the output file names.
 - `-LiveOrders`: send the agent's trades to the sim account.
+- `-Market ES,NQ`: one agent per market in **one** runner process on **one** T4 login (`--markets ES,NQ`). T4 allows one session per API key, so two runner processes log each other out (result=6). Never start the script twice at once; the runner now reports a taken-over session and stops instead of fighting it. Each agent has its own random-number generator (`BeginnerTrader.rng`, the same sequence as the old global seed, so ES results are unchanged), its own files (ES keeps the old names, NQ adds `_NQ`), its own state file, replay check and live log `results/t4_live_v13_<date>[_NQ]<tag>.log`.
+- NQ runs the ES-tuned agent at $20/point with every point setting ×4 (stops 160–320, targets 12–24), because NQ moves about 4× ES's points per bar. It is untuned on NQ. The per-market settings are in `MARKETS` in `scripts/run_live_t4.py`.
+- `-Console` streams the runner to its window. `-Watch` opens one window per market that follows that market's live log: connection events, a line per 5-minute bar (OHLC, position, entry, stop, target), actions and orders.
+- Markets on the T4 sim account (checked 11 Dec 2026): CME exchanges only. There is no Eurex, so no Euro Stoxx 50 (FESX) or DAX (FDAX). CL subscriptions were rejected as "unavailable" under every market-id format tried, and the T4 REST market picker is blocked by Cloudflare for scripts. Running CL needs its exact T4 market id, which can be read from the T4 platform's market picker.
 
 Actions are written as they happen, so a crash doesn't lose them. Output goes to `results/live_actions_v13_t4_<date>.jsonl` (actions), `results/live_stats_v13_t4*.jsonl` (stats), and `results/t4_night_v13_*.log` (log). A reboot, sleep or logoff ends the run.
 

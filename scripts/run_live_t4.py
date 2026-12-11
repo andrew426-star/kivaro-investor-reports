@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import json
 import os
+import pickle
 import signal
 import sys
 from datetime import datetime, timezone
@@ -17,8 +18,10 @@ from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import numpy as np
 import pandas as pd
 
+from trading_agent.market_hours import effective_stop
 from trading_agent.t4_client import T4Client, T4ClientConfig, LiveBar
 from trading_agent.trader import BeginnerTrader, STARTING_CAPITAL
 
@@ -28,14 +31,23 @@ class LiveTraderBridge:
     agent's by sending a market order for every change in the agent's signed position (entry, exit,
     flip, exit+revenge in one bar). Stops/targets live inside the agent, so exits go out at bar close.
 
-    Safety: the account must be flat when routing starts (or --flatten-orphans flattens it); each bar
-    the T4 net position is checked against what we sent, and a mismatch that lasts 2 bars halts
-    routing and flattens. On a clean stop the position is flattened before disconnecting."""
+    Safety: on the first bar the T4 position is checked against the agent's (flat, or the position a resumed
+    agent holds). A T4 position the agent does not hold is flattened (--flatten-orphans) or halts routing; an
+    agent position T4 does not hold is force-closed in the agent's books at the bar close (FORCED_SYNC).
+    Each later bar the T4 net is checked against what we sent; a mismatch that lasts 2 bars halts routing and
+    flattens. On a clean stop T4 is flattened and the agent's open trade is closed at the last bar close
+    (FORCED_EOD), so every loss T4 realizes also shows in the agent's stats.
+
+    With a state file the agent (and the global RNG it draws from) is saved after every bar, so a process that
+    reconnects after a drop carries on with the same agent and open trade instead of starting fresh."""
 
     MISMATCH_BARS_TO_HALT = 2
+    HISTORY_KEEP = 60
 
     def __init__(self, client: T4Client, agent: BeginnerTrader, dry_run: bool = True,
-                 flatten_orphans: bool = False, run_id: str = "", bars_out: Optional[Path] = None):
+                 flatten_orphans: bool = False, run_id: str = "", bars_out: Optional[Path] = None,
+                 actions_out: Optional[Path] = None, state_file: Optional[Path] = None,
+                 state_key: Optional[dict] = None, history: Optional[list] = None):
         self.client = client
         self.agent = agent
         self.dry_run = dry_run
@@ -50,26 +62,55 @@ class LiveTraderBridge:
         self.actions: list[dict] = []
         self.bars_seen = 0
         self.last_bar_t: Optional[int] = None
+        self.last_bar_close: Optional[float] = None
         self.run_id = run_id
         self.bars_out = bars_out      # every completed bar, for the daily replay check
+        self.actions_out = actions_out
+        self.state_file = state_file
+        self.state_key = state_key or {}
+        self.history: list[LiveBar] = list(history or [])   # bars this agent has seen (carried over on resume)
         client.on_bar_complete = self._on_bar_complete_sync
 
+    # ---- records and state -------------------------------------------------------------------------------
+    def _record(self, rec: dict):
+        """Keep an action record and write it out at once (a crash must not lose it: the replay check needs it)."""
+        self.actions.append(rec)
+        if self.actions_out is not None:
+            with self.actions_out.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, default=str) + "\n")
+
+    def save_state(self, ended: bool = False):
+        if self.state_file is None:
+            return
+        st = {"version": 1, "key": self.state_key, "run_id": self.run_id, "ended": ended,
+              "saved": datetime.now(timezone.utc).isoformat(), "agent": self.agent,
+              "rng": np.random.get_state(), "last_bar_t": self.last_bar_t,
+              "history": [dict(t=b.t, o=b.o, h=b.h, l=b.l, c=b.c, v=b.v) for b in self.history[-self.HISTORY_KEEP:]]}
+        tmp = self.state_file.with_suffix(self.state_file.suffix + ".tmp")
+        with tmp.open("wb") as f:
+            pickle.dump(st, f)
+        os.replace(tmp, self.state_file)
+
+    # ---- bars --------------------------------------------------------------------------------------------
     @staticmethod
     def prior_bars(history: list, completed: LiveBar, n: int = 50) -> pd.DataFrame:
         """Bars BEFORE the completed one, as in the backtest (df.iloc[i-50:i]).
-        The aggregator has already appended `completed` to history; including it made the
-        breakout rule (close > recent high) impossible, so only revenge entries ever fired."""
+        The completed bar may already be in history; including it made the breakout rule
+        (close > recent high) impossible, so only revenge entries ever fired."""
         prior = [b for b in history[-(n + 1):] if b.t < completed.t][-n:]
         return pd.DataFrame([{"open": b.o, "high": b.h, "low": b.l, "close": b.c, "volume": b.v} for b in prior])
 
     def _on_bar_complete_sync(self, bar: LiveBar, client: T4Client):
         self.bars_seen += 1
         self.last_bar_t = bar.t
+        self.last_bar_close = bar.c
         if self.bars_out is not None:
             with self.bars_out.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"run_id": self.run_id, "t": bar.t, "o": bar.o, "h": bar.h, "l": bar.l,
                                     "c": bar.c, "v": bar.v}) + "\n")
-        lookback = self.prior_bars(client.aggregator.history, bar)   # snapshot now, before more bars arrive
+        lookback = self.prior_bars(self.history, bar)   # snapshot now, before more bars arrive
+        self.history.append(bar)
+        del self.history[:-self.HISTORY_KEEP]
         try:
             loop = asyncio.get_running_loop()
             loop.create_task(self.on_bar_complete(bar, lookback))
@@ -80,22 +121,23 @@ class LiveTraderBridge:
         async with self._lock:
             ts = pd.Timestamp(bar.t, unit="ms", tz="UTC")
             if self.routing:
-                await self._reconcile(ts)
+                await self._reconcile(ts, bar)
             if len(lookback) < 3:
                 return
             bar_s = pd.Series({"open": bar.o, "high": bar.h, "low": bar.l, "close": bar.c, "volume": bar.v})
             pos_before = self.agent.state.position
             action = self.agent.on_bar(bar_s, lookback, ts)
             pos_after = self.agent.state.position
+            self.save_state()
             if not action:
                 return
-            record = {"run_id": self.run_id, "time": ts.isoformat(), "bar_close": bar.c, "action": action, "net_pos_state": pos_after,
-                      "routed": self.routing and pos_after != pos_before}
-            self.actions.append(record)
+            self._record({"run_id": self.run_id, "time": ts.isoformat(), "bar_close": bar.c, "action": action,
+                          "net_pos_state": pos_after, "routed": self.routing and pos_after != pos_before})
             self.client.log(f"AGENT ACTION {action} agent_pos={pos_after} routing={self.routing}", "warn")
             if self.routing and pos_after != pos_before:
                 await self._send_delta(pos_after - pos_before, f"TJ-{action.get('action')}")
 
+    # ---- orders ------------------------------------------------------------------------------------------
     async def _send_delta(self, delta: int, tag: str):
         side = "long" if delta > 0 else "short"
         oid = await self.client.submit_market(side, abs(delta), tag=tag)
@@ -105,14 +147,41 @@ class LiveTraderBridge:
         self.orders_sent += 1
         self.expected_net += delta
 
-    async def _reconcile(self, ts: pd.Timestamp):
+    def force_close(self, price: float, ts: pd.Timestamp, reason: str, phase: str):
+        """Close the agent's open trade in its own books at `price` (T4 no longer holds / will not hold it).
+        phase 'pre' = before the agent sees the bar at `ts`; 'post' = after the last bar. The replay check
+        applies the same close at the same point."""
+        if self.agent.state.position == 0:
+            return
+        pos = self.agent.state.position
+        self.agent.exit_trade({"exit": True, "exit_price": price, "exit_reason": reason}, ts)
+        t = self.agent.state.trades[-1]
+        self.client.log(f"FORCED CLOSE of agent position {pos} at {price} ({reason}): "
+                        f"gross ${t.pnl_gross:.2f}", "warn")
+        self._record({"run_id": self.run_id, "time": ts.isoformat(), "bar_close": price,
+                      "action": {"action": "EXIT", "reason": reason}, "net_pos_state": 0,
+                      "routed": False, "forced": phase})
+        self.save_state()
+
+    async def _reconcile(self, ts: pd.Timestamp, bar: LiveBar):
         net = self.client.net
         if not self.start_checked:
             self.start_checked = True
+            agent_pos = self.agent.state.position
             self.expected_net = net
+            if net == agent_pos:
+                if net:
+                    self.client.log(f"Resumed: T4 position {net} matches the agent's open trade.", "warn")
+                return
+            if agent_pos != 0:
+                self.client.log(f"T4 holds {net} but the resumed agent holds {agent_pos}; closing the agent's "
+                                f"trade at this bar's close.", "warn")
+                self.force_close(bar.c, ts, "FORCED_SYNC", "pre")
             if net != 0:
+                self._record({"run_id": self.run_id, "time": ts.isoformat(), "action": {"action": "ORPHAN_POSITION"},
+                              "t4_net": net, "approx_price": bar.c, "flattened": self.flatten_orphans})
                 if self.flatten_orphans:
-                    self.client.log(f"Account holds {net} contracts at start; flattening (--flatten-orphans).", "warn")
+                    self.client.log(f"Account holds {net} contracts the agent does not; flattening (--flatten-orphans).", "warn")
                     await self._send_delta(-net, "TJ-FLAT-ORPHAN")
                 else:
                     await self.halt(f"account not flat at start (net={net}); pass --flatten-orphans to clear it", flatten=False)
@@ -126,6 +195,19 @@ class LiveTraderBridge:
         else:
             self.mismatch_bars = 0
 
+    async def end_of_run(self):
+        """Clean stop: flatten T4 and book the agent's open trade at the last bar close (FORCED_EOD)."""
+        async with self._lock:
+            if self.routing:
+                self.routing = False
+                if self.agent.state.position != 0 and self.last_bar_t is not None:
+                    self.force_close(self.last_bar_close, pd.Timestamp(self.last_bar_t, unit="ms", tz="UTC"),
+                                     "FORCED_EOD", "post")
+                if self.client.net:
+                    self.client.log(f"Flattening T4 position {self.client.net} before disconnecting.", "warn")
+                    await self.flatten_account("TJ-FLAT-EOD")
+            self.save_state(ended=True)
+
     async def flatten_account(self, tag: str = "TJ-FLAT"):
         net = self.client.net
         if net:
@@ -137,11 +219,40 @@ class LiveTraderBridge:
         self.routing = False
         self.halt_reason = reason
         self.client.log(f"ORDER ROUTING HALTED: {reason}", "err")
-        self.actions.append({"run_id": self.run_id, "time": datetime.now(timezone.utc).isoformat(),
-                             "action": {"action": "ROUTING_HALTED"},
-                             "reason": reason, "t4_net": self.client.net})
+        self._record({"run_id": self.run_id, "time": datetime.now(timezone.utc).isoformat(),
+                      "action": {"action": "ROUTING_HALTED"},
+                      "reason": reason, "t4_net": self.client.net})
         if flatten:
             await self.flatten_account("TJ-FLAT-HALT")
+
+
+def load_state(path: Path, state_key: dict, max_gap_min: float, log) -> Optional[tuple]:
+    """Load a saved agent to resume, or None (missing, ended, other params, too old, unreadable).
+    On success the global RNG is restored too, so the agent draws the same numbers it would have."""
+    if not path.exists():
+        return None
+    try:
+        with path.open("rb") as f:
+            st = pickle.load(f)
+        age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(st["saved"])).total_seconds() / 60
+        if st.get("ended"):
+            log("Saved agent state is from a run that already ended; starting a fresh agent.", "warn")
+            return None
+        if json.dumps(st.get("key"), sort_keys=True, default=str) != json.dumps(state_key, sort_keys=True, default=str):
+            log("Saved agent state has different params; starting a fresh agent.", "warn")
+            return None
+        if age_min > max_gap_min:
+            log(f"Saved agent state is {age_min:.0f} min old (> {max_gap_min:.0f}); starting a fresh agent.", "warn")
+            return None
+        agent = st["agent"]
+        np.random.set_state(st["rng"])
+        history = [LiveBar(**b) for b in st["history"]]
+        log(f"Resumed agent from run {st['run_id']} (saved {age_min:.1f} min ago): "
+            f"position={agent.state.position} trades={len(agent.state.trades)}", "warn")
+        return agent, history, st["run_id"]
+    except Exception as e:     # a corrupt state file must not stop the run
+        log(f"Could not load agent state ({e!r}); starting a fresh agent.", "err")
+        return None
 
 
 def parse_args():
@@ -194,7 +305,13 @@ def parse_args():
     p.add_argument("--max-flips-per-day", type=int, default=6)
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
     p.add_argument("--stop-at", default=None,
-                   help="ISO time with offset (e.g. 2026-12-09T09:30:00-05:00): disconnect cleanly at this time")
+                   help="ISO time with offset (e.g. 2026-12-09T09:30:00-05:00): flatten and disconnect at this time. "
+                        "A time in the 17:00-18:00 ET halt or the weekend is moved to 16:55 ET, when a flatten still fills")
+    p.add_argument("--state-file", default=None,
+                   help="Save the agent after every bar; a restart with the same params resumes it (keeps an open trade "
+                        "across a reconnect). Use one file per run (the nightly script stamps it)")
+    p.add_argument("--resume-max-gap-min", type=float, default=240.0,
+                   help="Do not resume a saved agent older than this many minutes")
     p.add_argument("--stats-out", default=None, help="Append final agent stats as one JSON line to this file")
     p.add_argument("--bars-out", default=None, help="Append every completed 5-min bar (JSONL) for the replay check")
     p.add_argument("--meta-out", default=None,
@@ -252,46 +369,39 @@ async def main():
     )
     agent = BeginnerTrader(starting_capital=args.starting_capital, seed=args.seed, **agent_kwargs)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    state_path = Path(args.state_file) if args.state_file else None
+    state_key = {"seed": args.seed, "starting_capital": args.starting_capital, "agent_kwargs": agent_kwargs}
+    history: list = []
+    resumed_from = None
+    if state_path is not None:
+        loaded = load_state(state_path, state_key, args.resume_max_gap_min, client.log)
+        if loaded is not None:
+            agent, history, resumed_from = loaded
+    if state_path is not None:
+        state_path.parent.mkdir(parents=True, exist_ok=True)
     if args.meta_out:
         mp = Path(args.meta_out)
         mp.parent.mkdir(parents=True, exist_ok=True)
         with mp.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"run_id": run_id, "started": datetime.now(timezone.utc).isoformat(), "seed": args.seed,
                                 "starting_capital": args.starting_capital, "live_orders": not dry_run,
-                                "agent_kwargs": agent_kwargs}) + "\n")
+                                "agent_kwargs": agent_kwargs, "resumed_from": resumed_from}) + "\n")
     bars_path = Path(args.bars_out) if args.bars_out else None
     if bars_path:
         bars_path.parent.mkdir(parents=True, exist_ok=True)
-    bridge = LiveTraderBridge(client, agent, dry_run=dry_run, flatten_orphans=args.flatten_orphans,
-                              run_id=run_id, bars_out=bars_path)
     out_path = Path(args.actions_out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-
-    written = 0
-
-    def flush_actions():
-        nonlocal written
-        if len(bridge.actions) > written:
-            with out_path.open("a", encoding="utf-8") as f:
-                for rec in bridge.actions[written:]:
-                    f.write(json.dumps(rec, default=str) + "\n")
-            written = len(bridge.actions)
-
-    async def write_actions():
-        while not client._stop.is_set():
-            await asyncio.sleep(5)
-            flush_actions()
+    bridge = LiveTraderBridge(client, agent, dry_run=dry_run, flatten_orphans=args.flatten_orphans,
+                              run_id=run_id, bars_out=bars_path, actions_out=out_path,
+                              state_file=state_path, state_key=state_key, history=history)
 
     async def stop_at(when: datetime):
         delay = (when - datetime.now(timezone.utc)).total_seconds()
         if delay > 0:
             await asyncio.sleep(delay)
-        client.log(f"Reached --stop-at {when.isoformat()}; disconnecting.", "warn")
-        if bridge.routing and client.net:
-            async with bridge._lock:
-                client.log(f"Flattening T4 position {client.net} before disconnecting.", "warn")
-                bridge.routing = False
-                await bridge.flatten_account("TJ-FLAT-EOD")
+        client.log(f"Reached stop time {when.isoformat()}; disconnecting.", "warn")
+        await bridge.end_of_run()
+        if client.net and not dry_run:
             for _ in range(30):            # wait up to 30s for the fill to show
                 if client.net == 0:
                     break
@@ -311,11 +421,13 @@ async def main():
         except Exception:
             pass
 
-    stop_when = datetime.fromisoformat(args.stop_at) if args.stop_at else None
+    stop_when = effective_stop(datetime.fromisoformat(args.stop_at)) if args.stop_at else None
+    if stop_when is not None and stop_when != datetime.fromisoformat(args.stop_at):
+        client.log(f"--stop-at {args.stop_at} is while ES is closed; stopping and flattening at "
+                   f"{stop_when.isoformat()} instead.", "warn")
     if stop_when is not None and stop_when <= datetime.now(timezone.utc):
-        client.log(f"--stop-at {args.stop_at} already passed; not connecting.", "warn")
+        client.log(f"Stop time {stop_when.isoformat()} already passed; not connecting.", "warn")
         return 0
-    writer = asyncio.create_task(write_actions())
     stopper = asyncio.create_task(stop_at(stop_when)) if stop_when else None
 
     async def status_log():
@@ -331,11 +443,9 @@ async def main():
         await client.connect()
     finally:
         client._stop.set()
-        writer.cancel()
         if stopper:
             stopper.cancel()
         status.cancel()
-        flush_actions()
         stats = agent.get_stats()
         client.log(f"Final agent stats snapshot: {json.dumps(stats, default=str)}")
         if args.orders_out and client.raw_orders:
@@ -349,7 +459,7 @@ async def main():
             sp.parent.mkdir(parents=True, exist_ok=True)
             with sp.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"ended": datetime.now(timezone.utc).isoformat(), "seed": args.seed,
-                                    "run_id": run_id, "stats": stats, "live_orders": not dry_run,
+                                    "run_id": run_id, "resumed_from": resumed_from, "stats": stats, "live_orders": not dry_run,
                                     "orders_sent": bridge.orders_sent, "halt_reason": bridge.halt_reason,
                                     "t4_net_at_end": client.net}, default=str) + "\n")
         await client.stop()

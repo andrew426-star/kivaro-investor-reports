@@ -34,7 +34,7 @@ $argList = @(
     '--env', 'sim', '--seed', '42',
     '--actions-out', "results/live_actions_v13_t4_$stamp.jsonl", '--stats-out', "results/live_stats_v13_t4$Tag.jsonl",
     '--bars-out', "results/live_bars_v13_t4_$stamp.jsonl", '--meta-out', "results/live_meta_v13_t4_$stamp.jsonl",
-    '--orders-out', "results/live_orders_v13_t4_$stamp.jsonl",
+    '--orders-out', "results/live_orders_v13_t4_$stamp.jsonl", '--state-file', "results/live_state_v13_t4_$stamp.pkl",
     '--contracts-fixed', '1', '--size2-prob', '0.5', '--slippage-ticks-per-side', '0',
     '--entry-lookback', '4', '--drag-prob', '0.1', '--remove-prob', '0.95', '--revenge-prob', '0.9',
     '--cut-winner-prob', '0', '--cut-winner-min', '1.0', '--cut-winner-max', '2.5',

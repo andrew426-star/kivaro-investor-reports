@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+import numpy as np
 import pandas as pd
 
 from trading_agent.trader import BeginnerTrader
@@ -31,21 +32,50 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def replay_segment(meta: dict, bars: list[dict]) -> tuple[list[dict], BeginnerTrader]:
-    agent = BeginnerTrader(starting_capital=meta.get("starting_capital", 50000), seed=meta["seed"],
-                           **meta["agent_kwargs"])
+def _bar_df(bars: list[dict]) -> pd.DataFrame:
+    return pd.DataFrame([{"open": x["o"], "high": x["h"], "low": x["l"], "close": x["c"], "volume": x["v"]} for x in bars])
+
+
+def _apply_forced(agent: BeginnerTrader, rec: dict, out: list):
+    """Re-apply a forced close the live runner booked (FORCED_SYNC before a bar, FORCED_EOD after the last)."""
+    if agent.state.position == 0:
+        return                      # replay is flat where live was not: the comparison will show it
+    ts = pd.Timestamp(rec["time"])
+    agent.exit_trade({"exit": True, "exit_price": rec["bar_close"], "exit_reason": rec["action"]["reason"]}, ts)
+    out.append({"time": ts.isoformat(), "action": rec["action"], "pos": agent.state.position})
+
+
+def replay_segment(meta: dict, bars: list[dict], forced: list[dict] | None = None,
+                   agent: BeginnerTrader | None = None, context: list[dict] | None = None
+                   ) -> tuple[list[dict], BeginnerTrader]:
+    """Replay one process run. `agent`/`context` continue a resumed agent: its earlier bars give the lookback.
+    `forced` are the live FORCED_* records of this run, applied at the same points."""
+    if agent is None:
+        agent = BeginnerTrader(starting_capital=meta.get("starting_capital", 50000), seed=meta["seed"],
+                               **meta["agent_kwargs"])
+    context = list(context or [])
+    forced = forced or []
+    pre = {}
+    for r in forced:
+        if r.get("forced") == "pre":
+            pre.setdefault(pd.Timestamp(r["time"]).isoformat(), []).append(r)
+    post = [r for r in forced if r.get("forced") == "post"]
     out = []
-    for i, b in enumerate(bars):
-        prior = [x for x in bars[max(0, i - 51):i] if x["t"] < b["t"]][-50:]
+    allbars = context + bars
+    for j, b in enumerate(bars):
+        i = len(context) + j
+        ts = pd.Timestamp(b["t"], unit="ms", tz="UTC")
+        for r in pre.pop(ts.isoformat(), []):
+            _apply_forced(agent, r, out)
+        prior = [x for x in allbars[max(0, i - 51):i] if x["t"] < b["t"]][-50:]
         if len(prior) < 3:
             continue
-        lookback = pd.DataFrame([{"open": x["o"], "high": x["h"], "low": x["l"], "close": x["c"], "volume": x["v"]}
-                                 for x in prior])
         bar = pd.Series({"open": b["o"], "high": b["h"], "low": b["l"], "close": b["c"], "volume": b["v"]})
-        ts = pd.Timestamp(b["t"], unit="ms", tz="UTC")
-        action = agent.on_bar(bar, lookback, ts)
+        action = agent.on_bar(bar, _bar_df(prior), ts)
         if action:
             out.append({"time": ts.isoformat(), "action": action, "pos": agent.state.position})
+    for r in post:
+        _apply_forced(agent, r, out)
     return out, agent
 
 
@@ -67,13 +97,29 @@ def check(bars_path: Path, actions_path: Path, meta_path: Path) -> dict:
     meta_by = {m["run_id"]: m for m in metas}
     segments = []
     all_ok = True
+    chains: dict[str, dict] = {}     # run_id -> agent, its bars and RNG state at the end of that run
     for run_id in dict.fromkeys(b["run_id"] for b in bars):       # in order of first appearance
         seg_bars = sorted((b for b in bars if b["run_id"] == run_id), key=lambda b: b["t"])
         if run_id not in meta_by:
             segments.append({"run_id": run_id, "ok": False, "error": "no meta for this run"})
             all_ok = False
             continue
-        replayed, agent = replay_segment(meta_by[run_id], seg_bars)
+        meta = meta_by[run_id]
+        forced = [a for a in actions if a.get("run_id") == run_id and a.get("forced")]
+        parent = meta.get("resumed_from")
+        if parent and parent not in chains:
+            segments.append({"run_id": run_id, "ok": False, "resumed_from": parent,
+                             "error": "resumed from a run whose bars are not in this file"})
+            all_ok = False
+            continue
+        if parent:
+            ch = chains[parent]
+            np.random.set_state(ch["rng"])
+            replayed, agent = replay_segment(meta, seg_bars, forced, agent=ch["agent"], context=ch["bars"])
+        else:
+            replayed, agent = replay_segment(meta, seg_bars, forced)
+        chains[run_id] = {"agent": agent, "rng": np.random.get_state(),
+                          "bars": ((chains[parent]["bars"] if parent else []) + seg_bars)[-60:]}
         live = [{"time": a["time"], "action": a["action"], "pos": a.get("net_pos_state")}
                 for a in actions if a.get("run_id") == run_id and "bar_close" in a]
         first_diff = None
@@ -89,7 +135,7 @@ def check(bars_path: Path, actions_path: Path, meta_path: Path) -> dict:
                      and replayed[-1]["time"] == pd.Timestamp(seg_bars[-1]["t"], unit="ms", tz="UTC").isoformat())
         ok = first_diff is None or tail_only
         all_ok &= ok
-        segments.append({"run_id": run_id, "ok": ok, "bars": len(seg_bars),
+        segments.append({"run_id": run_id, "ok": ok, "resumed_from": parent, "bars": len(seg_bars),
                          "first_bar": pd.Timestamp(seg_bars[0]["t"], unit="ms", tz="UTC").isoformat(),
                          "last_bar": pd.Timestamp(seg_bars[-1]["t"], unit="ms", tz="UTC").isoformat(),
                          "live_actions": len(live), "replay_actions": len(replayed),
@@ -98,7 +144,8 @@ def check(bars_path: Path, actions_path: Path, meta_path: Path) -> dict:
                          "note": "last bar's action not logged before shutdown" if tail_only else None,
                          "agent": agent_summary(agent)})
     halts = [a for a in actions if a.get("action", {}).get("action") == "ROUTING_HALTED"]
-    return {"ok": all_ok, "segments": segments, "routing_halts": halts,
+    orphans = [a for a in actions if a.get("action", {}).get("action") == "ORPHAN_POSITION"]
+    return {"ok": all_ok, "segments": segments, "routing_halts": halts, "orphan_positions": orphans,
             "inputs": {"bars": str(bars_path), "actions": str(actions_path), "meta": str(meta_path)}}
 
 
@@ -128,13 +175,17 @@ def main() -> int:
             print(f"  {s['run_id']}: ERROR {s['error']}")
             continue
         ag = s["agent"]
-        print(f"  {s['run_id']}: {'ok ' if s['ok'] else 'DIFF'} bars={s['bars']} ({s['first_bar']} .. {s['last_bar']}) "
+        res = f" (resumed from {s['resumed_from']})" if s.get("resumed_from") else ""
+        print(f"  {s['run_id']}{res}: {'ok ' if s['ok'] else 'DIFF'} bars={s['bars']} ({s['first_bar']} .. {s['last_bar']}) "
               f"actions live/replay={s['live_actions']}/{s['replay_actions']} matched={s['matched']} | "
               f"trades={ag['closed_trades']} gross=${ag['gross_pnl']} avg/contract={ag['avg_per_contract']}")
         if s.get("first_difference"):
             print(f"    first difference: {json.dumps(s['first_difference'], default=str)}")
         if s.get("note"):
             print(f"    note: {s['note']}")
+    for o in report.get("orphan_positions", []):
+        print(f"  T4 held {o.get('t4_net')} the agent did not at {o['time']} (about {o.get('approx_price')}); "
+              f"{'flattened' if o.get('flattened') else 'left open'}: not in the agent's stats")
     for h in report["routing_halts"]:
         print(f"  routing halted at {h['time']}: {h.get('reason')}")
     if out:

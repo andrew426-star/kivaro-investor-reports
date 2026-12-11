@@ -1,7 +1,11 @@
 import sys, time, subprocess, os, argparse, json
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from trading_agent.market_hours import effective_stop
 
 def parse_args():
     p = argparse.ArgumentParser(description="Resilient T4 live runner with reconnect/backoff")
@@ -26,18 +30,20 @@ def main():
     cmd = [sys.executable, "scripts/run_live_t4.py"] + live_args
     until = None
     if args.until:
-        from datetime import datetime, timezone
-        until = datetime.fromisoformat(args.until)
+        # the child moves a stop in the 17:00-18:00 ET halt / weekend to 16:55 ET; stop reconnecting then too
+        until = effective_stop(datetime.fromisoformat(args.until))
         cmd += ["--stop-at", args.until]
     attempt = 0
     backoff = args.backoff_initial
     while True:
         attempt += 1
         write_health(args.health_file, status="starting", attempt=attempt, cmd=cmd)
+        started = time.monotonic()
         rc = subprocess.run(cmd, cwd=ROOT).returncode
+        if time.monotonic() - started > 600:
+            backoff = args.backoff_initial      # it ran fine for a while: this is a fresh drop, retry quickly
         write_health(args.health_file, status="exited", attempt=attempt, returncode=rc, backoff=backoff)
         if until is not None:
-            from datetime import datetime, timezone
             if datetime.now(timezone.utc) >= until:
                 write_health(args.health_file, status="done", attempt=attempt, returncode=rc)
                 return 0

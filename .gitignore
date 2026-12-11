@@ -61,3 +61,4 @@ results/t4_night_*
 results/live_bars*.jsonl
 results/live_meta*.jsonl
 results/live_orders*.jsonl
+results/live_state*.pkl*

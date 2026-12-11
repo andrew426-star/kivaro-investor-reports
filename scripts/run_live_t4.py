@@ -9,64 +9,268 @@ import argparse
 import asyncio
 import json
 import os
+import pickle
 import signal
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import numpy as np
 import pandas as pd
 
-from trading_agent.t4_client import T4Client, T4ClientConfig, LiveBar
+from trading_agent.market_hours import effective_stop
+from trading_agent.t4_client import T4Client, T4ClientConfig, LiveBar, MarketSpec, MarketView
 from trading_agent.trader import BeginnerTrader, STARTING_CAPITAL
 
 
 class LiveTraderBridge:
-    def __init__(self, client: T4Client, agent: BeginnerTrader, dry_run: bool = True):
+    """Feeds completed bars to the agent and, with order routing on, keeps the T4 position equal to the
+    agent's by sending a market order for every change in the agent's signed position (entry, exit,
+    flip, exit+revenge in one bar). Stops/targets live inside the agent, so exits go out at bar close.
+
+    Safety: on the first bar the T4 position is checked against the agent's (flat, or the position a resumed
+    agent holds). A T4 position the agent does not hold is flattened (--flatten-orphans) or halts routing; an
+    agent position T4 does not hold is force-closed in the agent's books at the bar close (FORCED_SYNC).
+    Each later bar the T4 net is checked against what we sent; a mismatch that lasts 2 bars halts routing and
+    flattens. On a clean stop T4 is flattened and the agent's open trade is closed at the last bar close
+    (FORCED_EOD), so every loss T4 realizes also shows in the agent's stats.
+
+    With a state file the agent (and the global RNG it draws from) is saved after every bar, so a process that
+    reconnects after a drop carries on with the same agent and open trade instead of starting fresh."""
+
+    MISMATCH_BARS_TO_HALT = 2
+    HISTORY_KEEP = 60
+
+    def __init__(self, client: T4Client, agent: BeginnerTrader, dry_run: bool = True,
+                 flatten_orphans: bool = False, run_id: str = "", bars_out: Optional[Path] = None,
+                 actions_out: Optional[Path] = None, state_file: Optional[Path] = None,
+                 state_key: Optional[dict] = None, history: Optional[list] = None):
         self.client = client
         self.agent = agent
+        tick = getattr(agent, "tick_size", 0.25)
+        self.price_decimals = max(2, len(f"{tick:.10f}".rstrip("0").split(".")[1]))   # log format: 2 (ES), 5 (6E)
         self.dry_run = dry_run
+        self.routing = not dry_run
+        self.flatten_orphans = flatten_orphans
+        self.expected_net = 0          # T4 net position implied by the orders we have sent
+        self.mismatch_bars = 0
+        self.start_checked = False
+        self.halt_reason: Optional[str] = None
+        self.orders_sent = 0
+        self._lock = asyncio.Lock()
         self.actions: list[dict] = []
+        self.bars_seen = 0
+        self.last_bar_t: Optional[int] = None
+        self.last_bar_close: Optional[float] = None
+        self.run_id = run_id
+        self.bars_out = bars_out      # every completed bar, for the daily replay check
+        self.actions_out = actions_out
+        self.state_file = state_file
+        self.state_key = state_key or {}
+        self.history: list[LiveBar] = list(history or [])   # bars this agent has seen (carried over on resume)
         client.on_bar_complete = self._on_bar_complete_sync
 
+    # ---- records and state -------------------------------------------------------------------------------
+    def _record(self, rec: dict):
+        """Keep an action record and write it out at once (a crash must not lose it: the replay check needs it)."""
+        self.actions.append(rec)
+        if self.actions_out is not None:
+            with self.actions_out.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, default=str) + "\n")
+
+    def save_state(self, ended: bool = False):
+        if self.state_file is None:
+            return
+        st = {"version": 1, "key": self.state_key, "run_id": self.run_id, "ended": ended,
+              "saved": datetime.now(timezone.utc).isoformat(), "agent": self.agent,
+              "rng": np.random.get_state(), "last_bar_t": self.last_bar_t,
+              "market_id": getattr(getattr(self.client, "feed", None), "market_id", None),
+              "history": [dict(t=b.t, o=b.o, h=b.h, l=b.l, c=b.c, v=b.v) for b in self.history[-self.HISTORY_KEEP:]]}
+        tmp = self.state_file.with_suffix(self.state_file.suffix + ".tmp")
+        with tmp.open("wb") as f:
+            pickle.dump(st, f)
+        os.replace(tmp, self.state_file)
+
+    # ---- bars --------------------------------------------------------------------------------------------
+    @staticmethod
+    def prior_bars(history: list, completed: LiveBar, n: int = 50) -> pd.DataFrame:
+        """Bars BEFORE the completed one, as in the backtest (df.iloc[i-50:i]).
+        The completed bar may already be in history; including it made the breakout rule
+        (close > recent high) impossible, so only revenge entries ever fired."""
+        prior = [b for b in history[-(n + 1):] if b.t < completed.t][-n:]
+        return pd.DataFrame([{"open": b.o, "high": b.h, "low": b.l, "close": b.c, "volume": b.v} for b in prior])
+
     def _on_bar_complete_sync(self, bar: LiveBar, client: T4Client):
-        # schedule async handling
+        self.bars_seen += 1
+        self.last_bar_t = bar.t
+        self.last_bar_close = bar.c
+        if self.bars_out is not None:
+            with self.bars_out.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"run_id": self.run_id, "t": bar.t, "o": bar.o, "h": bar.h, "l": bar.l,
+                                    "c": bar.c, "v": bar.v}) + "\n")
+        lookback = self.prior_bars(self.history, bar)   # snapshot now, before more bars arrive
+        self.history.append(bar)
+        del self.history[:-self.HISTORY_KEEP]
         try:
             loop = asyncio.get_running_loop()
-            loop.create_task(self.on_bar_complete(bar))
+            loop.create_task(self.on_bar_complete(bar, lookback))
         except RuntimeError:
             pass
 
-    async def on_bar_complete(self, bar: LiveBar):
-        ts = pd.Timestamp(bar.t, unit="ms", tz="UTC")
-        lookback = self.client.aggregator.lookback_df(30)
-        if lookback.empty or len(lookback) < 3:
-            return
-        bar_s = pd.Series({"open": bar.o, "high": bar.h, "low": bar.l, "close": bar.c, "volume": bar.v})
-        action = self.agent.on_bar(bar_s, lookback.iloc[:-1] if len(lookback) > 1 else lookback, ts)
-        if not action:
-            return
-        record = {"time": ts.isoformat(), "bar_close": bar.c, "action": action, "net_pos_state": self.agent.state.position}
-        self.actions.append(record)
-        self.client.log(f"AGENT ACTION {action} agent_pos={self.agent.state.position} dry_run={self.dry_run}", "warn")
-        if self.dry_run:
-            return
-        await self._route_action(action)
+    async def on_bar_complete(self, bar: LiveBar, lookback: pd.DataFrame):
+        async with self._lock:
+            ts = pd.Timestamp(bar.t, unit="ms", tz="UTC")
+            if self.routing:
+                await self._reconcile(ts, bar)
+            if len(lookback) < 3:
+                return
+            bar_s = pd.Series({"open": bar.o, "high": bar.h, "low": bar.l, "close": bar.c, "volume": bar.v})
+            pos_before = self.agent.state.position
+            action = self.agent.on_bar(bar_s, lookback, ts)
+            pos_after = self.agent.state.position
+            self.save_state()
+            tr = self.agent.state.current_trade
+            def _px(v):
+                return "none" if v is None else f"{v:.{self.price_decimals}f}"
+            held = ""
+            if tr is not None and pos_after:
+                stop = "removed" if self.agent.state.stop_removed else _px(tr.stop_price)
+                held = f" entry={_px(tr.entry_price)} stop={stop} target={_px(tr.target_price)}"
+            self.client.log(f"bar {ts:%H:%M}Z o={_px(bar.o)} h={_px(bar.h)} l={_px(bar.l)} c={_px(bar.c)} "
+                            f"pos={pos_after:+d}{held} trades={len(self.agent.state.trades)}")
+            if not action:
+                return
+            self._record({"run_id": self.run_id, "time": ts.isoformat(), "bar_close": bar.c, "action": action,
+                          "net_pos_state": pos_after, "routed": self.routing and pos_after != pos_before})
+            self.client.log(f"AGENT ACTION {action} agent_pos={pos_after} routing={self.routing}", "warn")
+            if self.routing and pos_after != pos_before:
+                await self._send_delta(pos_after - pos_before, f"TJ-{action.get('action')}")
 
-    async def _route_action(self, action: dict):
-        # Basic routing: entry -> market in agent direction; exits managed by agent internally,
-        # but live position sync should be reconciled. This is intentionally conservative.
-        act = action.get("action")
-        if act in ("ENTRY", "REVENGE_ENTRY"):
-            side = action.get("side")
-            qty = abs(self.agent.state.position) or self.agent.state.contracts or 1
-            if side:
-                await self.client.submit_market(side, qty, tag=f"TJ-{act}")
-        elif act == "EXIT":
-            # In dry-run-safe live mode, only flatten if our tracked net matches intent.
-            # Do not auto-flatten blindly; real T4 brackets/fills need reconciliation.
-            self.client.log("Agent EXIT signaled; reconcile with T4 position/brackets before live flattening.", "warn")
+    # ---- orders ------------------------------------------------------------------------------------------
+    async def _send_delta(self, delta: int, tag: str):
+        side = "long" if delta > 0 else "short"
+        oid = await self.client.submit_market(side, abs(delta), tag=tag)
+        if oid is None:
+            await self.halt(f"order not accepted for sending ({side} {abs(delta)} {tag})")
+            return
+        self.orders_sent += 1
+        self.expected_net += delta
+
+    def force_close(self, price: float, ts: pd.Timestamp, reason: str, phase: str):
+        """Close the agent's open trade in its own books at `price` (T4 no longer holds / will not hold it).
+        phase 'pre' = before the agent sees the bar at `ts`; 'post' = after the last bar. The replay check
+        applies the same close at the same point."""
+        if self.agent.state.position == 0:
+            return
+        pos = self.agent.state.position
+        self.agent.exit_trade({"exit": True, "exit_price": price, "exit_reason": reason}, ts)
+        t = self.agent.state.trades[-1]
+        self.client.log(f"FORCED CLOSE of agent position {pos} at {price} ({reason}): "
+                        f"gross ${t.pnl_gross:.2f}", "warn")
+        self._record({"run_id": self.run_id, "time": ts.isoformat(), "bar_close": price,
+                      "action": {"action": "EXIT", "reason": reason}, "net_pos_state": 0,
+                      "routed": False, "forced": phase})
+        self.save_state()
+
+    async def _reconcile(self, ts: pd.Timestamp, bar: LiveBar):
+        net = self.client.net
+        if not self.start_checked:
+            self.start_checked = True
+            agent_pos = self.agent.state.position
+            self.expected_net = net
+            if net == agent_pos:
+                if net:
+                    self.client.log(f"Resumed: T4 position {net} matches the agent's open trade.", "warn")
+                return
+            if agent_pos != 0:
+                self.client.log(f"T4 holds {net} but the resumed agent holds {agent_pos}; closing the agent's "
+                                f"trade at this bar's close.", "warn")
+                self.force_close(bar.c, ts, "FORCED_SYNC", "pre")
+            if net != 0:
+                self._record({"run_id": self.run_id, "time": ts.isoformat(), "action": {"action": "ORPHAN_POSITION"},
+                              "t4_net": net, "approx_price": bar.c, "flattened": self.flatten_orphans})
+                if self.flatten_orphans:
+                    self.client.log(f"Account holds {net} contracts the agent does not; flattening (--flatten-orphans).", "warn")
+                    await self._send_delta(-net, "TJ-FLAT-ORPHAN")
+                else:
+                    await self.halt(f"account not flat at start (net={net}); pass --flatten-orphans to clear it", flatten=False)
+            return
+        if net != self.expected_net:
+            self.mismatch_bars += 1
+            self.client.log(f"Position mismatch: T4 net={net} expected={self.expected_net} "
+                            f"({self.mismatch_bars}/{self.MISMATCH_BARS_TO_HALT})", "warn")
+            if self.mismatch_bars >= self.MISMATCH_BARS_TO_HALT:
+                await self.halt(f"T4 net {net} != expected {self.expected_net}")
+        else:
+            self.mismatch_bars = 0
+
+    async def end_of_run(self):
+        """Clean stop: flatten T4 and book the agent's open trade at the last bar close (FORCED_EOD)."""
+        async with self._lock:
+            if self.routing:
+                self.routing = False
+                if self.agent.state.position != 0 and self.last_bar_t is not None:
+                    self.force_close(self.last_bar_close, pd.Timestamp(self.last_bar_t, unit="ms", tz="UTC"),
+                                     "FORCED_EOD", "post")
+                if self.client.net:
+                    self.client.log(f"Flattening T4 position {self.client.net} before disconnecting.", "warn")
+                    await self.flatten_account("TJ-FLAT-EOD")
+            self.save_state(ended=True)
+
+    async def flatten_account(self, tag: str = "TJ-FLAT"):
+        net = self.client.net
+        if net:
+            await self.client.submit_market("short" if net > 0 else "long", abs(net), tag=tag)
+            self.expected_net = 0
+
+    async def halt(self, reason: str, flatten: bool = True):
+        """Stop sending orders for the rest of this run (the agent keeps logging signals)."""
+        self.routing = False
+        self.halt_reason = reason
+        self.client.log(f"ORDER ROUTING HALTED: {reason}", "err")
+        self._record({"run_id": self.run_id, "time": datetime.now(timezone.utc).isoformat(),
+                      "action": {"action": "ROUTING_HALTED"},
+                      "reason": reason, "t4_net": self.client.net})
+        if flatten:
+            await self.flatten_account("TJ-FLAT-HALT")
+
+
+def load_state(path: Path, state_key: dict, max_gap_min: float, log) -> Optional[tuple]:
+    """Load a saved agent to resume, or None (missing, ended, other params, too old, unreadable).
+    On success the global RNG is restored too, so the agent draws the same numbers it would have."""
+    if not path.exists():
+        return None
+    try:
+        with path.open("rb") as f:
+            st = pickle.load(f)
+        age_min = (datetime.now(timezone.utc) - datetime.fromisoformat(st["saved"])).total_seconds() / 60
+        if st.get("ended"):
+            log("Saved agent state is from a run that already ended; starting a fresh agent.", "warn")
+            return None
+        if json.dumps(st.get("key"), sort_keys=True, default=str) != json.dumps(state_key, sort_keys=True, default=str):
+            log("Saved agent state has different params; starting a fresh agent.", "warn")
+            return None
+        if age_min > max_gap_min:
+            log(f"Saved agent state is {age_min:.0f} min old (> {max_gap_min:.0f}); starting a fresh agent.", "warn")
+            return None
+        agent = st["agent"]
+        np.random.set_state(st["rng"])
+        if not hasattr(agent, "rng"):       # saved before agents had their own generator: it drew from the global one
+            agent.rng = np.random.RandomState()
+            agent.rng.set_state(st["rng"])
+        for attr, default in (("point_value", 50.0), ("tick_size", 0.25)):
+            if not hasattr(agent, attr):
+                setattr(agent, attr, default)
+        history = [LiveBar(**b) for b in st["history"]]
+        log(f"Resumed agent from run {st['run_id']} (saved {age_min:.1f} min ago): "
+            f"position={agent.state.position} trades={len(agent.state.trades)}", "warn")
+        return agent, history, st["run_id"], st.get("market_id")
+    except Exception as e:     # a corrupt state file must not stop the run
+        log(f"Could not load agent state ({e!r}); starting a fresh agent.", "err")
+        return None
 
 
 def parse_args():
@@ -74,6 +278,24 @@ def parse_args():
     p.add_argument("--api-key", default=os.environ.get("T4_API_KEY", ""), help="T4 API key (or set T4_API_KEY)")
     p.add_argument("--env", choices=["sim"], default="sim", help="T4 environment (sim only for now)")
     p.add_argument("--live-orders", action="store_true", help="Submit real/sim orders. Default is dry-run signal logging.")
+    p.add_argument("--flatten-orphans", action="store_true",
+                   help="With --live-orders: if the account already holds ES at start (e.g. after a crash), flatten it "
+                        "instead of refusing to trade. Only use on an account dedicated to the agent.")
+    p.add_argument("--markets", default=None,
+                   help="Several markets on ONE T4 login, e.g. ES,NQ (T4 allows one session per API key, so separate "
+                        "runner processes log each other out). Each gets its own agent; settings from MARKETS. "
+                        "Output paths then need a {m} placeholder (ES -> '', NQ -> '_NQ')")
+    p.add_argument("--log-out", default=None,
+                   help="Per-market log file (append), e.g. results/x{m}.live.log, for watching one agent")
+    p.add_argument("--exchange-id", default="CME_Eq", help="T4 exchange id (CME_Eq for ES/NQ)")
+    p.add_argument("--contract-id", default="ES", help="T4 contract id: ES, NQ, ...")
+    p.add_argument("--market-id", default=None,
+                   help="T4 market id, e.g. 'XCME_Eq NQ (Z26)'. Default: quarterly front month of the contract")
+    p.add_argument("--point-value", type=float, default=50.0, help="$ per point per contract (ES 50, NQ 20)")
+    p.add_argument("--tick-size", type=float, default=0.25)
+    p.add_argument("--point-scale", type=float, default=1.0,
+                   help="Multiply every point-based setting (stops, targets, drag, cut-winner, MAE, flip speed) by this, "
+                        "to carry the ES-tuned agent to a market that moves more points per bar (NQ ~4)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--starting-capital", type=float, default=STARTING_CAPITAL)
     p.add_argument("--stop-min", type=float, default=12.0)
@@ -85,44 +307,214 @@ def parse_args():
     p.add_argument("--drag-prob", type=float, default=0.85)
     p.add_argument("--remove-prob", type=float, default=0.7)
     p.add_argument("--revenge-prob", type=float, default=0.75)
+    p.add_argument("--contracts-fixed", type=int, default=None)
+    p.add_argument("--drag-min", type=float, default=8.0)
+    p.add_argument("--drag-max", type=float, default=20.0)
+    p.add_argument("--cut-winner-prob", type=float, default=0.4)
+    p.add_argument("--cut-winner-min", type=float, default=1.5)
+    p.add_argument("--cut-winner-max", type=float, default=4.0)
+    p.add_argument("--panic-prob", type=float, default=0.5)
+    p.add_argument("--multi-drag", action="store_true")
+    p.add_argument("--max-trades-per-day", type=int, default=None)
+    p.add_argument("--slippage-ticks-per-side", type=float, default=0.0)
+    p.add_argument("--remove-mae-min", type=float, default=None,
+                   help="Min MAE (pts) before stop removal; default keeps legacy >5pt rule")
+    p.add_argument("--panic-pain-min", type=float, default=0.5)
+    p.add_argument("--remove-before-drag", action="store_true")
+    p.add_argument("--tilt-decay", type=float, default=0.0)
+    p.add_argument("--tilt-loss-ref", type=float, default=1000.0)
+    p.add_argument("--tilt-size-extra", type=float, default=0.0)
+    p.add_argument("--tilt-max-contracts", type=int, default=4)
+    p.add_argument("--tilt-stop-widen", type=float, default=0.0)
+    p.add_argument("--tilt-revenge-boost", type=float, default=0.0)
+    p.add_argument("--tilt-panic-cut", type=float, default=0.0)
+    p.add_argument("--tilt-day-loss", type=float, default=None)
+    p.add_argument("--tilt-hold-prob", type=float, default=0.0)
+    p.add_argument("--tilt-quit-prob", type=float, default=0.0)
+    p.add_argument("--flip-speed-pts", type=float, default=None)
+    p.add_argument("--flip-speed-bars", type=int, default=2)
+    p.add_argument("--flip-prob", type=float, default=0.0)
+    p.add_argument("--flip-back-prob", type=float, default=0.0)
+    p.add_argument("--max-flips-per-day", type=int, default=6)
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
+    p.add_argument("--stop-at", default=None,
+                   help="ISO time with offset (e.g. 2026-12-09T09:30:00-05:00): flatten and disconnect at this time. "
+                        "A time in the 17:00-18:00 ET halt or the weekend is moved to 16:50 ET, when a flatten still fills")
+    p.add_argument("--state-file", default=None,
+                   help="Save the agent after every bar; a restart with the same params resumes it (keeps an open trade "
+                        "across a reconnect). Use one file per run (the nightly script stamps it)")
+    p.add_argument("--resume-max-gap-min", type=float, default=240.0,
+                   help="Do not resume a saved agent older than this many minutes")
+    p.add_argument("--stats-out", default=None, help="Append final agent stats as one JSON line to this file")
+    p.add_argument("--bars-out", default=None, help="Append every completed 5-min bar (JSONL) for the replay check")
+    p.add_argument("--meta-out", default=None,
+                   help="Append one JSON line per process start: run_id, seed, agent params (needed by the replay check)")
+    p.add_argument("--orders-out", default=None, help="Append T4 order updates seen this run (JSONL) at exit")
     return p.parse_args()
+
+
+# Per-market settings for --markets. point_scale carries the ES-tuned point settings to a market that moves more
+# or fewer points per bar (NQ ~4x ES). Untuned outside ES. Optional keys: contract_id (T4 contract, default the
+# name), roll_days (roll to the next quarter this many days before the 3rd Friday), price_divisor (T4 price units
+# per point), seed_offset (added to --seed so each market draws its own random numbers; without it agents on
+# correlated markets make the same random choices on the same bars).
+# 6E (CME Euro FX, $125,000 per 1.0): its median 5-minute bar range is ~0.00025 against ES's ~4.75 points
+# (Yahoo 5-minute bars, Oct-Dec 2026), so ES points x 0.00005 (one 6E tick per ES point): stops 0.0020-0.0040.
+# It expires the Monday before the 3rd Wednesday, so it rolls a week before the 3rd Friday.
+# CL (NYMEX WTI crude, $1,000 per $1.00): median 5-minute range ~0.16 vs ES 4.75, so ES points x 0.033 (stops
+# $1.32-2.64). Monthly; trading ends around the 20th of the month before, so it rolls to the month after next on
+# the 14th. T4 ids checked on the SWillson sim login (11 Dec 2026): XCME_Fo 6E (H27), XCME_NY CL (F27); T4 sends
+# ES/NQ/CL prices x100 and 6E x10000 (price_divisor).
+MARKETS = {
+    "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0,
+           "price_divisor": 100.0},
+    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 4.0,
+           "seed_offset": 1, "price_divisor": 100.0},
+    "6E": {"exchange_id": "CME_Fo", "contract_id": "6E", "point_value": 125000.0, "tick_size": 0.00005,
+           "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2, "price_divisor": 10000.0},
+    "CL": {"exchange_id": "CME_NY", "point_value": 1000.0, "tick_size": 0.01, "point_scale": 0.033,
+           "monthly_roll_day": 14, "seed_offset": 3, "price_divisor": 100.0},
+}
+POINT_SETTINGS = ("stop_min", "stop_max", "target_min", "target_max", "drag_min", "drag_max",
+                  "cut_winner_min", "cut_winner_max", "remove_mae_min", "flip_speed_pts")
+
+
+def market_suffix(m: str) -> str:
+    """File-name suffix of a market: ES keeps the old names, others add _<market>."""
+    return "" if m == "ES" else f"_{m}"
+
+
+def per_market_path(path: Optional[str], m: str, multi: bool) -> Optional[Path]:
+    if path is None:
+        return None
+    if "{m}" in path:
+        return Path(path.replace("{m}", market_suffix(m)))
+    if multi:
+        raise SystemExit(f"With several --markets every output path needs a {{m}} placeholder: {path}")
+    return Path(path)
+
+
+def base_agent_kwargs(args) -> dict:
+    return dict(
+        stop_min=args.stop_min, stop_max=args.stop_max, target_min=args.target_min, target_max=args.target_max,
+        size2_prob=args.size2_prob, entry_lookback=args.entry_lookback, drag_prob=args.drag_prob,
+        remove_prob=args.remove_prob, revenge_prob=args.revenge_prob, contracts_fixed=args.contracts_fixed,
+        drag_min=args.drag_min, drag_max=args.drag_max, cut_winner_prob=args.cut_winner_prob,
+        cut_winner_min=args.cut_winner_min, cut_winner_max=args.cut_winner_max, panic_prob=args.panic_prob,
+        multi_drag=args.multi_drag, max_trades_per_day=args.max_trades_per_day,
+        slippage_ticks_per_side=args.slippage_ticks_per_side, remove_mae_min=args.remove_mae_min,
+        panic_pain_min=args.panic_pain_min, remove_before_drag=args.remove_before_drag, tilt_decay=args.tilt_decay,
+        tilt_loss_ref=args.tilt_loss_ref, tilt_size_extra=args.tilt_size_extra,
+        tilt_max_contracts=args.tilt_max_contracts, tilt_stop_widen=args.tilt_stop_widen,
+        tilt_revenge_boost=args.tilt_revenge_boost, tilt_panic_cut=args.tilt_panic_cut,
+        tilt_day_loss=args.tilt_day_loss, tilt_hold_prob=args.tilt_hold_prob, tilt_quit_prob=args.tilt_quit_prob,
+        flip_speed_pts=args.flip_speed_pts, flip_speed_bars=args.flip_speed_bars, flip_prob=args.flip_prob,
+        flip_back_prob=args.flip_back_prob, max_flips_per_day=args.max_flips_per_day,
+    )
+
+
+def market_agent_kwargs(base: dict, contract_id: str, point_value: float, tick_size: float, scale: float) -> dict:
+    kw = dict(base)
+    if scale != 1.0:
+        for name in POINT_SETTINGS:
+            if kw.get(name) is not None:
+                kw[name] = kw[name] * scale
+    if contract_id != "ES" or point_value != 50.0 or tick_size != 0.25:
+        kw["point_value"] = point_value      # only set off-ES, so ES meta/state keys stay as before
+        kw["tick_size"] = tick_size
+    return kw
 
 
 async def main():
     args = parse_args()
     if not args.api_key:
         raise SystemExit("Missing T4 API key. Pass --api-key or set T4_API_KEY. Do not commit keys.")
-
     dry_run = not args.live_orders
-    config = T4ClientConfig(api_key=args.api_key, env=args.env, dry_run=dry_run)
-    client = T4Client(config)
-    agent = BeginnerTrader(
-        starting_capital=args.starting_capital,
-        seed=args.seed,
-        stop_min=args.stop_min,
-        stop_max=args.stop_max,
-        target_min=args.target_min,
-        target_max=args.target_max,
-        size2_prob=args.size2_prob,
-        entry_lookback=args.entry_lookback,
-        drag_prob=args.drag_prob,
-        remove_prob=args.remove_prob,
-        revenge_prob=args.revenge_prob,
-    )
-    bridge = LiveTraderBridge(client, agent, dry_run=dry_run)
-    out_path = Path(args.actions_out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    async def write_actions():
-        last = 0
-        while not client._stop.is_set():
-            await asyncio.sleep(5)
-            if len(bridge.actions) > last:
-                with out_path.open("a", encoding="utf-8") as f:
-                    for rec in bridge.actions[last:]:
-                        f.write(json.dumps(rec, default=str) + "\n")
-                last = len(bridge.actions)
+    # Markets: --markets ES,NQ (one login, one agent each), or the single --contract-id market as before.
+    if args.markets:
+        names = [m.strip().upper() for m in args.markets.split(",") if m.strip()]
+        unknown = [m for m in names if m not in MARKETS]
+        if unknown or not names or len(set(names)) != len(names):
+            raise SystemExit(f"--markets: unknown or repeated market(s) {unknown or names}; known: {sorted(MARKETS)}")
+        mkts = [dict(name=m, contract_id=MARKETS[m].get("contract_id", m), market_id=None,
+                     **{k: v for k, v in MARKETS[m].items() if k != "contract_id"}) for m in names]
+    else:
+        mkts = [dict(name=args.contract_id, contract_id=args.contract_id, market_id=args.market_id,
+                     exchange_id=args.exchange_id, point_value=args.point_value, tick_size=args.tick_size,
+                     point_scale=args.point_scale)]
+    multi = len(mkts) > 1
+    config = T4ClientConfig(api_key=args.api_key, env=args.env, dry_run=dry_run,
+                            markets=[MarketSpec(m["contract_id"], m["exchange_id"], m["market_id"],
+                                                roll_days=m.get("roll_days", 0),
+                                                price_divisor=m.get("price_divisor"),
+                                                monthly_roll_day=m.get("monthly_roll_day")) for m in mkts])
+    client = T4Client(config)
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    base = base_agent_kwargs(args)
+
+    ctxs = []
+    for m, feed in zip(mkts, client.feeds):
+        name = m["name"]
+        view = MarketView(client, feed, per_market_path(args.log_out, name, multi))
+        kw = market_agent_kwargs(base, m["contract_id"], m["point_value"], m["tick_size"], m["point_scale"])
+        seed = args.seed + m.get("seed_offset", 0)     # own random draws per market; ES keeps --seed
+        agent = BeginnerTrader(starting_capital=args.starting_capital, seed=seed, **kw)
+        state_path = per_market_path(args.state_file, name, multi)
+        state_key = {"seed": seed, "starting_capital": args.starting_capital, "agent_kwargs": kw}
+        history: list = []
+        resumed_from = None
+        if state_path is not None:
+            loaded = load_state(state_path, state_key, args.resume_max_gap_min, view.log)
+            if loaded is not None:
+                agent, history, resumed_from, held_id = loaded
+                if held_id and not feed.spec.market_id:
+                    # keep the contract the saved agent traded, so a roll date passing mid-run cannot switch a
+                    # reconnect to the next contract while the old one still holds the position
+                    feed.spec.market_id = held_id
+                    view.log(f"Resuming on the saved contract {held_id}")
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+        meta_path = per_market_path(args.meta_out, name, multi)
+        if meta_path:
+            meta_path.parent.mkdir(parents=True, exist_ok=True)
+            with meta_path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"run_id": run_id, "started": datetime.now(timezone.utc).isoformat(),
+                                    "market": name, "seed": seed, "starting_capital": args.starting_capital,
+                                    "live_orders": not dry_run, "agent_kwargs": kw,
+                                    "resumed_from": resumed_from}) + "\n")
+        bars_path = per_market_path(args.bars_out, name, multi)
+        if bars_path:
+            bars_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path = per_market_path(args.actions_out, name, multi)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        bridge = LiveTraderBridge(view, agent, dry_run=dry_run, flatten_orphans=args.flatten_orphans,
+                                  run_id=run_id, bars_out=bars_path, actions_out=out_path,
+                                  state_file=state_path, state_key=state_key, history=history)
+        view.log(f"Agent ready: market={name} point_value={m['point_value']} point_scale={m['point_scale']} "
+                 f"stop={kw['stop_min']:g}-{kw['stop_max']:g} target={kw['target_min']:g}-{kw['target_max']:g} "
+                 f"orders={'SENT to sim' if not dry_run else 'dry-run'}")
+        ctxs.append(dict(name=name, seed=seed, view=view, bridge=bridge, resumed_from=resumed_from,
+                         stats_out=per_market_path(args.stats_out, name, multi),
+                         orders_out=per_market_path(args.orders_out, name, multi)))
+
+    async def stop_at(when: datetime):
+        delay = (when - datetime.now(timezone.utc)).total_seconds()
+        if delay > 0:
+            await asyncio.sleep(delay)
+        client.log(f"Reached stop time {when.isoformat()}; disconnecting.", "warn")
+        for c in ctxs:
+            await c["bridge"].end_of_run()
+        if not dry_run and any(c["view"].net for c in ctxs):
+            for _ in range(30):            # wait up to 30s for the fills to show
+                if all(c["view"].net == 0 for c in ctxs):
+                    break
+                await asyncio.sleep(1)
+            for c in ctxs:
+                c["view"].log(f"T4 net after end-of-run flatten: {c['view'].net}",
+                              "warn" if c["view"].net == 0 else "err")
+        client._stop.set()
+        if client.ws is not None:
+            await client.ws.close()
 
     def _stop(*_):
         client.log("Stopping live adapter...", "warn")
@@ -134,21 +526,57 @@ async def main():
         except Exception:
             pass
 
-    writer = asyncio.create_task(write_actions())
+    stop_when = effective_stop(datetime.fromisoformat(args.stop_at)) if args.stop_at else None
+    if stop_when is not None and stop_when != datetime.fromisoformat(args.stop_at):
+        client.log(f"--stop-at {args.stop_at} is while the CME market is closed (or within 10 min of a close); "
+                   f"stopping and flattening at {stop_when.isoformat()} instead.", "warn")
+    if stop_when is not None and stop_when <= datetime.now(timezone.utc):
+        client.log(f"Stop time {stop_when.isoformat()} already passed; not connecting.", "warn")
+        return 0
+    stopper = asyncio.create_task(stop_at(stop_when)) if stop_when else None
+
+    async def status_log():
+        # every 15 min: proves each feed is alive even when its agent is quiet
+        while not client._stop.is_set():
+            await asyncio.sleep(900)
+            for c in ctxs:
+                br, ag = c["bridge"], c["bridge"].agent
+                last = pd.Timestamp(br.last_bar_t, unit="ms", tz="UTC").isoformat() if br.last_bar_t else None
+                c["view"].log(f"STATUS bars={br.bars_seen} last_bar={last} agent_pos={ag.state.position} "
+                              f"trades={len(ag.state.trades)} actions={len(br.actions)} t4_net={c['view'].net} "
+                              f"routing={br.routing} orders={br.orders_sent}")
+    status = asyncio.create_task(status_log())
     try:
         await client.connect()
     finally:
         client._stop.set()
-        writer.cancel()
-        # final flush
-        if bridge.actions:
-            with out_path.open("a", encoding="utf-8") as f:
-                for rec in bridge.actions:
-                    pass
-        stats = agent.get_stats()
-        client.log(f"Final agent stats snapshot: {json.dumps(stats, default=str)}")
+        if stopper:
+            stopper.cancel()
+        status.cancel()
+        for c in ctxs:
+            br, view = c["bridge"], c["view"]
+            stats = br.agent.get_stats()
+            view.log(f"Final agent stats snapshot: {json.dumps(stats, default=str)}")
+            if c["orders_out"] is not None and view.raw_orders:
+                c["orders_out"].parent.mkdir(parents=True, exist_ok=True)
+                with c["orders_out"].open("a", encoding="utf-8") as f:
+                    for uid, o in view.raw_orders.items():
+                        f.write(json.dumps({"run_id": run_id, "uniqueId": uid, "order": o}, default=str) + "\n")
+            if c["stats_out"] is not None:
+                c["stats_out"].parent.mkdir(parents=True, exist_ok=True)
+                with c["stats_out"].open("a", encoding="utf-8") as f:
+                    f.write(json.dumps({"ended": datetime.now(timezone.utc).isoformat(), "market": c["name"],
+                                        "seed": c["seed"], "run_id": run_id, "resumed_from": c["resumed_from"],
+                                        "stats": stats, "live_orders": not dry_run, "orders_sent": br.orders_sent,
+                                        "halt_reason": br.halt_reason, "t4_net_at_end": view.net},
+                                       default=str) + "\n")
         await client.stop()
+    if client.status == "error":
+        return 2   # login refused / session taken over: retrying will not help
+    if stop_when is not None and datetime.now(timezone.utc) < stop_when:
+        return 1   # connection ended early: let the supervisor reconnect
+    return 0
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    raise SystemExit(asyncio.run(main()) or 0)

@@ -1,0 +1,104 @@
+{
+  "name": "v12_flip_20_3",
+  "based_on": "v11_winner_40_80",
+  "params": {
+    "contracts_fixed": 1,
+    "size2_prob": 0.5,
+    "slippage_ticks_per_side": 0.0,
+    "cut_winner_min": 1.0,
+    "remove_before_drag": false,
+    "entry_lookback": 4,
+    "drag_prob": 0.1,
+    "remove_prob": 0.95,
+    "revenge_prob": 0.9,
+    "cut_winner_prob": 0.2,
+    "cut_winner_max": 2.5,
+    "panic_prob": 0.2,
+    "panic_pain_min": 0.8,
+    "stop_min": 40,
+    "stop_max": 80,
+    "target_min": 3,
+    "target_max": 6,
+    "drag_min": 40,
+    "drag_max": 80,
+    "remove_mae_min": 0.0,
+    "flip_speed_pts": 20,
+    "flip_speed_bars": 3,
+    "flip_prob": 0.15,
+    "flip_back_prob": 0.9,
+    "max_flips_per_day": 6
+  },
+  "test50": {
+    "mean": -99.73486684371979,
+    "median": -102.33612787852601,
+    "worst": -42.37367662802131,
+    "best": null,
+    "std": 31.030479719994336,
+    "pass45": 49,
+    "pass66": 42,
+    "pass80": 36,
+    "pass100": 27,
+    "dd": 66118.46467135954,
+    "avg_day": -459.44619666175294,
+    "trades": 555.1,
+    "mindsets": {
+      "flip": 19.9,
+      "normal": 535.2
+    }
+  },
+  "train50": {
+    "mean": -105.11668400463952,
+    "median": -104.53206355022239,
+    "worst": -12.723746356423163,
+    "best": null,
+    "std": 29.780163309759033,
+    "pass45": 48,
+    "pass66": 44,
+    "pass80": 41,
+    "pass100": 32,
+    "dd": 146320.6872551549,
+    "avg_day": -456.05904955816715,
+    "trades": 1324.82,
+    "mindsets": {
+      "flip": 56.0,
+      "normal": 1268.8
+    }
+  },
+  "v11_same_seeds": {
+    "test50": {
+      "mean": -98.16961317132753,
+      "median": -92.93757021493192,
+      "worst": -15.343730321154903,
+      "best": null,
+      "std": 43.60818244035998,
+      "pass45": 44,
+      "pass66": 38,
+      "pass80": 34,
+      "pass100": 22,
+      "dd": 62048.207427244546,
+      "avg_day": -446.43054559719553,
+      "trades": 506.36,
+      "mindsets": {
+        "normal": 506.4
+      }
+    },
+    "train50": {
+      "mean": -106.1684373928737,
+      "median": -109.41460948777953,
+      "worst": -49.9466464791835,
+      "best": null,
+      "std": 25.904788845102676,
+      "pass45": 50,
+      "pass66": 47,
+      "pass80": 43,
+      "pass100": 29,
+      "dd": 134772.16617844545,
+      "avg_day": -456.72448788110967,
+      "trades": 1181.52,
+      "mindsets": {
+        "normal": 1181.5
+      }
+    }
+  },
+  "notes": "Tilt and day-mindset settings did not beat v11 on avg $/contract in tuning (results/v12_tune.json) and are left off."
+}

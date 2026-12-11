@@ -1,0 +1,81 @@
+{
+  "base_seed_42": {
+    "total_trades": 2913,
+    "avg_trade_net_pnl": -871.2022608890786,
+    "win_rate": 72.6742190181943,
+    "total_pnl_net": -2537812.185969886,
+    "max_drawdown": 2545986.346244981,
+    "ending_equity": -2487812.185969887,
+    "avg_win": 1067.8646489261807,
+    "avg_loss": -6028.243276063585,
+    "total_slippage": 348375.0
+  },
+  "best_params": {
+    "entry_lookback": 4,
+    "drag_prob": 0.85,
+    "remove_prob": 0.7,
+    "revenge_prob": 0.75,
+    "cut_winner_prob": 0.4,
+    "cut_winner_min": 1.5,
+    "cut_winner_max": 4.0,
+    "panic_prob": 0.5,
+    "stop_min": 30,
+    "stop_max": 55,
+    "target_min": 4,
+    "target_max": 8,
+    "drag_min": 25,
+    "drag_max": 50,
+    "contracts_fixed": 6
+  },
+  "slippage_ticks_per_side": 1.0,
+  "sessions": [
+    {
+      "seed": 43,
+      "total_trades": 2903,
+      "avg_trade_net_pnl": -694.7153305801462,
+      "win_rate": 74.54357561143644,
+      "total_pnl_net": -2016758.6046741644,
+      "max_drawdown": 2057857.157525801,
+      "ending_equity": -1966758.6046741644,
+      "avg_win": 1088.8269966685748,
+      "avg_loss": -5917.429263146088,
+      "total_slippage": 353675.0
+    },
+    {
+      "seed": 44,
+      "total_trades": 2935,
+      "avg_trade_net_pnl": -745.5905021282766,
+      "win_rate": 74.00340715502556,
+      "total_pnl_net": -2188308.123746492,
+      "max_drawdown": 2246377.5969430623,
+      "ending_equity": -2138308.123746492,
+      "avg_win": 1095.3184348155935,
+      "avg_loss": -5986.028524463908,
+      "total_slippage": 355625.0
+    },
+    {
+      "seed": 45,
+      "total_trades": 2894,
+      "avg_trade_net_pnl": -831.5621978729492,
+      "win_rate": 73.01313061506566,
+      "total_pnl_net": -2406541.000644315,
+      "max_drawdown": 2471370.5953645566,
+      "ending_equity": -2356541.000644315,
+      "avg_win": 1075.967847489519,
+      "avg_loss": -5992.39572649125,
+      "total_slippage": 347275.0
+    },
+    {
+      "seed": 46,
+      "total_trades": 2933,
+      "avg_trade_net_pnl": -868.6907089070055,
+      "win_rate": 72.58779406750767,
+      "total_pnl_net": -2547869.849224247,
+      "max_drawdown": 2566546.606632512,
+      "ending_equity": -2497869.849224247,
+      "avg_win": 1057.0954713037713,
+      "avg_loss": -5968.1916761566845,
+      "total_slippage": 350750.0
+    }
+  ]
+}

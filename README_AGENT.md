@@ -1,0 +1,101 @@
+# ES Max-Loss Trading Agent
+
+Standalone workspace for the ES futures max-loss trading agent (BeginnerTrader behavior model), backtesting, and T4 sim/live adapter.
+
+## Contents
+This agent lives inside the `kivaro-investor-reports` repo (Next.js app at the root). Agent pieces:
+- `trading_agent/` — agent (`trader.py`), backtest engine, T4 client/proto bridge
+- `scripts/` — data prep, max-loss runners (v1–v9), T4 live runners, utilities; `scripts/_*.py` are scratch sweep/confirm scripts (v8–v11)
+- `data/` — local market data (gitignored)
+- `results/` — run outputs (parquet/csv/live logs gitignored; summary JSONs tracked)
+- `packages/` — delivery bundles (gitignored)
+
+## Setup (local)
+```bash
+python -m venv .venv
+# activate .venv
+pip install -r requirements.txt
+npm install protobufjs   # for the T4 live proto bridge
+cp .env.example .env     # fill locally, do not commit
+```
+Scripts that do not set `sys.path` themselves need `PYTHONPATH=.` from the repo root.
+
+## Key runs
+- Max-loss v6 / v7: `python scripts/run_max_loss_v6.py`, `python scripts/run_max_loss_v7.py`
+- v8 train/test split (day/night/all sessions): `python scripts/run_max_loss_v8_split.py` → `results/v8_split_results.json`
+- v9 multi-seed robustness grid: `python scripts/run_max_loss_v9_robust.py` (or `_fast`) → `results/v9_robust_results.json`
+- v10/v11 night-session tuning: `scripts/_v10_*.py`, `scripts/_v11_*.py` → `results/v10_*.json`, `results/v11_*.json`
+- T4 sim dry-run (no orders): `python scripts/run_live_t4.py --env sim --api-key $env:T4_API_KEY ...`
+- Resilient T4 live runner (reconnect/backoff/health): `python scripts/run_live_t4_resilient.py -- --env sim --seed 42 ...`
+- Data build: `scripts/convert_data.py`, `scripts/clean_data.py`, `scripts/build_front_month*.py`, `scripts/run_backtest.py`
+
+## Agent knobs added for v10/v11
+- `remove_mae_min` (`--remove-mae-min`): minimum MAE in points before a stop can be removed. Default `None` keeps the legacy v3–v9 rule (MAE > 5pt); an explicit value uses MAE ≥ value (`0.0` = always eligible).
+- `panic_pain_min` (`--panic-pain-min`, default 0.5): pain level above which panic exits can fire.
+- `remove_before_drag` (`--remove-before-drag`): roll for stop removal before stop drag.
+
+## Tilt and yo-yo behaviour (v12, from Tyson's Dec 2026 notes)
+All off by default (no extra random draws, so v3–v11 seeds reproduce exactly). Same names as `--kebab-case` flags on `run_live_t4.py`.
+- **Tilt** — `tilt_decay` (>0 turns it on): weighted average of recent losers, each loss weighted by size vs `tilt_loss_ref` ($). Higher tilt → extra contracts (`tilt_size_extra`, capped by `tilt_max_contracts`), wider stops (`tilt_stop_widen`), more revenge trades (`tilt_revenge_boost`).
+- **Day mindset** — `tilt_day_loss` ($): the first time the day's loss crosses it, roll once: `tilt_hold_prob` → "not taking another loss" (every stop hit is pulled, no panic exits), `tilt_quit_prob` → done for the day, else full-tilt escalation.
+- **Speed reversal / yo-yo** — `flip_speed_pts` over `flip_speed_bars` bars against the position → with `flip_prob` flatten and reverse; once reversed, a fast move back flips again with `flip_back_prob`; capped by `max_flips_per_day`. Live runner logs `FLIP` for reconciliation and does not route it.
+- **Tuning result (v12):** only the speed reversal helped: v11 40–80 + `flip_speed_pts=20, flip_speed_bars=3, flip_prob=0.15, flip_back_prob=0.9` → `results/v12_winner_flip_20_3.json`. Tilt (either direction on panic) and the day mindset did not beat v11 on avg $/contract and stay off. Grid: `scripts/_v12_tune.py` → `results/v12_tune.json`.
+- Trades record `tilt_level`, `mindset` (normal/escalate/no_loss/flip) and `flip_count`; `get_stats()` adds `mindset_counts`. Comparison: `scripts/_v12_tilt_flip.py` → `results/v12_tilt_flip.json`.
+
+## Current best: v13 (meets −$100/contract on both windows)
+v12 settings with one change: `cut_winner_prob=0.0`, so the trader never takes a small early profit and lets winners run to target. Params: `results/v13_winner_no_cut.json`.
+The early profit-taking added about 115 small winners per run (+$131 each), which diluted the per-contract average.
+
+Gross $/contract, night session, 50 seeds:
+
+| | Test v13 | Test v12 | Train v13 | Train v12 |
+|---|---|---|---|---|
+| Mean | −114.4 | −99.7 | −127.3 | −105.1 |
+| Median | −108.2 | −102.3 | −130.0 | −104.5 |
+| Seeds ≤ −100 | 27 | 27 | 38 | 32 |
+| Seeds ≤ −80 | 39 | 36 | 47 | 41 |
+
+Two combinations that also set `entry_lookback=20` (one also sets `remove_prob=1.0`) were slightly better on test (−116 and −119) but worse on train (about −114), so v13 keeps the single change. Deeper or rarer panic exits did not help. Live: `run_live_t4.py ... --cut-winner-prob 0` plus the v12 flags.
+Tuning: `scripts/_v13_tune.py` (stages: broad, combo, confirm) → `results/v13_tune.json`.
+
+## T4 live (always-on, not serverless)
+Run `scripts/run_live_t4_resilient.py` on a VPS/container worker. It reconnects on websocket drops and writes `results/t4_live_health.json`. Dry-run is the default; use `--live-orders` only with explicit authorization.
+
+**Unattended runs (Windows):** save the key once with `scripts/t4_save_key.ps1`. This stores it DPAPI-encrypted outside the repo. Then run `scripts/t4_night_v13.ps1`, which stops at the next 9:30 ET. Options:
+- `-Until <ISO time>`: stop at a different time.
+- `-Tag <text>`: suffix for the output file names.
+- `-LiveOrders`: send the agent's trades to the sim account.
+- `-Market ES,NQ`: one agent per market in **one** runner process on **one** T4 login (`--markets ES,NQ`). T4 allows one session per API key, so two runner processes log each other out (result=6). Never start the script twice at once; the runner now reports a taken-over session and stops instead of fighting it. Each agent has its own random-number generator (`BeginnerTrader.rng`, the same sequence as the old global seed, so ES results are unchanged), its own files (ES keeps the old names, NQ adds `_NQ`), its own state file, replay check and live log `results/t4_live_v13_<date>[_NQ]<tag>.log`.
+- NQ runs the ES-tuned agent at $20/point with every point setting ×4 (stops 160–320, targets 12–24), because NQ moves about 4× ES's points per bar. It is untuned on NQ. The per-market settings are in `MARKETS` in `scripts/run_live_t4.py`.
+- Each market draws its own random numbers: seed = `--seed` + the market's `seed_offset` (ES 42, NQ 43, 6E 44). With one shared seed, agents on correlated markets (ES and NQ) made the same random choices on the same bars and traded almost in lockstep. The seed is recorded in each market's meta and stats lines, and the replay check uses it.
+- `-Market 6E`: CME Euro FX ($125,000 per 1.0, tick 0.00005), T4 id `XCME_Fo 6E (H27)`. Its median 5-minute bar range is about 0.00025 against ES's 4.75 points, so every point setting is ES's × 0.00005 (stops 0.0020–0.0040). It expires the Monday before the 3rd Wednesday, so it rolls a week before the 3rd Friday (`roll_days`). Untuned. By the same bar-range measure NQ moves about 6.4× ES's points, not the 4× its settings assume.
+- `-Market CL`: NYMEX WTI crude ($1,000 per $1.00, tick 0.01), T4 id `XCME_NY CL (F27)`. Settings are ES's × 0.033 (stops $1.32–2.64, targets $0.10–0.20). Monthly: it moves to the month after next on the 14th (`monthly_roll_day`). Untuned.
+- T4 sends prices in fixed units per market (ES/NQ/CL × 100, 6E × 10,000), set as `price_divisor` in `MARKETS`.
+- A resumed agent keeps the contract it was trading (saved in its state file), so a roll date passing mid-run cannot move a reconnect onto the next contract while the old one holds the position.
+- `-Account swillson` (default) or `kjensen` picks the T4 login and its key (`scripts\t4_save_key.ps1 -Name swillson`). SWillson's account can trade CL; KJensen1's rejected it. Each key is its own session, so one run per account can go at once.
+- `scripts\t4_flatten.ps1 -Account <a> -Market ES,NQ` flattens leftover positions (market must be open). Not while a runner is live on that account.
+- `-Console` streams the runner to its window. `-Watch` opens one window per market that follows that market's live log: connection events, a line per 5-minute bar (OHLC, position, entry, stop, target), actions and orders.
+- Markets on the T4 sim account (checked 11 Dec 2026): CME exchanges only. There is no Eurex, so no Euro Stoxx 50 (FESX) or DAX (FDAX). CL subscriptions were rejected as "unavailable" under every market-id format tried, and the T4 REST market picker is blocked by Cloudflare for scripts. Running CL needs its exact T4 market id, which can be read from the T4 platform's market picker.
+
+Actions are written as they happen, so a crash doesn't lose them. Output goes to `results/live_actions_v13_t4_<date>.jsonl` (actions), `results/live_stats_v13_t4*.jsonl` (stats), and `results/t4_night_v13_*.log` (log). A reboot, sleep or logoff ends the run.
+
+**Order routing (`--live-orders`, sim only):**
+- **Orders:** every change in the agent's position (entry, exit, flip, or an exit plus a revenge entry in the same bar) goes out as one market order. Stops and targets are managed by the agent, not held as resting orders at T4, so exits fill at market when a 5-minute bar closes. Live fills will differ from the backtest's assumed target and stop prices.
+- **Start check:** on the first bar, the T4 position must equal the agent's: flat for a fresh agent, or the open trade a resumed agent holds. If T4 holds a position the agent doesn't, routing is refused; `--flatten-orphans` flattens it instead (use it only on an account dedicated to the agent). The orphan is logged as `ORPHAN_POSITION` and listed by the replay check, because its P&L is not in the agent's stats. If the agent holds a trade that T4 doesn't, the agent's trade is closed at that bar's close as `FORCED_SYNC`.
+- **Position check:** each bar, the T4 net position is compared with what was sent. If they disagree for 2 bars, routing halts, the position is flattened, and the agent continues signal-only.
+- **Clean stop:** at `--stop-at` T4 is flattened, and the agent's open trade is booked at the last bar close as `FORCED_EOD`, so the loss appears in its stats. ES is closed 17:00–18:00 ET and at weekends, and orders then are rejected (this happened on 10 Dec). A stop time in those windows, or in the 10 minutes before a close, is moved to 16:50 ET (the sim already refused orders at 16:58 on 11 Dec) (`trading_agent/market_hours.py`), and the supervisor stops reconnecting then too.
+- **Resume after a drop (`--state-file`):** the agent, its RNG state and its last 60 bars are saved after every bar. A process restarted by the supervisor with the same parameters picks up the same agent and open trade, and keeps going if T4 still matches. A saved state is not resumed if its run ended cleanly, its parameters differ, or it is older than `--resume-max-gap-min` (default 240). The nightly script writes one state file per run: `results/live_state_v13_t4_<stamp>.pkl` (gitignored). Before this change, the 11 Dec drop left a fresh agent, and two held losers (about −$2,700 and −$2,200) were flattened as orphans and never reached the agent's stats.
+- **Tests:** offline replay through a fake account matches `run_backtest` trade for trade, including when the process is killed mid-trade and resumed. Also exercised: the start check, the mismatch halt, a resume after a 12-bar gap, `FORCED_SYNC`, `FORCED_EOD`, and orphan flattening. The replay check passes on all of these and fails on a tampered action. Order routing has run against the T4 sim since 10 Dec.
+
+**Daily replay check:** each run records every bar it receives, plus the seed and parameters each time the runner process starts. After the run, `scripts/t4_replay_check.py --tag <date><tag>` rebuilds the agent and replays those bars. It requires every live decision to match, bar by bar, and the run script calls it automatically.
+- Run-script output: the replay result is appended to the run log and saved to `results/replay_check_v13_<date><tag>.json`.
+- What's recorded: `results/live_bars_*`, `live_meta_*` and `live_orders_*` (raw T4 order updates, for fill analysis).
+- Exit codes: 0 = all decisions match, 1 = a mismatch (the first differing action is printed), 2 = missing input.
+- Each process start (for example after a reconnect) is a segment. A segment whose meta has `resumed_from` continues that run's replayed agent and RNG, with its bars as lookback. Forced closes are re-applied at the same points.
+
+The front-month market is picked by expiry date (3rd Friday), not volume. ES Z26 stays selected until 18 Dec 2026, although volume rolls to H27 about a week earlier.
+
+## Notes
+- Metrics reported to Tyson: commissions removed and slippage set to 0 (gross trade PnL) unless stated otherwise.
+- Rollover/data caveat: old roll-broken front-month series had ~80pt frequent switches; use corrected continuous/backadjusted data and rebuild parquet before trusting rollover-period performance.
+- Do not commit API keys, secrets, or large data.

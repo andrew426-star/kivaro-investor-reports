@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 CLOSE = time(17, 0)
 REOPEN = time(18, 0)
-FLATTEN_LEAD = timedelta(minutes=5)     # last chance to flatten: 16:55 ET
+FLATTEN_LEAD = timedelta(minutes=10)    # last chance to flatten: 16:50 ET (the sim refused orders at 16:58 on 11 Dec)
 
 
 def is_open(when: datetime) -> bool:
@@ -41,7 +41,7 @@ def effective_stop(stop_at: datetime) -> datetime:
     """When to stop (and flatten) so the flatten order can still fill.
 
     If `stop_at` is while the market is open it is used as is. If it falls in the daily halt or the weekend,
-    the run stops FLATTEN_LEAD before the close that started that halt (e.g. 17:00 -> 16:55 ET)."""
+    the run stops FLATTEN_LEAD before the close that started that halt (e.g. 17:00 -> 16:50 ET)."""
     if is_open(stop_at):
         # also pull back a stop in the last few minutes before a close, so the flatten has time to fill
         t = stop_at.astimezone(ET)

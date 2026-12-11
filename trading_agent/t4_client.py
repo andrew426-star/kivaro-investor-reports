@@ -218,6 +218,7 @@ class MarketSpec:
     market_id: Optional[str] = None      # None: quarterly front month
     roll_days: int = 0                   # roll to the next quarter this many days before the 3rd Friday
     price_divisor: Optional[float] = None  # T4 price units per price point; None: guess (100 above 100000)
+    monthly_roll_day: Optional[int] = None  # monthly contract (CL): next month before this day, else the one after
 
 
 class MarketFeed:
@@ -428,6 +429,12 @@ class T4Client:
         Monthly contracts (e.g. CL) need an explicit market id."""
         codes = {3: "H", 6: "M", 9: "U", 12: "Z"}
         now = datetime.now(timezone.utc)
+        f = feed or self.feeds[0]
+        if f.spec.monthly_roll_day:
+            ahead = 1 if now.day < f.spec.monthly_roll_day else 2
+            month = ((now.month - 1 + ahead) % 12) + 1
+            year = now.year + ((now.month - 1 + ahead) // 12)
+            return f"X{f.exchange_id} {f.contract_id} ({'FGHJKMNQUVXZ'[month - 1]}{str(year)[2:]})"
         for k in range(12):
             month = ((now.month - 1 + k) % 12) + 1
             year = now.year + ((now.month - 1 + k) // 12)
@@ -437,7 +444,6 @@ class T4Client:
             import calendar
             c = calendar.monthcalendar(year, month)
             fridays = [w[calendar.FRIDAY] for w in c if w[calendar.FRIDAY]]
-            f = feed or self.feeds[0]
             fri3 = datetime(year, month, fridays[2], tzinfo=timezone.utc) - timedelta(days=f.spec.roll_days)
             if now < fri3:
                 return f"X{f.exchange_id} {f.contract_id} ({codes[month]}{str(year)[2:]})"

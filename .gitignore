@@ -63,3 +63,4 @@ results/live_meta*.jsonl
 results/live_orders*.jsonl
 results/live_state*.pkl*
 results/t4_live_v13_*.log
+results/t4_flatten_*.log

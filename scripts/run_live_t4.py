@@ -87,6 +87,7 @@ class LiveTraderBridge:
         st = {"version": 1, "key": self.state_key, "run_id": self.run_id, "ended": ended,
               "saved": datetime.now(timezone.utc).isoformat(), "agent": self.agent,
               "rng": np.random.get_state(), "last_bar_t": self.last_bar_t,
+              "market_id": getattr(getattr(self.client, "feed", None), "market_id", None),
               "history": [dict(t=b.t, o=b.o, h=b.h, l=b.l, c=b.c, v=b.v) for b in self.history[-self.HISTORY_KEEP:]]}
         tmp = self.state_file.with_suffix(self.state_file.suffix + ".tmp")
         with tmp.open("wb") as f:
@@ -266,7 +267,7 @@ def load_state(path: Path, state_key: dict, max_gap_min: float, log) -> Optional
         history = [LiveBar(**b) for b in st["history"]]
         log(f"Resumed agent from run {st['run_id']} (saved {age_min:.1f} min ago): "
             f"position={agent.state.position} trades={len(agent.state.trades)}", "warn")
-        return agent, history, st["run_id"]
+        return agent, history, st["run_id"], st.get("market_id")
     except Exception as e:     # a corrupt state file must not stop the run
         log(f"Could not load agent state ({e!r}); starting a fresh agent.", "err")
         return None
@@ -338,7 +339,7 @@ def parse_args():
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
     p.add_argument("--stop-at", default=None,
                    help="ISO time with offset (e.g. 2026-12-09T09:30:00-05:00): flatten and disconnect at this time. "
-                        "A time in the 17:00-18:00 ET halt or the weekend is moved to 16:55 ET, when a flatten still fills")
+                        "A time in the 17:00-18:00 ET halt or the weekend is moved to 16:50 ET, when a flatten still fills")
     p.add_argument("--state-file", default=None,
                    help="Save the agent after every bar; a restart with the same params resumes it (keeps an open trade "
                         "across a reconnect). Use one file per run (the nightly script stamps it)")
@@ -360,12 +361,19 @@ def parse_args():
 # 6E (CME Euro FX, $125,000 per 1.0): its median 5-minute bar range is ~0.00025 against ES's ~4.75 points
 # (Yahoo 5-minute bars, Oct-Dec 2026), so ES points x 0.00005 (one 6E tick per ES point): stops 0.0020-0.0040.
 # It expires the Monday before the 3rd Wednesday, so it rolls a week before the 3rd Friday.
+# CL (NYMEX WTI crude, $1,000 per $1.00): median 5-minute range ~0.16 vs ES 4.75, so ES points x 0.033 (stops
+# $1.32-2.64). Monthly; trading ends around the 20th of the month before, so it rolls to the month after next on
+# the 14th. T4 ids checked on the SWillson sim login (11 Dec 2026): XCME_Fo 6E (H27), XCME_NY CL (F27); T4 sends
+# ES/NQ/CL prices x100 and 6E x10000 (price_divisor).
 MARKETS = {
-    "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0},
+    "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0,
+           "price_divisor": 100.0},
     "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 4.0,
-           "seed_offset": 1},
-    "6E": {"exchange_id": "CME_C", "contract_id": "6E", "point_value": 125000.0, "tick_size": 0.00005,
-           "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2},
+           "seed_offset": 1, "price_divisor": 100.0},
+    "6E": {"exchange_id": "CME_Fo", "contract_id": "6E", "point_value": 125000.0, "tick_size": 0.00005,
+           "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2, "price_divisor": 10000.0},
+    "CL": {"exchange_id": "CME_NY", "point_value": 1000.0, "tick_size": 0.01, "point_scale": 0.033,
+           "monthly_roll_day": 14, "seed_offset": 3, "price_divisor": 100.0},
 }
 POINT_SETTINGS = ("stop_min", "stop_max", "target_min", "target_max", "drag_min", "drag_max",
                   "cut_winner_min", "cut_winner_max", "remove_mae_min", "flip_speed_pts")
@@ -439,7 +447,8 @@ async def main():
     config = T4ClientConfig(api_key=args.api_key, env=args.env, dry_run=dry_run,
                             markets=[MarketSpec(m["contract_id"], m["exchange_id"], m["market_id"],
                                                 roll_days=m.get("roll_days", 0),
-                                                price_divisor=m.get("price_divisor")) for m in mkts])
+                                                price_divisor=m.get("price_divisor"),
+                                                monthly_roll_day=m.get("monthly_roll_day")) for m in mkts])
     client = T4Client(config)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     base = base_agent_kwargs(args)
@@ -458,7 +467,12 @@ async def main():
         if state_path is not None:
             loaded = load_state(state_path, state_key, args.resume_max_gap_min, view.log)
             if loaded is not None:
-                agent, history, resumed_from = loaded
+                agent, history, resumed_from, held_id = loaded
+                if held_id and not feed.spec.market_id:
+                    # keep the contract the saved agent traded, so a roll date passing mid-run cannot switch a
+                    # reconnect to the next contract while the old one still holds the position
+                    feed.spec.market_id = held_id
+                    view.log(f"Resuming on the saved contract {held_id}")
             state_path.parent.mkdir(parents=True, exist_ok=True)
         meta_path = per_market_path(args.meta_out, name, multi)
         if meta_path:
@@ -514,7 +528,7 @@ async def main():
 
     stop_when = effective_stop(datetime.fromisoformat(args.stop_at)) if args.stop_at else None
     if stop_when is not None and stop_when != datetime.fromisoformat(args.stop_at):
-        client.log(f"--stop-at {args.stop_at} is while the CME market is closed (or within 5 min of a close); "
+        client.log(f"--stop-at {args.stop_at} is while the CME market is closed (or within 10 min of a close); "
                    f"stopping and flattening at {stop_when.isoformat()} instead.", "warn")
     if stop_when is not None and stop_when <= datetime.now(timezone.utc):
         client.log(f"Stop time {stop_when.isoformat()} already passed; not connecting.", "warn")

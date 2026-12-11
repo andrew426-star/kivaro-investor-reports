@@ -30,7 +30,7 @@ def main():
     cmd = [sys.executable, "scripts/run_live_t4.py"] + live_args
     until = None
     if args.until:
-        # the child moves a stop in the 17:00-18:00 ET halt / weekend to 16:55 ET; stop reconnecting then too
+        # the child moves a stop in the 17:00-18:00 ET halt / weekend to 16:50 ET; stop reconnecting then too
         until = effective_stop(datetime.fromisoformat(args.until))
         cmd += ["--stop-at", args.until]
     attempt = 0

@@ -8,19 +8,23 @@
 # two runner processes log each other out, so never start this script twice at the same time.
 # NQ runs the ES-tuned agent at $20/point with every point setting x4 (NQ moves about 4x ES's points per bar) --
 # untuned on NQ. Each market writes its own files (ES keeps the old names, NQ adds _NQ) and its own live log.
+# 6E (Euro FX) and CL (crude oil) are scaled the same way from their bar ranges; see MARKETS in run_live_t4.py.
+# -Account picks the T4 login: swillson (default; the account that has CL) or kjensen. Each key is its own session,
+# so one run per account can go at the same time.
 param([string]$Until, [string]$Tag = '', [switch]$LiveOrders,   # -Until/-Tag: overrides for short test runs
-      [string[]]$Market = @('ES'),   # ES, NQ, 6E (Euro FX) or several: -Market ES,NQ,6E
+      [string[]]$Market = @('ES'),   # ES, NQ, 6E (Euro FX), CL (crude) or several: -Market ES,NQ,6E,CL
+      [ValidateSet('swillson', 'kjensen')][string]$Account = 'swillson',
       [switch]$Console,   # show the runner's output live in this window as well as logging it
       [switch]$Watch)     # open one window per market that follows that market's live log
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 $Market = @($Market | ForEach-Object { $_ -split ',' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToUpper() } | Select-Object -Unique)
-$bad = $Market | Where-Object { $_ -notin @('ES', 'NQ', '6E') }
-if ($bad) { throw "Unknown market(s): $bad (known: ES, NQ, 6E)" }
+$bad = $Market | Where-Object { $_ -notin @('ES', 'NQ', '6E', 'CL') }
+if ($bad) { throw "Unknown market(s): $bad (known: ES, NQ, 6E, CL)" }
 
-$keyFile = Join-Path $env:LOCALAPPDATA 'kivaro\t4_api_key.dpapi'
-if (-not (Test-Path $keyFile)) { throw "No saved T4 key. Run scripts\t4_save_key.ps1 first." }
+$keyFile = Join-Path $env:LOCALAPPDATA $(if ($Account -eq 'kjensen') { 'kivaro\t4_api_key.dpapi' } else { "kivaro\t4_api_key_$Account.dpapi" })
+if (-not (Test-Path $keyFile)) { throw "No saved T4 key for $Account. Run scripts\t4_save_key.ps1 first." }
 $sec = Get-Content $keyFile | ConvertTo-SecureString
 $env:T4_API_KEY = [Net.NetworkCredential]::new('', $sec).Password
 $env:PYTHONUNBUFFERED = '1'
@@ -44,7 +48,7 @@ $err = Join-Path $repo "results\t4_night_v13_$runStamp.err.log"
 $py = (Get-Command python).Source
 $f = "$date{m}$Tag"      # {m} -> '' for ES, '_NQ' for NQ (filled in by the runner)
 $argList = @(
-    '-u', 'scripts/run_live_t4_resilient.py', '--health-file', "results/t4_live_health.json", '--until', $until, '--',
+    '-u', 'scripts/run_live_t4_resilient.py', '--health-file', "results/t4_live_health_$runStamp.json", '--until', $until, '--',
     '--env', 'sim', '--seed', '42', '--markets', ($Market -join ','),
     '--actions-out', "results/live_actions_v13_t4_$f.jsonl", '--stats-out', "results/live_stats_v13_t4{m}$Tag.jsonl",
     '--bars-out', "results/live_bars_v13_t4_$f.jsonl", '--meta-out', "results/live_meta_v13_t4_$f.jsonl",
@@ -58,7 +62,7 @@ $argList = @(
     '--flip-speed-pts', '20', '--flip-speed-bars', '3', '--flip-prob', '0.15', '--flip-back-prob', '0.9', '--max-flips-per-day', '6'
 )
 if ($LiveOrders) { $argList += @('--live-orders', '--flatten-orphans') }
-"[$((Get-Date).ToString('s'))] starting v13 $($Market -join '+') run until $until (orders: $(if ($LiveOrders) { 'SENT to sim' } else { 'dry-run' }))" | Add-Content $log
+"[$((Get-Date).ToString('s'))] starting v13 $($Market -join '+') run on $Account until $until (orders: $(if ($LiveOrders) { 'SENT to sim' } else { 'dry-run' }))" | Add-Content $log
 
 if ($Watch) {
     foreach ($m in $Market) {

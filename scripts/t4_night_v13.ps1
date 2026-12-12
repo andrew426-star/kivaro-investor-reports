@@ -71,6 +71,12 @@ if ($Watch) {
         Start-Process powershell.exe -ArgumentList @('-NoProfile', '-NoExit', '-Command',
             "`$host.UI.RawUI.WindowTitle = 'T4 agent $m'; Get-Content -Wait -Tail 60 '$ml'")
     }
+    # Live chart page (read-only; follows the newest run). One copy serves every run, so start it only if none is up.
+    if (-not (Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue)) {
+        Start-Process -FilePath $py -ArgumentList @('scripts/t4_dashboard.py') -WorkingDirectory $repo -WindowStyle Minimized
+    } else {
+        Start-Process 'http://127.0.0.1:8765/'
+    }
 }
 if ($Console) {
     # Watchable: stream the run to this window and to the log (stderr merged in)

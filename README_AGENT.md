@@ -75,6 +75,12 @@ Run `scripts/run_live_t4_resilient.py` on a VPS/container worker. It reconnects 
 - A resumed agent keeps the contract it was trading (saved in its state file), so a roll date passing mid-run cannot move a reconnect onto the next contract while the old one holds the position.
 - `-Account swillson` (default) or `kjensen` picks the T4 login and its key (`scripts\t4_save_key.ps1 -Name swillson`). SWillson's account can trade CL; KJensen1's rejected it. Each key is its own session, so one run per account can go at once.
 - `scripts\t4_flatten.ps1 -Account <a> -Market ES,NQ` flattens leftover positions (market must be open). Not while a runner is live on that account.
+- `python scripts\t4_dashboard.py` opens a live chart page at http://127.0.0.1:8765/ (this PC only). It shows, per market:
+  - the 5-minute bars, with the agent's entries (green ▲ long, red ▼ short) and exits (white dot) marked on them;
+  - the open position's entry, stop and target lines;
+  - the agent's open and closed P&L, its $/contract, T4's net position, and T4's own P&L once T4 sends it;
+  - the trade list and the tail of that market's log.
+  It only reads the run's files in `results/` and never logs in to T4, so it can't disturb the agent's session. It follows the newest run (newest `results/t4_live_health*.json`); `--health <file>` pins one run. `t4_night_v13.ps1 -Watch` starts it, or opens the page if it is already running.
 - `-Console` streams the runner to its window. `-Watch` opens one window per market that follows that market's live log: connection events, a line per 5-minute bar (OHLC, position, entry, stop, target), actions and orders.
 - Markets on the T4 sim account (checked 11 Dec 2026): CME exchanges only. There is no Eurex, so no Euro Stoxx 50 (FESX) or DAX (FDAX). CL subscriptions were rejected as "unavailable" under every market-id format tried, and the T4 REST market picker is blocked by Cloudflare for scripts. Running CL needs its exact T4 market id, which can be read from the T4 platform's market picker.
 

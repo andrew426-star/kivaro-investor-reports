@@ -32,6 +32,11 @@ def write_health(path, **data):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
     payload = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **data}
+    if "cmd" not in payload and p.exists():
+        try:   # keep the run's command line in every update (the dashboard reads the run's files from it)
+            payload["cmd"] = json.loads(p.read_text()).get("cmd")
+        except Exception:
+            pass
     p.write_text(json.dumps(payload, indent=2))
 
 def main():

@@ -140,7 +140,7 @@ class LiveTraderBridge:
                 stop = "removed" if self.agent.state.stop_removed else _px(tr.stop_price)
                 held = f" entry={_px(tr.entry_price)} stop={stop} target={_px(tr.target_price)}"
             self.client.log(f"bar {ts:%H:%M}Z o={_px(bar.o)} h={_px(bar.h)} l={_px(bar.l)} c={_px(bar.c)} "
-                            f"pos={pos_after:+d}{held} trades={len(self.agent.state.trades)}")
+                            f"pos={pos_after:+d}{held} trades={len(self.agent.state.trades)}{self._t4_pnl()}")
             if not action:
                 return
             self._record({"run_id": self.run_id, "time": ts.isoformat(), "bar_close": bar.c, "action": action,
@@ -148,6 +148,13 @@ class LiveTraderBridge:
             self.client.log(f"AGENT ACTION {action} agent_pos={pos_after} routing={self.routing}", "warn")
             if self.routing and pos_after != pos_before:
                 await self._send_delta(pos_after - pos_before, f"TJ-{action.get('action')}")
+
+    def _t4_pnl(self) -> str:
+        """T4's own position P&L (USD) for the per-bar log line, when T4 has sent it (live orders only)."""
+        feed = getattr(self.client, "feed", None)
+        parts = [f"t4_{k}={v:.2f}" for k, v in (("upl", getattr(feed, "t4_upl", None)),
+                                                ("rpl", getattr(feed, "t4_rpl", None))) if v is not None]
+        return (" " + " ".join(parts)) if parts else ""
 
     # ---- orders ------------------------------------------------------------------------------------------
     async def _send_delta(self, delta: int, tag: str):

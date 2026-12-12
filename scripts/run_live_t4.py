@@ -295,7 +295,7 @@ def parse_args():
     p.add_argument("--tick-size", type=float, default=0.25)
     p.add_argument("--point-scale", type=float, default=1.0,
                    help="Multiply every point-based setting (stops, targets, drag, cut-winner, MAE, flip speed) by this, "
-                        "to carry the ES-tuned agent to a market that moves more points per bar (NQ ~4)")
+                        "to carry the ES-tuned agent to a market that moves more points per bar (NQ ~6.4)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--starting-capital", type=float, default=STARTING_CAPITAL)
     p.add_argument("--stop-min", type=float, default=12.0)
@@ -354,10 +354,13 @@ def parse_args():
 
 
 # Per-market settings for --markets. point_scale carries the ES-tuned point settings to a market that moves more
-# or fewer points per bar (NQ ~4x ES). Untuned outside ES. Optional keys: contract_id (T4 contract, default the
+# or fewer points per bar (NQ ~6.4x ES). Untuned outside ES. Optional keys: contract_id (T4 contract, default the
 # name), roll_days (roll to the next quarter this many days before the 3rd Friday), price_divisor (T4 price units
 # per point), seed_offset (added to --seed so each market draws its own random numbers; without it agents on
 # correlated markets make the same random choices on the same bars).
+# NQ: median 5-minute range ~6.4x ES's (Yahoo, Oct-Dec 2026). Backtest of Oct 4-Dec 11 night bars, seeds 0-49
+# (results/markets_backtest.json): x6.4 averaged -$266/contract (49/50 seeds <= -100) against -$166 (47/50) at the
+# earlier x4, which came from the price ratio.
 # 6E (CME Euro FX, $125,000 per 1.0): its median 5-minute bar range is ~0.00025 against ES's ~4.75 points
 # (Yahoo 5-minute bars, Oct-Dec 2026), so ES points x 0.00005 (one 6E tick per ES point): stops 0.0020-0.0040.
 # It expires the Monday before the 3rd Wednesday, so it rolls a week before the 3rd Friday.
@@ -372,7 +375,7 @@ def parse_args():
 MARKETS = {
     "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0,
            "price_divisor": 100.0},
-    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 4.0,
+    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 6.4,
            "seed_offset": 1, "price_divisor": 100.0},
     "6E": {"exchange_id": "CME_Fo", "contract_id": "6E", "point_value": 125000.0, "tick_size": 0.00005,
            "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2, "price_divisor": 10000.0},

@@ -1,0 +1,390 @@
+{
+  "seeds": "0-49",
+  "session": "night (outside 09:30-16:00 ET)",
+  "data": {
+    "ES": {
+      "ticker": "ES=F",
+      "bars": 9515,
+      "first": "2026-10-04 22:10:00+00:00",
+      "last": "2026-12-11 21:55:00+00:00",
+      "median_range": 4.0,
+      "median_dollar_range": 200.0
+    },
+    "NQ": {
+      "ticker": "NQ=F",
+      "bars": 9514,
+      "first": "2026-10-04 22:10:00+00:00",
+      "last": "2026-12-11 21:55:00+00:00",
+      "median_range": 27.75,
+      "median_dollar_range": 555.0
+    },
+    "6E": {
+      "ticker": "6E=F",
+      "bars": 9500,
+      "first": "2026-10-04 22:10:00+00:00",
+      "last": "2026-12-11 21:55:00+00:00",
+      "median_range": 0.0002499818801879883,
+      "median_dollar_range": 31.247735023498535
+    },
+    "CL": {
+      "ticker": "CL=F",
+      "bars": 9554,
+      "first": "2026-10-04 22:10:00+00:00",
+      "last": "2026-12-11 21:55:00+00:00",
+      "median_range": 0.15000152587890625,
+      "median_dollar_range": 150.00152587890625
+    },
+    "MBT": {
+      "ticker": "BTC=F",
+      "bars": 10033,
+      "first": "2026-10-04 05:15:00+00:00",
+      "last": "2026-12-12 00:20:00+00:00",
+      "median_range": 80.0,
+      "median_dollar_range": 8.0
+    },
+    "MET": {
+      "ticker": "ETH=F",
+      "bars": 9882,
+      "first": "2026-10-04 07:45:00+00:00",
+      "last": "2026-12-12 00:05:00+00:00",
+      "median_range": 3.0,
+      "median_dollar_range": 0.30000000000000004
+    }
+  },
+  "v13_params": {
+    "contracts_fixed": 1,
+    "size2_prob": 0.5,
+    "slippage_ticks_per_side": 0.0,
+    "cut_winner_min": 1.0,
+    "remove_before_drag": false,
+    "entry_lookback": 4,
+    "drag_prob": 0.1,
+    "remove_prob": 0.95,
+    "revenge_prob": 0.9,
+    "cut_winner_prob": 0.0,
+    "cut_winner_max": 2.5,
+    "panic_prob": 0.2,
+    "panic_pain_min": 0.8,
+    "stop_min": 40,
+    "stop_max": 80,
+    "target_min": 3,
+    "target_max": 6,
+    "drag_min": 40,
+    "drag_max": 80,
+    "remove_mae_min": 0.0,
+    "flip_speed_pts": 20,
+    "flip_speed_bars": 3,
+    "flip_prob": 0.15,
+    "flip_back_prob": 0.9,
+    "max_flips_per_day": 6
+  },
+  "rows": [
+    {
+      "name": "ES",
+      "market": "ES",
+      "point_scale": 1.0,
+      "stop": [
+        40,
+        80
+      ],
+      "target": [
+        3,
+        6
+      ],
+      "mean": -192.77659843394892,
+      "median": -191.9407022907031,
+      "worst": -58.191867663230546,
+      "best": -395.882675549459,
+      "pass66": 49,
+      "pass80": 48,
+      "pass100": 45,
+      "trades": 312.52,
+      "total": -62206.22161507679,
+      "es_dollar_factor": 1.0,
+      "mean_es_dollars": -192.77659843394892,
+      "exits": {
+        "FLIP": {
+          "n": 13.3,
+          "avg": -3371.1,
+          "contrib": -143.7
+        },
+        "PANIC": {
+          "n": 14.1,
+          "avg": -5303.3,
+          "contrib": -238.6
+        },
+        "STOP": {
+          "n": 1.2,
+          "avg": -2793.9,
+          "contrib": -11.1
+        },
+        "TARGET": {
+          "n": 283.9,
+          "avg": 224.1,
+          "contrib": 203.6
+        }
+      }
+    },
+    {
+      "name": "NQ",
+      "market": "NQ",
+      "point_scale": 4.0,
+      "stop": [
+        160.0,
+        320.0
+      ],
+      "target": [
+        12.0,
+        24.0
+      ],
+      "mean": -165.73728526516842,
+      "median": -156.6579197161729,
+      "worst": -53.78789383268773,
+      "best": -243.0411394074982,
+      "pass66": 49,
+      "pass80": 49,
+      "pass100": 47,
+      "trades": 716.46,
+      "total": -122574.607238368,
+      "es_dollar_factor": 0.36036036036036034,
+      "mean_es_dollars": -59.72514784330394,
+      "exits": {
+        "FLIP": {
+          "n": 26.4,
+          "avg": -4907.2,
+          "contrib": -180.8
+        },
+        "PANIC": {
+          "n": 37.1,
+          "avg": -5807.0,
+          "contrib": -301.0
+        },
+        "STOP": {
+          "n": 1.6,
+          "avg": -4538.2,
+          "contrib": -10.3
+        },
+        "TARGET": {
+          "n": 651.3,
+          "avg": 359.0,
+          "contrib": 326.3
+        }
+      }
+    },
+    {
+      "name": "6E",
+      "market": "6E",
+      "point_scale": 5e-05,
+      "stop": [
+        0.002,
+        0.004
+      ],
+      "target": [
+        0.00015000000000000001,
+        0.00030000000000000003
+      ],
+      "mean": -10.086075955675826,
+      "median": -9.534842399075803,
+      "worst": 6.792177511318621,
+      "best": -29.634480664316005,
+      "pass66": 0,
+      "pass80": 0,
+      "pass100": 0,
+      "trades": 331.42,
+      "total": -3221.0829313954555,
+      "es_dollar_factor": 6.400463900810682,
+      "mean_es_dollars": -64.55556505513772,
+      "exits": {
+        "FLIP": {
+          "n": 20.8,
+          "avg": -551.5,
+          "contrib": -34.5
+        },
+        "STOP": {
+          "n": 1.2,
+          "avg": -368.7,
+          "contrib": -1.3
+        },
+        "TARGET": {
+          "n": 309.5,
+          "avg": 28.1,
+          "contrib": 26.2
+        }
+      }
+    },
+    {
+      "name": "CL",
+      "market": "CL",
+      "point_scale": 0.033,
+      "stop": [
+        1.32,
+        2.64
+      ],
+      "target": [
+        0.099,
+        0.198
+      ],
+      "mean": -18.089509911224486,
+      "median": -15.692793077342898,
+      "worst": 67.2382027196448,
+      "best": -125.37926341577725,
+      "pass66": 3,
+      "pass80": 2,
+      "pass100": 1,
+      "trades": 318.66,
+      "total": -5149.2172629031675,
+      "es_dollar_factor": 1.33331977010325,
+      "mean_es_dollars": -24.119101196114293,
+      "exits": {
+        "FLIP": {
+          "n": 13.7,
+          "avg": -2149.2,
+          "contrib": -92.5
+        },
+        "PANIC": {
+          "n": 4.2,
+          "avg": -4298.8,
+          "contrib": -57.2
+        },
+        "STOP": {
+          "n": 0.9,
+          "avg": -1804.2,
+          "contrib": -5.1
+        },
+        "TARGET": {
+          "n": 299.8,
+          "avg": 148.1,
+          "contrib": 139.4
+        }
+      }
+    },
+    {
+      "name": "MBT",
+      "market": "MBT",
+      "point_scale": 20.0,
+      "stop": [
+        800.0,
+        1600.0
+      ],
+      "target": [
+        60.0,
+        120.0
+      ],
+      "mean": -11.071803013200693,
+      "median": -10.851973867905993,
+      "worst": -6.857660968949323,
+      "best": -16.322044590559702,
+      "pass66": 0,
+      "pass80": 0,
+      "pass100": 0,
+      "trades": 409.14,
+      "total": -4559.750915400667,
+      "es_dollar_factor": 25.0,
+      "mean_es_dollars": -276.7950753300173,
+      "exits": {
+        "FLIP": {
+          "n": 45.2,
+          "avg": -166.9,
+          "contrib": -18.5
+        },
+        "STOP": {
+          "n": 1.8,
+          "avg": -115.9,
+          "contrib": -0.5
+        },
+        "TARGET": {
+          "n": 362.1,
+          "avg": 9.0,
+          "contrib": 8.0
+        }
+      }
+    },
+    {
+      "name": "MET",
+      "market": "MET",
+      "point_scale": 0.75,
+      "stop": [
+        30.0,
+        60.0
+      ],
+      "target": [
+        2.25,
+        4.5
+      ],
+      "mean": -0.2919148430010167,
+      "median": -0.29075949761896425,
+      "worst": -0.03888532658855978,
+      "best": -0.5780724697625451,
+      "pass66": 0,
+      "pass80": 0,
+      "pass100": 0,
+      "trades": 494.34,
+      "total": -212.3074873102931,
+      "es_dollar_factor": 666.6666666666665,
+      "mean_es_dollars": -194.6098953340111,
+      "exits": {
+        "FLIP": {
+          "n": 45.7,
+          "avg": -6.2,
+          "contrib": -0.6
+        },
+        "STOP": {
+          "n": 1.8,
+          "avg": -4.5,
+          "contrib": -0.0
+        },
+        "TARGET": {
+          "n": 446.9,
+          "avg": 0.3,
+          "contrib": 0.3
+        }
+      }
+    },
+    {
+      "name": "NQ x6.4",
+      "market": "NQ",
+      "point_scale": 6.4,
+      "stop": [
+        256.0,
+        512.0
+      ],
+      "target": [
+        19.200000000000003,
+        38.400000000000006
+      ],
+      "mean": -266.14119374897126,
+      "median": -255.17875557108027,
+      "worst": -72.9996753489555,
+      "best": -449.9430392873121,
+      "pass66": 50,
+      "pass80": 49,
+      "pass100": 49,
+      "trades": 520.48,
+      "total": -147700.34543006643,
+      "es_dollar_factor": 0.36036036036036034,
+      "mean_es_dollars": -95.90673648611576,
+      "exits": {
+        "FLIP": {
+          "n": 11.8,
+          "avg": -7548.2,
+          "contrib": -171.7
+        },
+        "PANIC": {
+          "n": 54.9,
+          "avg": -5563.8,
+          "contrib": -586.9
+        },
+        "STOP": {
+          "n": 0.4,
+          "avg": -7028.3,
+          "contrib": -5.4
+        },
+        "TARGET": {
+          "n": 453.3,
+          "avg": 573.1,
+          "contrib": 499.2
+        }
+      }
+    }
+  ]
+}

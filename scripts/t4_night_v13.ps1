@@ -6,7 +6,7 @@
 #
 # -Market ES,NQ runs one agent per market in ONE runner process on ONE T4 login. T4 allows one session per API key:
 # two runner processes log each other out, so never start this script twice at the same time.
-# NQ runs the ES-tuned agent at $20/point with every point setting x4 (NQ moves about 4x ES's points per bar) --
+# NQ runs the ES-tuned agent at $20/point with every point setting x6.4 (NQ's 5-minute bars move about 6.4x ES's points) --
 # untuned on NQ. Each market writes its own files (ES keeps the old names, NQ adds _NQ) and its own live log.
 # 6E (Euro FX) and CL (crude oil) are scaled the same way from their bar ranges; see MARKETS in run_live_t4.py.
 # -Account picks the T4 login: swillson (default; the account that has CL) or kjensen. Each key is its own session,

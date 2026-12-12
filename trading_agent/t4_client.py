@@ -235,6 +235,9 @@ class MarketFeed:
         if spec.price_divisor is not None:
             self.aggregator.pscale = spec.price_divisor
         self.net = 0
+        self.t4_avg: Optional[float] = None   # T4's average open price of the position (market price units)
+        self.t4_upl: Optional[float] = None   # T4's own unrealized / realized P&L in USD (accountPositionProfit)
+        self.t4_rpl: Optional[float] = None
         self.on_bar_complete: Optional[Callable[[LiveBar, Any], Any]] = None
         self.bar_target: Any = None          # passed as the 2nd arg of on_bar_complete (the MarketView)
         self.on_log: Optional[Callable[[str], Any]] = None   # per-market log line sink
@@ -374,7 +377,7 @@ class T4Client:
         elif payload == "accountPosition":
             self._on_position(m.get("accountPosition") or {})
         elif payload == "accountPositionProfit":
-            pass
+            self._on_profit(m.get("accountPositionProfit") or {})
         elif payload == "orderUpdate":
             self._on_order(m.get("orderUpdate") or {})
         elif payload == "marketSubscribeReject":
@@ -484,7 +487,29 @@ class T4Client:
         buys = int(p.get("buys") or 0)
         sells = int(p.get("sells") or 0)
         feed.net = buys - sells
-        self.log(f"Position update net={feed.net} buys={buys} sells={sells}", feed=feed)
+        avg = p.get("averageOpenPrice")
+        try:
+            feed.t4_avg = feed.aggregator.scale_price(float(avg)) if avg is not None and feed.net else None
+        except Exception:
+            feed.t4_avg = None
+        extra = f" avg={feed.t4_avg}" if feed.t4_avg is not None else ""
+        if p.get("rpl") is not None:
+            extra += f" rpl={p.get('rpl')}"
+        self.log(f"Position update net={feed.net} buys={buys} sells={sells}{extra}", feed=feed)
+
+    def _on_profit(self, p: dict):
+        """T4's own P&L for a position (USD). Kept on the feed and shown in each bar's log line; not logged per update."""
+        if p.get("accountId") != self.account_id:
+            return
+        feed = self.feed_for(p.get("marketId"), p.get("contractId"))
+        if feed is None:
+            return
+        for key, attr in (("uplUsd", "t4_upl"), ("rplUsd", "t4_rpl")):
+            if p.get(key) is not None:
+                try:
+                    setattr(feed, attr, float(p[key]))
+                except Exception:
+                    pass
 
     def _on_order(self, ou: dict):
         if ou.get("accountId") != self.account_id:

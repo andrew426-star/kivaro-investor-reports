@@ -12,6 +12,7 @@ import os
 import pickle
 import signal
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -92,7 +93,16 @@ class LiveTraderBridge:
         tmp = self.state_file.with_suffix(self.state_file.suffix + ".tmp")
         with tmp.open("wb") as f:
             pickle.dump(st, f)
-        os.replace(tmp, self.state_file)
+        # On Windows the replace fails while another process has the file open (the dashboard reading it, a virus
+        # scanner). Retry briefly; if it still fails, keep the older save rather than raise: an exception here would
+        # stop this bar's order from being sent.
+        for attempt in range(10):
+            try:
+                os.replace(tmp, self.state_file)
+                return
+            except PermissionError:
+                time.sleep(0.02)
+        self.client.log(f"Could not save the agent state to {self.state_file} (file in use); the next bar retries.", "err")
 
     # ---- bars --------------------------------------------------------------------------------------------
     @staticmethod

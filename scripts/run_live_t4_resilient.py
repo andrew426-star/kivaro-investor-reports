@@ -7,6 +7,16 @@ sys.path.insert(0, str(ROOT))
 
 from trading_agent.market_hours import effective_stop
 
+def markets_always_open(live_args) -> bool:
+    """True when every --markets market trades around the clock (crypto), so the stop time is not moved."""
+    if "--markets" not in live_args:
+        return False
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from run_live_t4 import MARKETS
+    names = [m.strip().upper() for m in live_args[live_args.index("--markets") + 1].split(",") if m.strip()]
+    return bool(names) and all(MARKETS.get(m, {}).get("hours") == "24x7" for m in names)
+
+
 def parse_args():
     p = argparse.ArgumentParser(description="Resilient T4 live runner with reconnect/backoff")
     p.add_argument("--max-retries", type=int, default=int(os.environ.get("T4_MAX_RETRIES", "0")), help="0 = infinite")
@@ -31,7 +41,7 @@ def main():
     until = None
     if args.until:
         # the child moves a stop in the 17:00-18:00 ET halt / weekend to 16:50 ET; stop reconnecting then too
-        until = effective_stop(datetime.fromisoformat(args.until))
+        until = effective_stop(datetime.fromisoformat(args.until), markets_always_open(live_args))
         cmd += ["--stop-at", args.until]
     attempt = 0
     backoff = args.backoff_initial

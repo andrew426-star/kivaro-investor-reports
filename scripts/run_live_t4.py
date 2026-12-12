@@ -295,7 +295,7 @@ def parse_args():
     p.add_argument("--tick-size", type=float, default=0.25)
     p.add_argument("--point-scale", type=float, default=1.0,
                    help="Multiply every point-based setting (stops, targets, drag, cut-winner, MAE, flip speed) by this, "
-                        "to carry the ES-tuned agent to a market that moves more points per bar (NQ ~4)")
+                        "to carry the ES-tuned agent to a market that moves more points per bar (NQ ~6.4)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--starting-capital", type=float, default=STARTING_CAPITAL)
     p.add_argument("--stop-min", type=float, default=12.0)
@@ -354,10 +354,13 @@ def parse_args():
 
 
 # Per-market settings for --markets. point_scale carries the ES-tuned point settings to a market that moves more
-# or fewer points per bar (NQ ~4x ES). Untuned outside ES. Optional keys: contract_id (T4 contract, default the
+# or fewer points per bar (NQ ~6.4x ES). Untuned outside ES. Optional keys: contract_id (T4 contract, default the
 # name), roll_days (roll to the next quarter this many days before the 3rd Friday), price_divisor (T4 price units
 # per point), seed_offset (added to --seed so each market draws its own random numbers; without it agents on
 # correlated markets make the same random choices on the same bars).
+# NQ: median 5-minute range ~6.4x ES's (Yahoo, Oct-Dec 2026). Backtest of Oct 4-Dec 11 night bars, seeds 0-49
+# (results/markets_backtest.json): x6.4 averaged -$266/contract (49/50 seeds <= -100) against -$166 (47/50) at the
+# earlier x4, which came from the price ratio.
 # 6E (CME Euro FX, $125,000 per 1.0): its median 5-minute bar range is ~0.00025 against ES's ~4.75 points
 # (Yahoo 5-minute bars, Oct-Dec 2026), so ES points x 0.00005 (one 6E tick per ES point): stops 0.0020-0.0040.
 # It expires the Monday before the 3rd Wednesday, so it rolls a week before the 3rd Friday.
@@ -365,15 +368,23 @@ def parse_args():
 # $1.32-2.64). Monthly; trading ends around the 20th of the month before, so it rolls to the month after next on
 # the 14th. T4 ids checked on the SWillson sim login (11 Dec 2026): XCME_Fo 6E (H27), XCME_NY CL (F27); T4 sends
 # ES/NQ/CL prices x100 and 6E x10000 (price_divisor).
+# MBT/MET (CME Micro Bitcoin 0.1 BTC, Micro Ether 0.1 ETH: $0.10 per $1): trade around the clock ("hours": "24x7";
+# T4 showed them open on Friday 11 Dec at 17:12 ET during the equity halt). 5-minute ranges ~20x and ~0.75x ES's
+# (Yahoo, Oct-Dec 2026, weekends a bit quieter): stops $800-1,600 and $30-60. T4 sends MBT in dollars and MET x100.
+# Monthly, expiring the last Friday of the month: the current month until the 20th, then the next.
 MARKETS = {
     "ES": {"exchange_id": "CME_Eq", "point_value": 50.0, "tick_size": 0.25, "point_scale": 1.0,
            "price_divisor": 100.0},
-    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 4.0,
+    "NQ": {"exchange_id": "CME_Eq", "point_value": 20.0, "tick_size": 0.25, "point_scale": 6.4,
            "seed_offset": 1, "price_divisor": 100.0},
     "6E": {"exchange_id": "CME_Fo", "contract_id": "6E", "point_value": 125000.0, "tick_size": 0.00005,
            "point_scale": 0.00005, "roll_days": 7, "seed_offset": 2, "price_divisor": 10000.0},
     "CL": {"exchange_id": "CME_NY", "point_value": 1000.0, "tick_size": 0.01, "point_scale": 0.033,
            "monthly_roll_day": 14, "seed_offset": 3, "price_divisor": 100.0},
+    "MBT": {"exchange_id": "CME_Eq", "point_value": 0.1, "tick_size": 5.0, "point_scale": 20.0,
+            "monthly_roll_day": 20, "monthly_offset": 0, "seed_offset": 4, "price_divisor": 1.0, "hours": "24x7"},
+    "MET": {"exchange_id": "CME_Eq", "point_value": 0.1, "tick_size": 0.5, "point_scale": 0.75,
+            "monthly_roll_day": 20, "monthly_offset": 0, "seed_offset": 5, "price_divisor": 100.0, "hours": "24x7"},
 }
 POINT_SETTINGS = ("stop_min", "stop_max", "target_min", "target_max", "drag_min", "drag_max",
                   "cut_winner_min", "cut_winner_max", "remove_mae_min", "flip_speed_pts")
@@ -448,7 +459,8 @@ async def main():
                             markets=[MarketSpec(m["contract_id"], m["exchange_id"], m["market_id"],
                                                 roll_days=m.get("roll_days", 0),
                                                 price_divisor=m.get("price_divisor"),
-                                                monthly_roll_day=m.get("monthly_roll_day")) for m in mkts])
+                                                monthly_roll_day=m.get("monthly_roll_day"),
+                                                monthly_offset=m.get("monthly_offset", 1)) for m in mkts])
     client = T4Client(config)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     base = base_agent_kwargs(args)
@@ -526,7 +538,8 @@ async def main():
         except Exception:
             pass
 
-    stop_when = effective_stop(datetime.fromisoformat(args.stop_at)) if args.stop_at else None
+    always_open = all(m.get("hours") == "24x7" for m in mkts)
+    stop_when = effective_stop(datetime.fromisoformat(args.stop_at), always_open) if args.stop_at else None
     if stop_when is not None and stop_when != datetime.fromisoformat(args.stop_at):
         client.log(f"--stop-at {args.stop_at} is while the CME market is closed (or within 10 min of a close); "
                    f"stopping and flattening at {stop_when.isoformat()} instead.", "warn")

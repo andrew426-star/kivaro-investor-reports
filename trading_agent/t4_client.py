@@ -218,7 +218,8 @@ class MarketSpec:
     market_id: Optional[str] = None      # None: quarterly front month
     roll_days: int = 0                   # roll to the next quarter this many days before the 3rd Friday
     price_divisor: Optional[float] = None  # T4 price units per price point; None: guess (100 above 100000)
-    monthly_roll_day: Optional[int] = None  # monthly contract (CL): next month before this day, else the one after
+    monthly_roll_day: Optional[int] = None  # monthly contract: before this day of the month use the month
+    monthly_offset: int = 1                 # this many months ahead (CL 1; crypto 0), else one more
 
 
 class MarketFeed:
@@ -431,7 +432,7 @@ class T4Client:
         now = datetime.now(timezone.utc)
         f = feed or self.feeds[0]
         if f.spec.monthly_roll_day:
-            ahead = 1 if now.day < f.spec.monthly_roll_day else 2
+            ahead = f.spec.monthly_offset + (0 if now.day < f.spec.monthly_roll_day else 1)
             month = ((now.month - 1 + ahead) % 12) + 1
             year = now.year + ((now.month - 1 + ahead) // 12)
             return f"X{f.exchange_id} {f.contract_id} ({'FGHJKMNQUVXZ'[month - 1]}{str(year)[2:]})"

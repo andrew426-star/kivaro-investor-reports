@@ -9,6 +9,7 @@ import asyncio
 import json
 import time
 import uuid
+from collections import deque
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -43,6 +44,17 @@ def _load_proto():
         "T4_DESC is protobufjs JSON; Python needs generated pb2 or a Node bridge. "
         "Use T4NodeBridge (Node/protobufjs) in this repo."
     )
+
+
+def json_safe(v):
+    """NaN/inf -> None, recursively: T4 leaves prices and volumes empty, which _num reads as NaN."""
+    if isinstance(v, float):
+        return v if v == v and v not in (float("inf"), float("-inf")) else None
+    if isinstance(v, dict):
+        return {k: json_safe(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [json_safe(x) for x in v]
+    return v
 
 
 class T4NodeBridge:
@@ -241,6 +253,11 @@ class MarketFeed:
         self.on_bar_complete: Optional[Callable[[LiveBar, Any], Any]] = None
         self.bar_target: Any = None          # passed as the 2nd arg of on_bar_complete (the MarketView)
         self.on_log: Optional[Callable[[str], Any]] = None   # per-market log line sink
+        # What the T4 screens show for this market, kept for the dashboard's live snapshot (never used for trading):
+        self.depth: dict = {}            # bids/offers [[price, volume, orders], ...] best first, mode, time
+        self.quote: dict = {}            # last, last_vol, total_volume, open/high/low, settle, vwap, oi, mode
+        self.tape: deque = deque(maxlen=100)   # time & sales: [ms, price, volume, aggressor 1 bid / 2 offer]
+        self.pos_detail: dict = {}       # T4's position fields: working/day buys and sells, margin, fees, risk
 
     def matches(self, market_id: Optional[str], contract_id: Optional[str] = None) -> bool:
         if market_id and market_id in (self.market_id, self.market_alt):
@@ -280,6 +297,14 @@ class T4Client:
         self.raw_orders: dict[str, dict] = {}
         self.on_log: Optional[Callable[[str, str], Any]] = None
         self.was_live = False
+        # Oversight data for the dashboard (account, risk, orders, fills); never used for trading decisions.
+        self.on_event: Optional[Callable[[dict], Any]] = None   # journal sink: orders, fills, rejects, connection
+        self.account: dict = {}          # latest accountUpdate fields
+        self.account_profit: dict = {}   # latest accountProfit fields
+        self.account_details: dict = {}  # accountDetails: name, limits
+        self.last_msg_ms: Optional[int] = None
+        self.login_ms: Optional[int] = None
+        self._oversight_errors = 0
         self._hb_task = None
         self._stop = asyncio.Event()
 
@@ -339,6 +364,7 @@ class T4Client:
             finally:
                 self._hb_task.cancel()
                 self.status = "off"
+                self._emit({"type": "conn", "status": "disconnected"})
 
     async def _send(self, obj: dict):
         if not self.ws:
@@ -358,6 +384,7 @@ class T4Client:
 
     async def _handle(self, m: dict):
         payload = m.get("payload")
+        self.last_msg_ms = int(time.time() * 1000)
         if payload == "loginResponse":
             await self._on_login(m.get("loginResponse") or {})
         elif payload == "marketTrade":
@@ -367,6 +394,9 @@ class T4Client:
             for x in snap.get("messages") or []:
                 if x.get("marketTrade"):
                     self._on_market_trade(x["marketTrade"])
+                for key in ("marketDepth", "marketHighLow", "marketSettlement"):
+                    if x.get(key):
+                        self._oversight(key, x[key])
         elif payload == "accountSnapshot":
             s = m.get("accountSnapshot") or {}
             for x in s.get("messages") or []:
@@ -374,6 +404,9 @@ class T4Client:
                     self._on_position(x["accountPosition"])
                 elif x.get("orderStatus"):
                     self._on_order(x["orderStatus"])
+                for key in ("accountUpdate", "accountDetails", "orderTrade"):
+                    if x.get(key):
+                        self._oversight(key, x[key])
         elif payload == "accountPosition":
             self._on_position(m.get("accountPosition") or {})
         elif payload == "accountPositionProfit":
@@ -382,8 +415,155 @@ class T4Client:
             self._on_order(m.get("orderUpdate") or {})
         elif payload == "marketSubscribeReject":
             self.log(f"Market subscribe rejected: {m.get('marketSubscribeReject')}", "err")
+            self._emit({"type": "reject", "what": "market subscribe", "detail": m.get("marketSubscribeReject")})
         elif payload == "orderBatchReject":
             self.log(f"Order batch rejected: {m.get('orderBatchReject')}", "err")
+            self._emit({"type": "reject", "what": "order batch", "detail": m.get("orderBatchReject")})
+        elif payload in ("marketDepth", "marketHighLow", "marketSettlement", "accountUpdate", "accountDetails",
+                         "accountProfit", "orderTrade"):
+            self._oversight(payload, m.get(payload) or {})
+
+    # ---- oversight data (what the T4 screens show), for the dashboard only ----
+    def _oversight(self, kind: str, d: dict):
+        """Keep a message for the dashboard. Never raises: a surprise in these messages must not touch trading."""
+        try:
+            getattr(self, "_ov_" + kind)(d)
+        except Exception as e:
+            self._oversight_errors += 1
+            if self._oversight_errors <= 5:
+                self.log(f"Could not read a {kind} message for the dashboard: {type(e).__name__}: {e}", "warn")
+
+    def _emit(self, rec: dict):
+        if not self.on_event:
+            return
+        try:
+            self.on_event(json_safe({"t": datetime.now(timezone.utc).isoformat(), **rec}))
+        except Exception:
+            pass
+
+    @staticmethod
+    def _ts_ms(ts: Any) -> Optional[int]:
+        try:
+            s = int(ts.get("seconds") or 0)
+            return s * 1000 + int(ts.get("nanos") or 0) // 1_000_000 if s > 0 else None
+        except Exception:
+            return None
+
+    def _price(self, feed: Optional["MarketFeed"], p: Any) -> Optional[float]:
+        v = self._num(p)
+        if not (v == v):   # NaN: empty price
+            return None
+        return feed.aggregator.scale_price(v) if feed is not None else v
+
+    def _ov_marketDepth(self, d: dict):
+        feed = self.feed_for(d.get("marketId"))
+        if feed is None:
+            return
+
+        def side(lines, implied):
+            book: dict = {}
+            for ln in list(lines or []) + list(implied or []):
+                px = self._price(feed, ln.get("price"))
+                vol = int(ln.get("volume") or 0)
+                if px is None or vol <= 0:
+                    continue
+                row = book.setdefault(px, [px, 0, 0])
+                row[1] += vol
+                row[2] += int(ln.get("numOrders") or 0)
+            return list(book.values())
+        bids = sorted(side(d.get("bids"), d.get("impliedBids")), key=lambda r: -r[0])[:10]
+        offers = sorted(side(d.get("offers"), d.get("impliedOffers")), key=lambda r: r[0])[:10]
+        feed.depth = {"bids": bids, "offers": offers, "time": self._ts_ms(d.get("time")) or self.last_msg_ms,
+                      "mode": d.get("mode")}
+        td = d.get("tradeData") or {}
+        if td.get("totalTradedVolume"):
+            feed.quote["total_volume"] = int(td["totalTradedVolume"])
+        if d.get("mode"):   # 0 = undefined: an update that does not change the state
+            feed.quote["mode"] = d.get("mode")
+
+    def _ov_marketHighLow(self, d: dict):
+        feed = self.feed_for(d.get("marketId"))
+        if feed is None:
+            return
+        for k, name in (("openPrice", "open"), ("highPrice", "high"), ("lowPrice", "low")):
+            v = self._price(feed, d.get(k))
+            if v is not None:
+                feed.quote[name] = v
+
+    def _ov_marketSettlement(self, d: dict):
+        feed = self.feed_for(d.get("marketId"))
+        if feed is None:
+            return
+        for k, name in (("settlementPrice", "settle"), ("vwapPrice", "vwap")):
+            v = self._price(feed, d.get(k))
+            if v is not None:
+                feed.quote[name] = v
+        if d.get("openInterest"):
+            feed.quote["open_interest"] = int(d["openInterest"])
+        if d.get("clearedVolume"):
+            feed.quote["cleared_volume"] = int(d["clearedVolume"])
+
+    def _ov_accountUpdate(self, d: dict):
+        if d.get("accountId") != self.account_id:
+            return
+        prev = self.account.get("status")
+        self.account = {k: d.get(k) for k in ("status", "balance", "rpl", "overnightUpl", "margin", "dayMargin",
+                                              "fullMargin", "preTradeMargin", "alertingMargin", "feesAndCommissions",
+                                              "premium", "filledDelta", "workingDelta")}
+        if prev is not None and prev != d.get("status"):
+            self._emit({"type": "account_status", "from": prev, "to": d.get("status")})
+
+    def _ov_accountProfit(self, d: dict):
+        if d.get("accountId") != self.account_id:
+            return
+        self.account_profit = {k: d.get(k) for k in ("upl", "uplTrade", "rpl", "dayUpl", "dayRpl", "warningPl",
+                                                     "warningLossLimit", "warningMargin", "totalWorkingOrders",
+                                                     "totalWorkingVolume", "isAlertingLiveMargin",
+                                                     "isAlertingFullMargin", "availableCash")}
+        self.account_profit["time"] = self._ts_ms(d.get("updateTime"))
+
+    def _ov_accountDetails(self, d: dict):
+        if d.get("accountId") != self.account_id:
+            return
+        self.account_details = {k: d.get(k) for k in ("account", "accountName", "displayName", "firm", "enabled",
+                                                      "mode", "orderRouting", "minBalance", "lossLimit",
+                                                      "dayLossLimit", "lossLimitPc", "dayLossLimitPc", "marginPc",
+                                                      "maxAccountPosition", "maxClipSize", "activeTimeStart",
+                                                      "activeTimeStop", "warningThresholdPl",
+                                                      "warningThresholdLossLimit", "warningThresholdMargin")}
+
+    def _ov_orderTrade(self, d: dict):
+        if d.get("accountId") != self.account_id or not d.get("orderId"):
+            return
+        feed = self.feed_for(d.get("marketId"))
+        self._emit({"type": "fill", "market_id": d.get("marketId"), "order_id": d.get("orderId"),
+                    "price": self._price(feed, d.get("price")), "volume": self._num(d.get("volume")),
+                    "residual": self._num(d.get("residualVolume")), "time": self._ts_ms(d.get("time")),
+                    "exchange_time": self._ts_ms(d.get("exchangeTime")), "trade_id": d.get("exchangeTradeId")})
+
+    def _ov_order(self, ou: dict):
+        feed = self.feed_for(ou.get("marketId"))
+        self._emit({"type": "order", "uid": ou.get("uniqueId"), "market_id": ou.get("marketId"),
+                    "buy_sell": ou.get("buySell"), "price_type": ou.get("priceType"), "time_type": ou.get("timeType"),
+                    "volume": self._num(ou.get("currentVolume")), "fill_volume": self._num(ou.get("totalFillVolume")),
+                    "working_volume": self._num(ou.get("workingVolume")),
+                    "limit": self._price(feed, ou.get("currentLimitPrice")),
+                    "stop": self._price(feed, ou.get("currentStopPrice")), "status": ou.get("status"),
+                    "change": ou.get("change"), "detail": ou.get("statusDetail"), "tag": ou.get("tag"),
+                    "update_type": ou.get("updateType"), "time": self._ts_ms(ou.get("time")),
+                    "submit_time": self._ts_ms(ou.get("submitTime")), "user": ou.get("userName"),
+                    "source": ou.get("orderSource"), "cl_ord_id": ou.get("ClOrdId") or ou.get("tagClOrdId")})
+
+    def snapshot(self) -> dict:
+        """Everything the dashboard shows from T4 itself, as plain JSON (no NaN: browsers reject it)."""
+        return json_safe({
+            "written": int(time.time() * 1000), "status": self.status, "last_msg": self.last_msg_ms,
+            "login": self.login_ms, "account_id": self.account_id, "dry_run": self.config.dry_run,
+            "account": self.account, "profit": self.account_profit, "details": self.account_details,
+            "markets": {f.contract_id: {"market_id": f.market_id, "net": f.net, "avg": f.t4_avg, "upl": f.t4_upl,
+                                        "rpl": f.t4_rpl, "position": f.pos_detail, "depth": f.depth,
+                                        "quote": f.quote, "tape": list(f.tape)} for f in self.feeds},
+        })
 
     async def _on_login(self, r: dict):
         res = r.get("result", 0)
@@ -394,6 +574,8 @@ class T4Client:
             else:
                 self.log(f"Login refused: result={res} error={r.get('errorMessage')}", "err")
             self.status = "error"
+            self._emit({"type": "conn", "status": "login refused" if not self.was_live else "session taken over",
+                        "result": res})
             self._stop.set()
             return
         self.accounts = r.get("accounts") or []
@@ -415,6 +597,8 @@ class T4Client:
             })
         self.status = "live"
         self.was_live = True
+        self.login_ms = int(time.time() * 1000)
+        self._emit({"type": "conn", "status": "logged in", "account_id": self.account_id})
 
     def feed_for(self, market_id: Optional[str], contract_id: Optional[str] = None) -> Optional[MarketFeed]:
         if not market_id and not contract_id and len(self.feeds) == 1:
@@ -474,6 +658,15 @@ class T4Client:
         vol = self._num(tr.get("lastTradeVolume")) or 0.0
         if not (px == px) or px <= 0:
             return
+        try:   # time & sales and the quote, for the dashboard only
+            feed.tape.append([self._ts_ms(tr.get("time")) or int(time.time() * 1000), px, vol, tr.get("aggressorSide")])
+            feed.quote["last"], feed.quote["last_vol"] = px, vol
+            if tr.get("totalTradedVolume"):
+                feed.quote["total_volume"] = int(tr["totalTradedVolume"])
+            if tr.get("mode"):
+                feed.quote["mode"] = tr["mode"]
+        except Exception:
+            pass
         completed = feed.aggregator.on_trade(px, vol)
         if completed and feed.on_bar_complete:
             feed.on_bar_complete(completed, feed.bar_target if feed.bar_target is not None else self)
@@ -487,11 +680,17 @@ class T4Client:
         buys = int(p.get("buys") or 0)
         sells = int(p.get("sells") or 0)
         feed.net = buys - sells
-        avg = p.get("averageOpenPrice")
-        try:
-            feed.t4_avg = feed.aggregator.scale_price(float(avg)) if avg is not None and feed.net else None
+        try:   # averageOpenPrice is a Price message ({"value": "711450"}), in T4 price units
+            avg = self._num(p.get("averageOpenPrice"))
+            feed.t4_avg = feed.aggregator.scale_price(avg) if feed.net and avg == avg and avg > 0 else None
         except Exception:
             feed.t4_avg = None
+        try:
+            feed.pos_detail = {k: p.get(k) for k in ("buys", "sells", "workingBuys", "workingSells", "dayBuys",
+                                                     "daySells", "rpl", "margin", "feesAndCommissions",
+                                                     "riskStatus", "overnightPosition")}
+        except Exception:
+            pass
         extra = f" avg={feed.t4_avg}" if feed.t4_avg is not None else ""
         if p.get("rpl") is not None:
             extra += f" rpl={p.get('rpl')}"
@@ -517,6 +716,7 @@ class T4Client:
         uid = ou.get("uniqueId")
         if uid:
             self.raw_orders[uid] = ou
+        self._oversight("order", ou)
         status = ou.get("status")
         if status == 3:
             self.log(f"Order rejected: {ou.get('statusDetail')} tag={ou.get('tag')}", "err",

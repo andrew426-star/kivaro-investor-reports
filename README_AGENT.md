@@ -76,15 +76,33 @@ Run `scripts/run_live_t4_resilient.py` on a VPS/container worker. It reconnects 
 - `-Account swillson` (default) or `kjensen` picks the T4 login and its key (`scripts\t4_save_key.ps1 -Name swillson`). SWillson's account can trade CL; KJensen1's rejected it. Each key is its own session, so one run per account can go at once.
 - `scripts\t4_flatten.ps1 -Account <a> -Market ES,NQ` flattens leftover positions (market must be open). Not while a runner is live on that account.
 - `python scripts\t4_dashboard.py` opens a live page at http://127.0.0.1:8765/ (this PC only), laid out like the T4 sim workspace:
-  - **Account bar:** runner status, dry-run or live orders, the agent's P&L, and T4's P&L.
-  - **Contract:** a price ladder around the last price, with the agent's entry, stop and target marked, plus its net position and open P&L.
-  - **Chart:** 5-minute bars with the 20-bar average and Bollinger bands. The agent's entries (▲ long, ▼ short) and exits (●) are marked, and the entry, stop and target are drawn as lines.
-  - **All - Accounts:** totals across markets.
-  - **All - Order Book:** every order the agent sent.
-  - **Contract History:** the selected market's actions, trades or log.
-  - **Quote Board:** one row per market, grouped by sector, with last price, change, high and low, volume, the agent's and T4's position, entry, stop, target and P&L.
-  Clicking a market on the quote board, or on a market tab, switches the contract, chart and history windows to it. ▢ maximizes a window.
-  It only reads the run's files in `results/` and never logs in to T4, so it can't disturb the agent's session. It follows the newest run (newest `results/t4_live_health*.json`); `--health <file>` pins one run. `t4_night_v13.ps1 -Watch` starts it, or opens the page if it is already running.
+  - **Account bar:** runner status, T4 connection, dry-run or live orders, T4's balance, P&L, margin and available cash, the agent's P&L, and an alert count. 🔔 turns on a sound for new warnings.
+  - **Contract:** a depth ladder like T4's, with T4's bid and ask volumes, your working orders, and the agent's entry, stop and target. **Depth** shows every tick, with marks outside the window pinned at the top or bottom. **Overview** skips ticks so the entry, stop and target all fit. Above it: agent and T4 net, open P&L, T4's average price, working orders, market state and spread.
+  - **Chart:** 5-minute bars with the 20-bar average and Bollinger bands. It marks:
+    - the agent's actions: ▲ long, ▼ short, ● exit, ◆ stop moved;
+    - T4's fills: ■ at the fill price;
+    - the entry, stop, target and any working orders, as lines.
+  - **All - Accounts:**
+    - **Accounts:** balance, equity, T4 and day P&L, margin, available cash, working orders, and the agent's totals.
+    - **Positions:** T4's position per market: net, average price, buys and sells, working and day orders, P&L, margin, fees and risk status.
+    - **Risk:** the account's loss limit, day loss limit, maximum position, maximum order size and minimum balance, with how much of each is used, plus T4's warnings.
+  - **All - Order Book:** T4's own orders (Working, Filled, Cancelled, Rejected or All), with type, price, average fill, status and the runner's tag. **Agent** lists each order the agent decided on, linked to T4's order, with the fill and the slippage against the bar close.
+  - **Contract History:** the selected market's actions, closed trades, T4 fills, time and sales, or log.
+  - **Quote Board:** one row per market, grouped by sector. It shows:
+    - T4's market state, bid and ask with volumes, last trade, change from settlement, open, high, low, settlement and volume;
+    - the agent's and T4's position, the entry, stop and target, and both P&Ls.
+  - **Alerts:** problems in one list, worst first, with unread ones highlighted:
+    - the runner stopped, or the T4 connection or snapshot went stale;
+    - a disconnect, reject or account status change;
+    - T4 risk warnings and margin alerts;
+    - a position mismatch, or an agent order T4 never received;
+    - a market order still working, or a working order the agent didn't place;
+    - a market halted or with no bars while open, order routing halted, or errors in the logs.
+  Clicking a market on the quote board, on the Positions tab or on a market tab switches the contract, chart and history windows to it. ▢ maximizes a window.
+  It only reads the run's files in `results/` and never logs in to T4, so it can't disturb the agent's session. It can't place or cancel orders. T4's own data comes from two files the runner writes for it:
+  - `--t4-journal-out`: orders, fills, rejects and connection events, appended as they arrive;
+  - `--t4-live-out`: account, risk, positions, depth, quotes and time and sales, rewritten every second.
+  Runs from before these files existed show what their logs and `--orders-out` files hold, and say what wasn't recorded. The page refreshes every 2 seconds. It follows the newest run (newest `results/t4_live_health*.json`); `--health <file>` pins one run. `t4_night_v13.ps1 -Watch` starts it, or opens the page if it is already running.
 - `-Console` streams the runner to its window. `-Watch` opens one window per market that follows that market's live log: connection events, a line per 5-minute bar (OHLC, position, entry, stop, target), actions and orders.
 - Markets on the T4 sim account (checked 11 Dec 2026): CME exchanges only. There is no Eurex, so no Euro Stoxx 50 (FESX) or DAX (FDAX). CL subscriptions were rejected as "unavailable" under every market-id format tried, and the T4 REST market picker is blocked by Cloudflare for scripts. Running CL needs its exact T4 market id, which can be read from the T4 platform's market picker.
 

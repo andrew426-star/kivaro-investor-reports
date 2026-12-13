@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>T4 agent dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Laid out like the T4 sim workspace: account bar, contract ladder (depth of market), chart, accounts / positions /
+   risk, order book, contract history (actions, trades, fills, time & sales, log), quote board and alerts.
+   Picking a market on the quote board (or a tab) links the ladder, chart and history to it. Read-only. */
+:root{--bg:#000;--win:#0a0a0a;--bar:#2b2b2b;--bar2:#1c1c1c;--line:#3a3a3a;--text:#dcdcdc;--muted:#9a9a9a;
+--grp:#5a5a5a;--olive:#6b6b2a;--green:#3f6b2a;--blue:#2a4f7a;--red:#8a2a2a;--up:#2ecc71;--down:#ff4d4d;--warn:#f0b429}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:12px/1.3 Segoe UI,Tahoma,sans-serif;overflow:hidden}
+#ws{display:grid;height:100vh;gap:3px;padding:3px;
+ grid-template-columns:330px 1fr 1fr 0.95fr;grid-template-rows:auto 1fr 0.62fr 0.8fr;
+ grid-template-areas:"acct acct acct acct" "ladder chart chart accounts" "ladder book book history" "quote quote quote alerts"}
+.win{background:var(--win);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0}
+.win.max{position:fixed;inset:3px;z-index:10}
+.tb{background:var(--bar);display:flex;align-items:center;gap:6px;padding:2px 6px;height:20px;flex:none;font-size:11px}
+.tb .ico{width:12px;height:12px;border-radius:50%;flex:none}.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:12px;padding:0 3px}.tb button:hover{color:#fff}
+.tools{background:var(--bar2);display:flex;gap:2px;padding:2px 4px;flex:none;flex-wrap:wrap;align-items:center}
+.tab{padding:2px 9px;background:#2f2f2f;color:#cfcfcf;cursor:pointer;border:1px solid #444;font-size:11px}
+.tab.on{background:#5a5a5a;color:#fff}.tab .cnt{color:#bbb;margin-left:4px}.body{flex:1;overflow:auto;min-height:0;position:relative}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{background:#262626;color:#cfcfcf;font-weight:400;text-align:left;padding:2px 5px;border-right:1px solid #3a3a3a;position:sticky;top:0;white-space:nowrap;z-index:1}
+td{padding:1px 5px;border-bottom:1px solid #1d1d1d;white-space:nowrap}td.n{text-align:right}
+tr.grp td{background:var(--grp);color:#fff;font-weight:600}tr.row{cursor:pointer}tr.row:hover td{background:#1a1a1a}
+tr.row.sel td{background:#22324a}
+.c-olive{background:var(--olive)!important}.c-green{background:var(--green)!important}.c-blue{background:var(--blue)!important}.c-red{background:var(--red)!important}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}.err{color:#ff7b7b}.warnc{color:var(--warn)}
+#acct{grid-area:acct;flex-direction:row;align-items:center;gap:13px;padding:4px 10px;background:#111;flex-wrap:wrap}
+#acct .logo{background:#0b2a6b;color:#fff;font-weight:700;padding:4px 10px;letter-spacing:1px}
+#acct .k{color:var(--muted)}#acct .v{font-weight:600;font-size:13px;margin-left:5px}
+.pill{padding:1px 8px;border-radius:2px;background:#333;white-space:nowrap}.pill.ok{background:#1f5130}.pill.warn{background:#6b5313}.pill.bad{background:#6b1f1f}
+#alertPill{cursor:pointer}#snd{cursor:pointer;background:none;border:1px solid #444;color:var(--muted);padding:0 6px}
+#ladder{grid-area:ladder}#chart{grid-area:chart}#accounts{grid-area:accounts}#book{grid-area:book}#history{grid-area:history}#quote{grid-area:quote}#alerts{grid-area:alerts}
+.lad td{text-align:center;padding:0 3px;height:17px}.lad td.px{background:#141414;color:#ddd;width:26%}
+.lad td.bid{background:#10223a;color:#8fc1ff;width:15%}.lad td.ask{background:#3a1010;color:#ff9f9f;width:15%}
+.lad td.wb,.lad td.wsl{width:10%;color:#fff;font-weight:600}.lad td.wb.has{background:#2a4f7a}.lad td.wsl.has{background:#8a2a2a}
+.lad tr.last td.px{background:#c9c9c9;color:#000;font-weight:700}.lad tr.entry td.px{background:#7a6510;color:#fff}
+.lad tr.stop td.px{background:var(--red);color:#fff}.lad tr.target td.px{background:var(--green);color:#fff}
+.lad tr.bbo td.px{outline:1px solid #555;outline-offset:-1px}
+.lad td.tag{color:var(--muted);font-size:10px;width:24%;text-align:left}
+.netbox{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:2px 8px;padding:4px 8px;background:#111;flex:none}
+canvas{width:100%;height:100%;display:block}
+pre{margin:0;padding:4px;font:11px/1.35 Consolas,monospace;white-space:pre-wrap;color:#c8c8c8}
+.note{padding:4px 8px;color:var(--muted);background:#111;border-bottom:1px solid #222}
+.bar{display:inline-block;height:8px;background:#333;width:90px;vertical-align:middle;margin-right:6px}.bar i{display:block;height:100%}
+.sev{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.sev.bad{background:#ff4d4d}.sev.warn{background:var(--warn)}.sev.info{background:#5aa0e0}.sev.ok{background:#2ecc71}
+tr.unread td{background:#2a1e0a}
+#msg{position:fixed;bottom:6px;right:8px;color:#ffb3b3;z-index:20}
+</style></head><body>
+<div id="ws">
+ <div id="acct" class="win"><span class="logo">T4 AGENT</span><span id="runname" class="muted"></span>
+  <span><span class="k">Runner</span> <span id="conn" class="pill">…</span></span>
+  <span><span class="k">T4</span> <span id="t4conn" class="pill">…</span></span><span id="mode" class="pill"></span>
+  <span title="T4 account balance (accountUpdate)"><span class="k">Balance</span><span id="bal" class="v">–</span></span>
+  <span title="T4's realized + unrealized P&amp;L for the account"><span class="k">T4 P&amp;L</span><span id="tPL" class="v">–</span></span>
+  <span title="T4 margin in use"><span class="k">Margin</span><span id="mgn" class="v">–</span></span>
+  <span title="T4 available cash"><span class="k">Available</span><span id="avail" class="v">–</span></span>
+  <span><span class="k">Agent P&amp;L</span><span id="aPL" class="v">–</span></span>
+  <span title="The agent's open trades valued at the last price"><span class="k">Open</span><span id="aU" class="v">–</span></span><span><span class="k">Closed</span><span id="aR" class="v">–</span></span>
+  <span id="alertPill" class="pill" title="Show the alerts">0 alerts</span><button id="snd" title="Sound on new warnings">🔕</button>
+  <span id="upd" class="muted" style="margin-left:auto"></span></div>
+
+ <div id="ladder" class="win"><div class="tb"><span class="ico" style="background:#3a7bd5"></span><span class="t" id="ladT">Contract</span><button data-max>▢</button></div>
+  <div class="tools" id="ladTabs"></div>
+  <div class="netbox"><span class="muted">Agent net</span><b id="ladNet">0</b><span class="muted">T4 net</span><b id="ladT4">–</b>
+   <span class="muted">Agent UP&amp;L</span><b id="ladU">–</b><span class="muted">T4 UP&amp;L</span><b id="ladTU">–</b>
+   <span class="muted">T4 avg</span><b id="ladAvg">–</b><span class="muted">Working</span><b id="ladW">–</b>
+   <span class="muted">Market</span><b id="ladMode">–</b><span class="muted">Spread</span><b id="ladSpr">–</b>
+   <span></span><span id="ladStep" class="muted" style="grid-column:span 3"></span></div>
+  <div class="body" id="ladBody"><table class="lad"><thead><tr><th title="Your working buy orders at this price">W Buy</th><th>Bid Vol</th><th style="text-align:center">Price</th><th>Ask Vol</th><th title="Your working sell orders at this price">W Sell</th><th></th></tr></thead><tbody></tbody></table></div></div>
+
+ <div id="chart" class="win"><div class="tb"><span class="ico" style="background:#5aa0e0"></span><span class="t" id="chT">Chart</span><button data-max>▢</button></div>
+  <div class="tools" id="chTabs"></div><div class="body"><canvas id="cv"></canvas></div></div>
+
+ <div id="accounts" class="win"><div class="tb"><span class="ico" style="background:#e0b040"></span><span class="t">All - Accounts</span><button data-max>▢</button></div>
+  <div class="tools" id="accTabs"></div><div class="body" id="accBody"></div></div>
+
+ <div id="book" class="win"><div class="tb"><span class="ico" style="background:#d04040"></span><span class="t">All - Order Book</span><button data-max>▢</button></div>
+  <div class="tools" id="bookTabs"></div><div class="body" id="bookBody"></div></div>
+
+ <div id="history" class="win"><div class="tb"><span class="ico" style="background:#e0c040"></span><span class="t" id="hisT">Contract History</span><button data-max>▢</button></div>
+  <div class="tools" id="hisTabs"></div><div class="body" id="hisBody"></div></div>
+
+ <div id="quote" class="win"><div class="tb"><span class="ico" style="background:#40c060"></span><span class="t">Quote Board</span><button data-max>▢</button></div>
+  <div class="body"><table><thead><tr><th>Contract</th><th>Market</th>
+   <th title="T4's market state (Open, Closed, Halted...). Stale: T4 open but no 5-minute bar for 15 min">State</th>
+   <th>Bid Vol</th><th>Bid</th><th>Ask</th><th>Ask Vol</th><th title="T4's last trade (the last bar close when T4 sent none)">Last</th><th>Last Vol</th>
+   <th title="Change from T4's settlement price (from the session's first bar when there is none)">Chg</th><th>Chg %</th>
+   <th>Open</th><th>High</th><th>Low</th><th>Settle</th><th title="T4's total traded volume (sum of bars when there is none)">Volume</th>
+   <th title="The agent's position">Agent Net</th><th title="T4's position in the account">T4 Net</th><th>Entry</th><th>Stop</th><th>Target</th>
+   <th title="Agent open P&amp;L at the last price plus closed trades, gross">Agent P&amp;L</th><th title="T4's own unrealized + realized P&amp;L for this market">T4 P&amp;L</th></tr></thead><tbody id="quoteRows"></tbody></table></div></div>
+
+ <div id="alerts" class="win"><div class="tb"><span class="ico" style="background:#ff6b6b"></span><span class="t" id="alT">Alerts</span><button id="alRead" title="Mark all as read">✓ read</button><button data-max>▢</button></div>
+  <div class="body"><table><thead><tr><th>Time</th><th>Market</th><th>Alert</th></tr></thead><tbody id="alertRows"></tbody></table></div></div>
+</div><div id="msg"></div>
+<script>
+const NAMES={ES:'E-mini S&P 500',NQ:'E-mini NASDAQ-100','6E':'Euro FX',CL:'Crude Oil',MBT:'Micro Bitcoin',MET:'Micro Ether'};
+const GROUP={ES:'Equities',NQ:'Equities','6E':'Currencies',CL:'Energies',MBT:'Crypto',MET:'Crypto'};
+const MODE={1:'Pre-open',2:'Open',3:'Restricted open',4:'Pre-close',5:'Closed',6:'Suspended',7:'Halted',8:'Failed',9:'Pre-cross',10:'Cross',11:'Expired',12:'Rejected',13:'Unavailable',14:'No permission'};
+const PTYPE={0:'Market',1:'Limit',2:'Stop',3:'Stop limit',4:'Overnight position',6:'MIT',7:'Stop same limit',10:'Back office position',16:'Flatten',17:'Import'};
+const ACST={0:'Unknown',1:'Blocked',2:'OK',3:'Unrestricted',4:'Deleted',5:'Disabled',6:'Outside active time',7:'Not accessible',8:'Pit trade only',9:'Loss limit exceeded'};
+const RISK={0:'',1:'Day trading',2:'Alerting',3:'Liquidation',4:'Liquidation waiting',5:'Expiration liquidation',6:'Price limit liquidation'};
+const fmt$=v=>v==null?'–':(v<0?'-':'')+'$'+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const cls=v=>v==null||v===0?'':(v<0?'down':'up');
+const dec=m=>{const s=String(m.tick||0.01);return s.includes('.')?s.split('.')[1].length:0};
+const fx=(v,D)=>v==null?'–':Number(v).toFixed(D);
+const fxe=(v,D)=>v==null?'':Number(v).toFixed(D);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const hm=t=>{if(t==null)return'';const d=new Date(t);return d.toLocaleString(undefined,{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
+const hms=t=>t==null?'':new Date(t).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const ago=s=>s<120?Math.round(s)+' s':s<7200?Math.round(s/60)+' min':(s/3600).toFixed(1)+' h';
+const pct=v=>v==null?'–':(v*100).toFixed(0)+'%';
+let D=null,sel=localStorage.getItem('t4dash.sel')||null,bookTab=null,hisTab='Actions',accTab='Accounts',ladView=localStorage.getItem('t4dash.lad')||null;
+let sound=localStorage.getItem('t4dash.sound')==='1',seenAlerts=new Set(JSON.parse(localStorage.getItem('t4dash.seen')||'[]')),heard=new Set(),firstLoad=true;
+function pick(m){sel=m;localStorage.setItem('t4dash.sel',m);render()}
+function tabs(el,items,cur,on,counts){el.innerHTML='';for(const it of items){const b=document.createElement('span');b.className='tab'+(it===cur?' on':'');b.innerHTML=esc(it)+(counts&&counts[it]!=null?`<span class="cnt">${counts[it]}</span>`:'');b.onclick=()=>on(it);el.appendChild(b)}}
+document.querySelectorAll('[data-max]').forEach(b=>b.onclick=()=>{b.closest('.win').classList.toggle('max');render()});
+document.getElementById('alertPill').onclick=()=>{document.getElementById('alerts').classList.add('max');render()};
+document.getElementById('snd').onclick=()=>{sound=!sound;localStorage.setItem('t4dash.sound',sound?'1':'0');if(sound)beep();render()};
+document.getElementById('alRead').onclick=()=>{for(const a of ALERTS)seenAlerts.add(a.id);localStorage.setItem('t4dash.seen',JSON.stringify([...seenAlerts].slice(-2000)));render()};
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=0.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+0.25)}catch(e){}}
+function session(m){ // bars of the latest trading session (since the last gap over an hour)
+  const b=m.bars;let i=b.length-1;while(i>0&&b[i].t-b[i-1].t<=3600000)i--;return b.slice(i)}
+function t4m(d,m){const t=d.t4;if(!t||!t.markets)return null;return t.markets[(d.contract_ids||{})[m.market]||m.market]||null}
+function lastPx(d,m){const q=(t4m(d,m)||{}).quote||{};return q.last!=null?q.last:m.last_close}
+function orderStatus(o){ // T4's order states as its order book shows them
+  if(o.status===1)return o.fill_volume>0?'Working (part filled)':'Working';
+  if(o.status===3)return'Rejected';if(o.status===4)return'Held';
+  if(o.status===2){if(!o.fill_volume)return'Cancelled';return o.volume&&o.fill_volume<o.volume?'Part filled, rest cancelled':'Filled'}
+  return'Pending'}
+function bookGroup(o){const s=orderStatus(o);return s.startsWith('Working')||s==='Held'||s==='Pending'?'Working':(s==='Filled'||s.startsWith('Part')?'Filled':s==='Rejected'?'Rejected':'Cancelled')}
+// The agent's own orders: every decision that changed its position (net_pos_state), linked to T4's order when seen.
+function agentOrders(d){
+  const ms=d.markets||[],rec=d.t4rec||{orders:[]},used=new Set();let out=[];
+  for(const x of ms){let prev=0;for(const a of x.actions){const A=a.action||{},name=A.action||'';
+    if(name==='ROUTING_HALTED'){out.push({t:a.time,m:x.market,ev:true,act:'ORDER ROUTING HALTED: '+(a.reason||''),st:'Not sent'});continue}
+    if(name==='ORPHAN_POSITION'){if(a.t4_net)out.push({t:a.time,m:x.market,side:a.t4_net>0?'Sell':'Buy',vol:Math.abs(a.t4_net),act:'Flatten position the agent did not hold',px:a.approx_price,D:dec(x),st:a.flattened&&d.live_orders?'Sent':'Not sent',routed:a.flattened&&d.live_orders,tag:'TJ-FLAT'});continue}
+    if(a.net_pos_state==null)continue;const dq=a.net_pos_state-prev;prev=a.net_pos_state;if(!dq)continue;
+    // routed: the runner sent it. Forced closes book the agent out without an order of their own:
+    // FORCED_EOD at the end of a run (the runner then flattens T4 itself), FORCED_SYNC when T4 was already flat.
+    const st=a.routed?'Sent':(!d.live_orders?'Dry run':(a.forced==='post'?'Sent (end-of-run flatten)':(a.forced==='pre'?'Not needed (T4 already flat)':'Not sent')));
+    out.push({t:a.time,m:x.market,side:dq>0?'Buy':'Sell',vol:Math.abs(dq),act:name+(A.reason?' '+A.reason:''),px:a.bar_close,D:dec(x),st,routed:!!a.routed||a.forced==='post',tag:'TJ-'+name})}}
+  // link: same market and side, T4 order sent from 1 min before to 3 min after the agent's decision; nearest first
+  for(const o of out){if(o.ev||!o.routed)continue;const t=Date.parse(o.t);let best=null,bd=1e18;
+    for(const r of rec.orders){if(used.has(r.uid)||r.market!==o.m)continue;const side=r.buy_sell===1?'Buy':'Sell';if(side!==o.side)continue;
+      const rt=r.submit_time||r.time;if(rt==null||rt<t-60000||rt>t+180000)continue;const dd=Math.abs(rt-t)-((r.tag||'')===o.tag?1e9:0);if(dd<bd){bd=dd;best=r}}
+    if(best){used.add(best.uid);o.t4=best}}
+  return out}
+let ALERTS=[];
+function alerts(d,st,quiet){
+  const A=[],ms=d.markets||[],t4=d.t4,rec=d.t4rec||{orders:[],fills:[],events:[]},now=d.now*1000;
+  const add=(sev,t,m,text,id)=>A.push({sev,t,m,text,id:id||(sev+'|'+(m||'')+'|'+text)});
+  const running=d.health&&(d.health.status==='starting'||d.health.status==='exited');
+  if(st[1]==='bad')add('bad',now,'',`Runner: ${st[0]}`,'runner|'+st[0].split(' ')[0]);
+  if(d.health&&d.health.status==='exited')add('warn',Date.parse(d.health.ts),'','Runner exited; the supervisor is reconnecting','exited|'+d.health.attempt);
+  if(d.health&&d.health.attempt>1)add('info',Date.parse(d.health.ts),'',`${d.health.attempt-1} reconnect(s) this run`,'reconn|'+d.health.attempt);
+  if(t4){const age=(now-t4.written)/1000;
+    if(running&&age>15)add('bad',t4.written,'',`T4 snapshot is ${ago(age)} old: the runner may have stopped`,'t4stale');
+    else if(t4.status!=='live'&&running)add('bad',t4.written,'',`T4 connection: ${t4.status}`,'t4status|'+t4.status);
+    if(t4.last_msg&&running&&(t4.written-t4.last_msg)/1000>60)add('warn',t4.last_msg,'',`No message from T4 for ${ago((t4.written-t4.last_msg)/1000)}`,'t4quiet');
+    const ac=t4.account||{},pr=t4.profit||{},dt=t4.details||{};
+    if(ac.status!=null&&ac.status!==2&&ac.status!==3)add('bad',t4.written,'',`T4 account status: ${ACST[ac.status]||ac.status}`,'acst|'+ac.status);
+    if(dt.enabled!=null&&dt.enabled!==1)add('bad',t4.written,'','T4 account is not enabled for trading','acen');
+    if(dt.orderRouting===false&&d.live_orders)add('warn',t4.written,'','T4 shows order routing off for the account','acroute');
+    if(pr.warningPl)add('warn',pr.time||t4.written,'',`T4 P&L warning (${pr.warningPl}%)`,'wpl|'+pr.warningPl);
+    if(pr.warningLossLimit)add('bad',pr.time||t4.written,'',`T4 loss-limit warning (${pr.warningLossLimit}% used)`,'wll|'+pr.warningLossLimit);
+    if(pr.warningMargin)add('warn',pr.time||t4.written,'',`T4 margin warning (${pr.warningMargin}%)`,'wmg|'+pr.warningMargin);
+    if(pr.isAlertingLiveMargin||pr.isAlertingFullMargin)add('bad',pr.time||t4.written,'','T4 margin is alerting','mgal')}
+  for(const e of rec.events){const t=Date.parse(e.t);
+    if(e.type==='conn')add(e.status==='logged in'?'ok':(e.status==='disconnected'?'warn':'bad'),t,'',`T4 ${e.status}${e.result!=null?' (result '+e.result+')':''}`,'ev|'+e.t);
+    else if(e.type==='reject')add('bad',t,'',`T4 rejected the ${e.what}: ${JSON.stringify(e.detail||'').slice(0,160)}`,'ev|'+e.t);
+    else if(e.type==='account_status')add(e.to===2||e.to===3?'info':'bad',t,'',`T4 account status ${ACST[e.from]||e.from} → ${ACST[e.to]||e.to}`,'ev|'+e.t)}
+  for(const o of rec.orders){const s=orderStatus(o),t=o.time||o.submit_time;
+    if(s==='Rejected')add('bad',t,o.market,`Order rejected: ${o.buy_sell===1?'Buy':'Sell'} ${o.volume} ${PTYPE[o.price_type]||''} ${o.tag||''} ${o.detail||''}`,'rej|'+o.uid);
+    if(s.startsWith('Working')&&o.price_type===0&&t&&now-t>60000)add('warn',t,o.market,`Market order working for ${ago((now-t)/1000)}: ${o.tag||o.uid}`,'stuck|'+o.uid);
+    if(s.startsWith('Working')&&o.price_type!==0&&!(o.tag||'').startsWith('TJ-'))add('warn',t,o.market,`Working ${PTYPE[o.price_type]||''} order the agent did not place: ${o.buy_sell===1?'Buy':'Sell'} ${o.volume} @ ${o.limit??o.stop??''}`,'foreign|'+o.uid)}
+  if(rec.journal||rec.orders.length)for(const o of agentOrders(d)){const t=Date.parse(o.t);
+    if(!o.ev&&o.routed&&!o.t4&&rec.journal&&now-t>180000&&now-t<86400000)add('bad',t,o.m,`Agent sent ${o.side} ${o.vol} (${o.act}) but no T4 order was seen`,'noorder|'+o.m+o.t)}
+  for(const x of ms){const tm=t4m(d,x)||{},q=tm.quote||{},mode=q.mode;
+    for(const a of x.actions)if((a.action||{}).action==='ROUTING_HALTED')add('bad',Date.parse(a.time),x.market,'Order routing halted: '+(a.reason||''),'halt|'+x.market+a.time);
+    if(d.live_orders&&tm.net!=null?tm.net!==x.pos:(x.t4.net!=null&&d.live_orders&&x.t4.net!==x.pos))add('bad',now,x.market,`Position mismatch: agent ${x.pos}, T4 ${tm.net!=null?tm.net:x.t4.net}`,'mism|'+x.market);
+    if(mode===6||mode===7||mode===8)add('warn',now,x.market,`Market ${MODE[mode]}`,'mode|'+x.market+mode);
+    const age=x.last_bar_t?(d.now-x.last_bar_t/1000-300):null;
+    if(running&&mode===2&&(age==null||age>900))add('warn',now,x.market,`No 5-minute bar for ${age==null?'the whole run':ago(age)} while T4 shows the market open`,'stale|'+x.market);
+    if(x.open&&x.open.stop_removed)add('info',Date.parse(x.open.entry_time)||now,x.market,`Agent holds ${x.pos>0?'long':'short'} ${Math.abs(x.pos)} with its stop removed`,'nostop|'+x.market+x.open.entry_time);
+    const r=(tm.position||{}).riskStatus;if(r>=2)add('bad',now,x.market,`T4 risk status: ${RISK[r]||r}`,'risk|'+x.market+r);
+    for(const l of x.errors){const ts=(l.match(/^\[([^\]]+)\]/)||[])[1];add('warn',ts?Date.parse(ts):now,x.market,l.replace(/^\[[^\]]+\] \[err\] /,''),'err|'+x.market+l.slice(0,40))}}
+  const rank={bad:0,warn:1,ok:2,info:3};A.sort((a,b)=>(rank[a.sev]-rank[b.sev])||((b.t||0)-(a.t||0)));
+  const ids=new Set();return A.filter(a=>!ids.has(a.id)&&ids.add(a.id))}
+function render(){
+  const d=D;if(!d)return;const msg=document.getElementById('msg');
+  if(d.error){msg.textContent=d.error;return}msg.textContent='';
+  const ms=d.markets||[];if(!sel||!ms.find(m=>m.market===sel))sel=ms[0]&&ms[0].market;
+  const m=ms.find(x=>x.market===sel),t4=d.t4,rec=d.t4rec||{orders:[],fills:[],events:[]};
+  // runner: the supervisor writes 'starting' per attempt, 'exited' while it waits to reconnect, 'done'/'failed' at
+  // the end. It cannot tell a killed window, so also use the newest log line (every bar, a STATUS line every 15 min).
+  const hs=d.health||{};
+  const lastLog=Math.max(0,...ms.map(x=>x.last_log?Date.parse(x.last_log)/1000:0)),quiet=lastLog?d.now-lastLog:null;
+  let st={starting:['running','ok'],exited:['reconnecting','warn'],done:['finished',''],failed:['failed','bad']}[hs.status]||[hs.status||'?','warn'];
+  if((hs.status==='starting'||hs.status==='exited')&&(quiet==null||quiet>17*60))st=['no activity for '+(quiet==null?'?':ago(quiet)),'bad'];
+  const conn=document.getElementById('conn');conn.textContent=st[0]+(hs.attempt>1?` · ${hs.attempt-1} reconnects`:'');conn.title='Supervisor status: '+(hs.status||'?')+(hs.ts?' at '+new Date(hs.ts).toLocaleString():'')+(quiet!=null?' · last log line '+ago(quiet)+' ago':'');conn.className='pill '+st[1];
+  const tc=document.getElementById('t4conn');
+  if(!t4){tc.textContent='not recorded';tc.className='pill';tc.title='This run did not write a T4 snapshot (runs before the journal existed, or no --t4-live-out)'}
+  else{const age=d.now-t4.written/1000,live=t4.status==='live'&&age<15;
+    tc.textContent=live?'connected':(age>=15?`snapshot ${ago(age)} old`:t4.status);tc.className='pill '+(live?'ok':(hs.status==='done'?'':'bad'));
+    tc.title=`T4 session: ${t4.status} · snapshot ${ago(age)} old`+(t4.last_msg?` · last T4 message ${ago(d.now-t4.last_msg/1000)} ago`:'')+(t4.login?` · logged in ${new Date(t4.login).toLocaleString()}`:'')}
+  document.getElementById('runname').textContent=d.run.replace('t4_live_health_','').replace('.json','');
+  const mode=document.getElementById('mode');mode.textContent=d.live_orders?'Orders → SIM':'Dry run';mode.className='pill '+(d.live_orders?'warn':'');
+  // agent P&L: open trades at T4's last price when there is one
+  let U=0,R=0;for(const x of ms){R+=x.realized;U+=unreal(d,x)}
+  let T=null;if(t4&&t4.profit&&(t4.profit.upl!=null||t4.profit.rpl!=null))T=(t4.profit.upl||0)+(t4.profit.rpl||0);
+  else{let s=0,has=false;for(const x of ms){const tm=t4m(d,x);const u=tm?tm.upl:x.t4.upl,r=tm?tm.rpl:x.t4.rpl;if(u!=null||r!=null){has=true;s+=(u||0)+(r||0)}}T=has?s:null}
+  const setv=(id,v)=>{const e=document.getElementById(id);e.textContent=fmt$(v);e.className='v '+cls(v)};
+  const setn=(id,v)=>{const e=document.getElementById(id);e.textContent=fmt$(v);e.className='v'};
+  const ac=(t4&&t4.account)||{},pr=(t4&&t4.profit)||{};
+  setn('bal',ac.balance??null);setv('tPL',T);setn('mgn',ac.margin??null);setn('avail',pr.availableCash||null);
+  setv('aPL',U+R);setv('aU',U);setv('aR',R);
+  document.getElementById('upd').textContent='updated '+new Date().toLocaleTimeString();
+  // alerts
+  ALERTS=alerts(d,st,quiet);
+  // forget 'read' marks of alerts that have cleared, so a condition that comes back counts as new
+  {const now_=new Set(ALERTS.map(a=>a.id));let ch=false;for(const id of [...seenAlerts])if(!now_.has(id)){seenAlerts.delete(id);ch=true}
+   for(const id of [...heard])if(!now_.has(id))heard.delete(id);if(ch)localStorage.setItem('t4dash.seen',JSON.stringify([...seenAlerts]))}
+  const unread=ALERTS.filter(a=>(a.sev==='bad'||a.sev==='warn')&&!seenAlerts.has(a.id));
+  const ap=document.getElementById('alertPill'),nb=ALERTS.filter(a=>a.sev==='bad').length,nw=ALERTS.filter(a=>a.sev==='warn').length;
+  ap.textContent=unread.length?`${unread.length} new alert${unread.length>1?'s':''}`:(nb+nw?`${nb+nw} alert${nb+nw>1?'s':''}`:'no alerts');ap.className='pill '+(unread.some(a=>a.sev==='bad')?'bad':(unread.length?'warn':(nb+nw?'':'ok')));
+  document.title=(unread.length?`(${unread.length}) `:'')+'T4 agent dashboard';
+  document.getElementById('snd').textContent=sound?'🔔':'🔕';
+  const fresh=unread.filter(a=>!heard.has(a.id));fresh.forEach(a=>heard.add(a.id));if(sound&&fresh.length&&!firstLoad)beep();firstLoad=false;
+  document.getElementById('alT').textContent=`Alerts (${nb} critical, ${nw} warnings)`;
+  document.getElementById('alertRows').innerHTML=ALERTS.map(a=>`<tr class="${(a.sev==='bad'||a.sev==='warn')&&!seenAlerts.has(a.id)?'unread':''}"><td>${hm(a.t)}</td><td>${esc(a.m)}</td><td><span class="sev ${a.sev}"></span><span class="${a.sev==='bad'?'err':(a.sev==='warn'?'warnc':'')}">${esc(a.text)}</span></td></tr>`).join('')||'<tr><td colspan="3" class="muted">No alerts</td></tr>';
+  quoteBoard(d,ms);accounts(d,ms,st,U,R,T);book(d,ms);
+  if(!m)return;const Dm=dec(m);
+  for(const id of ['ladTabs','chTabs','hisTabs'])tabs(document.getElementById(id),ms.map(x=>x.market),sel,pick);
+  {const lt=document.getElementById('ladTabs'),sp=document.createElement('span');sp.style.marginLeft='auto';lt.appendChild(sp);
+   const hasDepth=!!(((t4m(d,m)||{}).depth||{}).bids||[]).length,v=ladView||(hasDepth?'Depth':'Overview');
+   tabs(sp,['Depth','Overview'],v,t=>{ladView=t;localStorage.setItem('t4dash.lad',t);render()});
+   sp.title='Depth: every tick around the last price, like T4\'s ladder. Overview: rows skip ticks so the entry, stop and target fit.'}
+  const cname=(m.contract||(t4m(d,m)||{}).market_id||'').replace(/^X\S+\s/,'');
+  document.getElementById('ladT').textContent=`${NAMES[m.market]||m.market}${cname?' - '+cname:''} - Contract`;
+  document.getElementById('chT').textContent=`${NAMES[m.market]||m.market} (5 Minute OHLC) - Chart`;
+  document.getElementById('hisT').textContent=`${NAMES[m.market]||m.market} - Contract History`;
+  const tm=t4m(d,m)||{},pd=tm.position||{};
+  const ln=document.getElementById('ladNet');ln.textContent=m.pos;ln.className=m.pos>0?'up':(m.pos<0?'down':'');
+  const t4net=tm.net!=null?tm.net:m.t4.net,lt=document.getElementById('ladT4');lt.textContent=t4net==null?'–':t4net;lt.className=(d.live_orders&&t4net!=null&&t4net!==m.pos)?'down':'';
+  const u=unreal(d,m),lu=document.getElementById('ladU');lu.textContent=fmt$(u);lu.className=cls(u);
+  const tu=tm.upl!=null?tm.upl:m.t4.upl,ltu=document.getElementById('ladTU');ltu.textContent=fmt$(tu);ltu.className=cls(tu);
+  document.getElementById('ladAvg').textContent=fx(tm.avg!=null?tm.avg:m.t4.avg,Dm);
+  document.getElementById('ladW').textContent=(pd.workingBuys||pd.workingSells)?`${pd.workingBuys||0} buy / ${pd.workingSells||0} sell`:(t4?'none':'–');
+  const q=tm.quote||{},dp=tm.depth||{},lm=document.getElementById('ladMode');lm.textContent=q.mode?MODE[q.mode]||q.mode:'–';lm.className=q.mode===2?'up':(q.mode?'down':'');
+  const bb=(dp.bids||[])[0],ba=(dp.offers||[])[0];document.getElementById('ladSpr').textContent=bb&&ba?`${Math.round((ba[0]-bb[0])/(m.tick||1))} tick(s)`:'–';
+  ladder(d,m,Dm);history(d,m,Dm);
+  draw(document.getElementById('cv'),d,m,Dm);
+}
+function unreal(d,x){const o=x.open,px=lastPx(d,x);return o&&px!=null&&o.entry!=null?(px-o.entry)*x.pos*x.point_value:0}
+function quoteBoard(d,ms){
+  let h='',last='';for(const x of ms){const g=GROUP[x.market]||'Other';if(g!==last){h+=`<tr class="grp"><td colspan="23">⊟ ${g}</td></tr>`;last=g}
+    const Dx=dec(x),tm=t4m(d,x)||{},q=tm.quote||{},dp=tm.depth||{},bb=(dp.bids||[])[0],ba=(dp.offers||[])[0];
+    const sb=session(x),px=lastPx(d,x),base=q.settle!=null?q.settle:(sb.length?sb[0].o:null),chg=(px!=null&&base!=null)?px-base:null;
+    const hi=q.high!=null?q.high:(sb.length?Math.max(...sb.map(b=>b.h)):null),lo=q.low!=null?q.low:(sb.length?Math.min(...sb.map(b=>b.l)):null);
+    const op=q.open!=null?q.open:(sb.length?sb[0].o:null),vol=q.total_volume!=null?q.total_volume:sb.reduce((a,b)=>a+(b.v||0),0);
+    const age=x.last_bar_t?(d.now-x.last_bar_t/1000-300):null;
+    let state=q.mode?MODE[q.mode]||String(q.mode):(x.last_bar_t==null?'No data':(age>900?'Stale':'Live'));if(q.mode===2&&(age==null||age>900))state='Open · stale';
+    const sc=state==='Open'||state==='Live'?'up':(state.includes('Pre')?'warnc':'down');
+    const t4p=tm.upl!=null||tm.rpl!=null?(tm.upl||0)+(tm.rpl||0):((x.t4.upl==null&&x.t4.rpl==null)?null:(x.t4.upl||0)+(x.t4.rpl||0)),o=x.open;
+    const t4n=tm.net!=null?tm.net:x.t4.net,mism=t4n!=null&&d.live_orders&&t4n!==x.pos,ap=unreal(d,x)+x.realized;
+    h+=`<tr class="row${x.market===sel?' sel':''}" data-m="${x.market}"><td>${esc(NAMES[x.market]||x.market)}</td><td>${esc((x.contract||tm.market_id||x.market).replace(/^X\S+\s/,''))}</td>
+    <td class="${sc}">${esc(state)}</td><td class="n">${bb?bb[1]:''}</td><td class="n c-blue">${bb?fx(bb[0],Dx):''}</td><td class="n c-red">${ba?fx(ba[0],Dx):''}</td><td class="n">${ba?ba[1]:''}</td>
+    <td class="n c-green" title="${q.last!=null?'T4 last trade':'Last 5-minute bar close'}">${fx(px,Dx)}</td><td class="n">${q.last_vol??''}</td>
+    <td class="n ${cls(chg)}">${chg==null?'':fx(chg,Dx)}</td><td class="n ${cls(chg)}">${chg==null||!base?'':(chg/base*100).toFixed(2)+'%'}</td>
+    <td class="n">${fxe(op,Dx)}</td><td class="n">${fxe(hi,Dx)}</td><td class="n">${fxe(lo,Dx)}</td><td class="n">${fxe(q.settle,Dx)}</td><td class="n c-olive">${vol?Math.round(vol).toLocaleString():''}</td>
+    <td class="n ${x.pos>0?'c-blue':(x.pos<0?'c-red':'')}">${x.pos}</td><td class="n ${mism?'down':''}">${t4n==null?'–':t4n}${mism?' ≠':''}</td>
+    <td class="n">${o?fx(o.entry,Dx):''}</td><td class="n ${o&&o.stop_removed?'down':''}">${o?(o.stop_removed?'removed':fx(o.stop,Dx)):''}</td><td class="n">${o?fx(o.target,Dx):''}</td>
+    <td class="n ${cls(ap)}">${fmt$(ap)}</td><td class="n ${cls(t4p)}">${fmt$(t4p)}</td></tr>`}
+  const qr=document.getElementById('quoteRows');qr.innerHTML=h;qr.querySelectorAll('tr.row').forEach(r=>r.onclick=()=>pick(r.dataset.m))}
+function accounts(d,ms,st,U,R,T){
+  tabs(document.getElementById('accTabs'),['Accounts','Positions','Risk'],accTab,t=>{accTab=t;render()});
+  const t4=d.t4,ac=(t4&&t4.account)||{},pr=(t4&&t4.profit)||{},dt=(t4&&t4.details)||{},body=document.getElementById('accBody');
+  const note=t4?'':'<div class="note">T4\'s account data was not recorded for this run (it started before the journal existed). Showing what the runner logged.</div>';
+  if(accTab==='Accounts'){const trades=ms.flatMap(x=>x.trades),ncon=trades.reduce((a,t)=>a+t.contracts,0),npos=ms.filter(x=>x.pos).length;
+    const eq=ac.balance!=null&&T!=null?ac.balance+T:null;
+    body.innerHTML=note+`<table><thead><tr><th>Account</th><th>T4 Status</th><th>Runner</th><th>Balance</th><th title="Balance + T4 P&amp;L">Equity</th><th>T4 P&amp;L</th><th title="T4 day P&amp;L: realized + unrealized today">T4 Day P&amp;L</th><th>Margin</th><th>Available</th><th>Working Orders</th><th>Open Positions</th><th>Agent Total</th><th>Closed Trades</th><th title="Closed trades' gross P&amp;L per contract">$/Contract</th></tr></thead><tbody>
+    <tr class="row sel"><td>${esc(dt.displayName||dt.account||dt.accountName||'SIM agent')}</td><td class="${ac.status===2||ac.status===3?'up':(ac.status==null?'':'down')}">${ac.status==null?'–':esc(ACST[ac.status]||ac.status)}</td>
+    <td class="${st[1]==='ok'?'up':(st[1]==='bad'?'down':'')}">${esc(st[0])}</td><td class="n">${fmt$(ac.balance??null)}</td><td class="n">${fmt$(eq)}</td><td class="n ${cls(T)}">${fmt$(T)}</td>
+    <td class="n ${cls((pr.dayRpl||0)+(pr.dayUpl||0))}">${pr.dayRpl==null&&pr.dayUpl==null?'–':fmt$((pr.dayRpl||0)+(pr.dayUpl||0))}</td><td class="n">${fmt$(ac.margin??null)}</td><td class="n">${fmt$(pr.availableCash||null)}</td>
+    <td class="n">${pr.totalWorkingOrders??'–'}</td><td class="n">${npos}</td><td class="n ${cls(U+R)}">${fmt$(U+R)}</td><td class="n">${trades.length}</td><td class="n ${cls(R)}">${ncon?fmt$(R/ncon):'–'}</td></tr></tbody></table>`}
+  else if(accTab==='Positions'){
+    body.innerHTML=note+`<table><thead><tr><th>Market</th><th>T4 Net</th><th>Agent Net</th><th>Avg Open</th><th>Buys</th><th>Sells</th><th>Working B/S</th><th>Day B/S</th><th>T4 UP&amp;L</th><th>T4 RP&amp;L</th><th>Margin</th><th>Fees</th><th>Risk</th></tr></thead><tbody>`+
+    ms.map(x=>{const tm=t4m(d,x)||{},p=tm.position||{},Dx=dec(x),n=tm.net!=null?tm.net:x.t4.net;
+      return`<tr class="row${x.market===sel?' sel':''}" data-m="${x.market}"><td>${esc(NAMES[x.market]||x.market)}</td><td class="n ${n>0?'c-blue':(n<0?'c-red':'')}">${n??'–'}</td><td class="n">${x.pos}</td>
+      <td class="n">${fx(tm.avg!=null?tm.avg:x.t4.avg,Dx)}</td><td class="n">${p.buys??''}</td><td class="n">${p.sells??''}</td><td class="n">${p.workingBuys!=null?p.workingBuys+' / '+p.workingSells:''}</td>
+      <td class="n">${p.dayBuys!=null?p.dayBuys+' / '+p.daySells:''}</td><td class="n ${cls(tm.upl??x.t4.upl)}">${fmt$(tm.upl??x.t4.upl??null)}</td><td class="n ${cls(tm.rpl??x.t4.rpl)}">${fmt$(tm.rpl??x.t4.rpl??null)}</td>
+      <td class="n">${p.margin!=null?fmt$(p.margin):''}</td><td class="n">${p.feesAndCommissions?fmt$(p.feesAndCommissions):''}</td><td class="${p.riskStatus>=2?'down':''}">${esc(RISK[p.riskStatus]||'')}</td></tr>`}).join('')+'</tbody></table>';
+    body.querySelectorAll('tr.row').forEach(r=>r.onclick=()=>pick(r.dataset.m))}
+  else{ // risk: T4's limits on the account and how much of each is used
+    if(!t4){body.innerHTML=note;return}
+    const pl=T,dayPl=(pr.dayRpl||0)+(pr.dayUpl||0),gross=Object.values(t4.markets||{}).reduce((a,x)=>a+Math.abs(x.net||0),0),eq=ac.balance!=null&&pl!=null?ac.balance+pl:null;
+    const row=(name,limit,used,usedTxt,limTxt,tip)=>{const f=limit&&used!=null?Math.max(0,used/limit):null,c=f==null?'#555':(f>=0.9?'#ff4d4d':(f>=0.6?'#f0b429':'#2ecc71'));
+      return`<tr title="${esc(tip||'')}"><td>${name}</td><td class="n">${limTxt}</td><td class="n">${usedTxt}</td><td><span class="bar"><i style="width:${f==null?0:Math.min(100,f*100)}%;background:${c}"></i></span>${f==null?'':pct(f)}</td></tr>`};
+    body.innerHTML=`<table><thead><tr><th>Limit</th><th>Set to</th><th>Now</th><th>Used</th></tr></thead><tbody>`+
+      row('Loss limit',dt.lossLimit||null,pl!=null&&pl<0?-pl:0,fmt$(pl),dt.lossLimit?fmt$(dt.lossLimit):'none','T4 P&L against the account loss limit')+
+      row('Day loss limit',dt.dayLossLimit||null,dayPl<0?-dayPl:0,fmt$(dayPl),dt.dayLossLimit?fmt$(dt.dayLossLimit):'none','Today\'s T4 P&L against the day loss limit')+
+      row('Max position',dt.maxAccountPosition||null,gross,gross+' contracts',dt.maxAccountPosition?dt.maxAccountPosition+' contracts':'none','Contracts open across all markets')+
+      row('Max order size',dt.maxClipSize||null,null,'',dt.maxClipSize?dt.maxClipSize+' contracts':'none','Largest single order T4 accepts')+
+      row('Min balance',null,null,fmt$(eq),dt.minBalance?fmt$(dt.minBalance):'none','Equity against the minimum balance')+
+      `<tr><td>Margin</td><td class="n">${dt.marginPc!=null?dt.marginPc+'%':''}</td><td class="n">${fmt$(ac.margin??null)}</td><td>${pr.isAlertingLiveMargin||pr.isAlertingFullMargin?'<span class="down">alerting</span>':''}</td></tr>`+
+      `<tr><td>T4 warnings</td><td colspan="3">${[pr.warningPl?'P&L '+pr.warningPl+'%':'',pr.warningLossLimit?'loss limit '+pr.warningLossLimit+'%':'',pr.warningMargin?'margin '+pr.warningMargin+'%':''].filter(Boolean).join(' · ')||'<span class="up">none</span>'}</td></tr>`+
+      `<tr><td>Account</td><td colspan="3">${dt.enabled===1?'<span class="up">enabled</span>':(dt.enabled==null?'–':'<span class="down">not enabled</span>')} · order routing ${dt.orderRouting===false?'<span class="down">off</span>':'on'}${dt.activeTimeStart?` · active ${esc(dt.activeTimeStart)}–${esc(dt.activeTimeStop)}`:''}${dt.firm?' · firm '+esc(dt.firm):''}</td></tr></tbody></table>`}}
+function book(d,ms){
+  const rec=d.t4rec||{orders:[]},has=rec.orders.length>0||rec.journal;
+  const groups=['Working','Filled','Cancelled','Rejected','All'],counts={};for(const g of groups)counts[g]=g==='All'?rec.orders.length:rec.orders.filter(o=>bookGroup(o)===g).length;
+  const ag=agentOrders(d);counts['Agent']=ag.filter(o=>!o.ev).length;
+  if(!bookTab)bookTab=has?(counts.Working?'Working':'All'):'Agent';
+  tabs(document.getElementById('bookTabs'),groups.concat(['Agent']),bookTab,t=>{bookTab=t;render()},counts);
+  const body=document.getElementById('bookBody'),D_=m=>{const x=ms.find(y=>y.market===m);return x?dec(x):2};
+  if(bookTab!=='Agent'){
+    const rows=rec.orders.filter(o=>bookTab==='All'||bookGroup(o)===bookTab).slice().reverse();
+    body.innerHTML=(has?'':'<div class="note">T4\'s order book was not recorded for this run; the Agent tab has the agent\'s own orders.</div>')+
+     `<table><thead><tr><th>Time</th><th>Market</th><th>Buy/Sell</th><th>Volume</th><th>Filled</th><th>Type</th><th>Price</th><th title="Volume-weighted average of T4's fills">Avg Fill</th><th>Status</th><th>Detail</th><th title="Tag the runner gave the order: TJ-&lt;agent action&gt;">Tag</th><th>User</th></tr></thead><tbody>`+
+     (rows.map(o=>{const s=orderStatus(o),Dx=D_(o.market),pc=s.startsWith('Working')?'warnc':(s==='Rejected'?'down':(s==='Filled'?'up':'muted'));
+      return`<tr><td>${hm(o.submit_time||o.time)}</td><td>${esc(NAMES[o.market]||o.market||o.market_id)}</td><td class="${o.buy_sell===1?'up':'down'}">${o.buy_sell===1?'Buy':'Sell'}</td><td class="n">${o.volume??''}</td><td class="n">${o.fill_volume??''}</td>
+      <td>${esc(PTYPE[o.price_type]??o.price_type)}</td><td class="n">${fxe(o.limit??o.stop,Dx)}</td><td class="n">${fxe(o.avg_fill,Dx)}</td><td class="${pc}">${esc(s)}</td><td>${esc(o.detail||'')}</td><td>${esc(o.tag||'')}</td><td class="muted">${esc(o.user||'')}</td></tr>`}).join('')||`<tr><td colspan="12" class="muted">No ${bookTab==='All'?'':bookTab.toLowerCase()+' '}orders</td></tr>`)+'</tbody></table>'}
+  else{
+    const rows=ag.slice().sort((a,b)=>b.t.localeCompare(a.t));
+    body.innerHTML=`<table><thead><tr><th>Time</th><th>Market</th><th>Buy/Sell</th><th>Volume</th><th>Agent Action</th><th title="Close of the bar the agent decided on">Bar Close</th><th>Routing</th><th title="T4's order for it: status">T4 Order</th><th title="T4's average fill price">Fill</th><th title="Fill against the bar close, in ticks; positive = worse for the agent">Slip (ticks)</th></tr></thead><tbody>`+
+    (rows.map(o=>{if(o.ev)return`<tr><td>${hm(o.t)}</td><td>${esc(NAMES[o.m]||o.m)}</td><td colspan="8" class="down">${esc(o.act)}</td></tr>`;
+      const x=ms.find(y=>y.market===o.m)||{},r=o.t4,fill=r&&r.avg_fill,slip=fill!=null&&o.px!=null&&x.tick?(o.side==='Buy'?fill-o.px:o.px-fill)/x.tick:null;
+      const t4s=r?orderStatus(r):(o.routed&&(rec.journal||rec.orders.length)?'not seen':'');
+      return`<tr><td>${hm(o.t)}</td><td>${esc(NAMES[o.m]||o.m)}</td><td class="${o.side==='Buy'?'up':'down'}">${o.side}</td><td class="n">${o.vol}</td><td>${esc(o.act)}</td><td class="n">${fx(o.px,o.D)}</td><td>${esc(o.st)}</td>
+      <td class="${t4s==='Filled'?'up':(t4s==='not seen'||t4s==='Rejected'?'down':'')}">${esc(t4s)}</td><td class="n">${fxe(fill,o.D)}</td><td class="n ${slip>0?'down':(slip<0?'up':'')}">${slip==null?'':slip.toFixed(1)}</td></tr>`}).join('')||'<tr><td colspan="10" class="muted">No orders yet</td></tr>')+'</tbody></table>'}}
+function history(d,m,Dm){
+  const hb=document.getElementById('hisBody'),sub=document.getElementById('hisTabs'),ht=document.createElement('span');ht.style.marginLeft='auto';sub.appendChild(ht);
+  tabs(ht,['Actions','Trades','Fills','T&S','Log'],hisTab,t=>{hisTab=t;render()});
+  const rec=d.t4rec||{fills:[],orders:[]},tm=t4m(d,m)||{};
+  if(hisTab==='Actions')hb.innerHTML='<table><thead><tr><th>Time</th><th>Action</th><th>Side</th><th>Price</th><th>Pos</th></tr></thead><tbody>'+
+    m.actions.slice().reverse().map(a=>`<tr><td>${hm(a.time)}</td><td>${esc((a.action||{}).action||'')}${(a.action||{}).reason?' '+esc(a.action.reason):''}</td><td class="${(a.action||{}).side==='LONG'?'up':((a.action||{}).side==='SHORT'?'down':'')}">${esc((a.action||{}).side||'')}</td><td class="n">${fx(a.bar_close??a.approx_price,Dm)}</td><td class="n">${a.net_pos_state??''}</td></tr>`).join('')+'</tbody></table>';
+  else if(hisTab==='Trades')hb.innerHTML='<table><thead><tr><th>Exit</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Reason</th><th>P&amp;L</th></tr></thead><tbody>'+
+    m.trades.slice().reverse().map(t=>`<tr><td>${(t.exit_time||'').slice(5,16)}</td><td>${t.side}</td><td class="n">${t.contracts}</td><td class="n">${fx(t.entry,Dm)}</td><td class="n">${fx(t.exit,Dm)}</td><td>${esc(t.reason||'')}</td><td class="n ${cls(t.pnl)}">${fmt$(t.pnl)}</td></tr>`).join('')+'</tbody></table>';
+  else if(hisTab==='Fills'){const ord={};for(const o of rec.orders)ord[o.uid]=o;
+    const fl=rec.fills.filter(f=>f.market===m.market).slice().reverse();
+    hb.innerHTML=(rec.journal?'':'<div class="note">T4\'s fills were not recorded for this run.</div>')+'<table><thead><tr><th>Time</th><th>Buy/Sell</th><th>Qty</th><th>Price</th><th>Tag</th><th>Trade ID</th></tr></thead><tbody>'+
+    (fl.map(f=>{const o=ord[f.order_id]||{};return`<tr><td>${hms(f.time)}</td><td class="${o.buy_sell===1?'up':(o.buy_sell===2?'down':'')}">${o.buy_sell===1?'Buy':(o.buy_sell===2?'Sell':'')}</td><td class="n">${f.volume??''}</td><td class="n">${fx(f.price,Dm)}</td><td>${esc(o.tag||'')}</td><td class="muted">${esc(f.trade_id||'')}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No fills</td></tr>')+'</tbody></table>'}
+  else if(hisTab==='T&S'){const tp=(tm.tape||[]).slice().reverse();
+    hb.innerHTML=(d.t4?'':'<div class="note">Time &amp; sales was not recorded for this run.</div>')+'<table><thead><tr><th>Time</th><th>Price</th><th>Volume</th><th title="Who crossed the spread (T4\'s aggressor side: Bid = buyer, Offer = seller)">Aggressor</th></tr></thead><tbody>'+
+    (tp.map(r=>`<tr><td>${hms(r[0])}</td><td class="n ${r[3]===1?'up':(r[3]===2?'down':'')}">${fx(r[1],Dm)}</td><td class="n">${r[2]}</td><td class="${r[3]===1?'up':(r[3]===2?'down':'')}">${r[3]===1?'Buyer (lifted offer)':(r[3]===2?'Seller (hit bid)':'')}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No trades yet</td></tr>')+'</tbody></table>'}
+  else{hb.innerHTML='<pre>'+m.log_tail.map(l=>/\[err\]/.test(l)?`<span class="err">${esc(l)}</span>`:esc(l)).join('\n')+'</pre>';hb.scrollTop=hb.scrollHeight}}
+function ladder(d,m,Dm){
+  // A depth ladder like T4's: tick rows around the last price with T4's bid/ask volumes and your working orders.
+  // When the agent's entry/stop/target are too far away to fit, rows skip ticks ("rows every N ticks"); marked
+  // prices (last, best bid/ask, entry, stop, target, working orders) are always their own rows at exact prices.
+  const tb=document.querySelector('#ladBody tbody'),body=document.getElementById('ladBody'),px=lastPx(d,m);
+  if(px==null){tb.innerHTML='<tr><td colspan="6" class="muted">No price yet</td></tr>';document.getElementById('ladStep').textContent='';return}
+  const tick=m.tick||0.25,o=m.open,tm=t4m(d,m)||{},dp=tm.depth||{},rows=Math.max(11,Math.floor((body.clientHeight-20)/18)-1);
+  const key=p=>Math.round(p/tick),bid={},ask={},wb={},ws={};
+  for(const r of dp.bids||[])bid[key(r[0])]=r[1];for(const r of dp.offers||[])ask[key(r[0])]=r[1];
+  const rec=d.t4rec||{orders:[]};for(const w of rec.orders){if(w.market!==m.market||w.status!==1)continue;const p=w.limit??w.stop;if(p==null)continue;const k=key(p),v=(w.volume||0)-(w.fill_volume||0);if(w.buy_sell===1)wb[k]=(wb[k]||0)+v;else ws[k]=(ws[k]||0)+v}
+  const marks=new Map(),mark=(p,c,tag)=>{if(p==null)return;const k=key(p),e=marks.get(k)||{k,cs:[],tags:[]};e.cs.push(c);if(tag)e.tags.push(tag);marks.set(k,e)};
+  mark(px,'last','LAST');if(o){mark(o.entry,'entry','ENTRY');if(!o.stop_removed)mark(o.stop,'stop','STOP');mark(o.target,'target','TARGET')}
+  const bb=(dp.bids||[])[0],ba=(dp.offers||[])[0];if(bb)mark(bb[0],'bbo','');if(ba)mark(ba[0],'bbo','');
+  for(const k of Object.keys(wb).concat(Object.keys(ws)))mark(+k*tick,'work','WORKING');
+  const L=key(px),depthView=(ladView||((dp.bids||[]).length?'Depth':'Overview'))==='Depth';
+  const pri=['stop','target','entry','last','bbo','work'],tagOf=e=>{let tag=e?e.tags.join(' · '):'';if(e&&e.cs.includes('entry'))tag=(m.pos>0?'LONG '+m.pos:'SHORT '+(-m.pos))+' · '+tag;return tag};
+  const rowHtml=k=>{const e=marks.get(k),c=e?pri.find(p=>e.cs.includes(p))||'':'';
+    return`<tr class="${c}${e&&e.cs.includes('bbo')?' bbo':''}"><td class="wb${wb[k]?' has':''}">${wb[k]||''}</td><td class="bid">${bid[k]||''}</td><td class="px">${(k*tick).toFixed(Dm)}</td><td class="ask">${ask[k]||''}</td><td class="wsl${ws[k]?' has':''}">${ws[k]||''}</td><td class="tag">${esc(tagOf(e))}</td></tr>`};
+  let html='',step=1;
+  if(depthView){ // every tick; marks beyond the window are pinned at the top or bottom with their distance
+    const half=Math.floor((rows-2)/2),hiK=L+half,loK=L-half,above=[],below=[];
+    for(const [k,e] of marks){if(k>hiK)above.push([k,e]);else if(k<loK)below.push([k,e])}
+    const pin=(k,e,dir)=>`<tr class="${pri.find(p=>e.cs.includes(p))||''}"><td colspan="2" class="tag" style="text-align:right">${dir} ${k-L>0?'+':''}${k-L} ticks</td><td class="px">${(k*tick).toFixed(Dm)}</td><td colspan="3" class="tag">${esc(tagOf(e))}</td></tr>`;
+    html=above.sort((a,b)=>b[0]-a[0]).map(([k,e])=>pin(k,e,'↑')).join('');
+    for(let k=hiK;k>=loK;k--)html+=rowHtml(k);
+    html+=below.sort((a,b)=>b[0]-a[0]).map(([k,e])=>pin(k,e,'↓')).join('')}
+  else{ // rows skip ticks so every mark fits; marks are their own rows at exact prices
+    const far=Math.max(...[...marks.keys()].map(k=>Math.abs(k-L)));
+    const half=Math.floor((rows-marks.size)/2);step=Math.max(1,Math.ceil(far/Math.max(1,half)));
+    const ks=new Set(marks.keys());for(let i=-half;i<=half;i++){const k=L+i*step;if(![...marks.keys()].some(x=>Math.abs(x-k)<step/2))ks.add(k)}
+    html=[...ks].sort((a,b)=>b-a).map(rowHtml).join('')}
+  tb.innerHTML=html;
+  const dage=dp.time?(d.now-dp.time/1000):null;
+  document.getElementById('ladStep').textContent=(step>1?`rows every ${step} ticks · `:'')+(dp.bids?`depth ${dage!=null?ago(dage)+' old':''}`:(d.t4?'no depth from T4 yet':'depth not recorded for this run'))}
+function draw(cv,d,m,Dm){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#000';g.fillRect(0,0,W,H);
+  const all=m.bars,bars=all.slice(-Math.max(40,Math.floor((W-70)/7)));
+  if(!bars.length){g.fillStyle='#9a9a9a';g.fillText('Waiting for the first 5-minute bar…',12,20);return}
+  const o=m.open,rec=d.t4rec||{orders:[],fills:[]},t0=bars[0].t;
+  const fills=rec.fills.filter(f=>f.market===m.market&&f.price!=null&&(f.time||0)>=t0);
+  const work=rec.orders.filter(w=>w.market===m.market&&w.status===1&&(w.limit??w.stop)!=null);
+  let lo=Math.min(...bars.map(b=>b.l)),hi=Math.max(...bars.map(b=>b.h));
+  const px=lastPx(d,m);for(const v of [o&&o.entry,o&&!o.stop_removed&&o.stop,o&&o.target,px,...fills.map(f=>f.price),...work.map(w=>w.limit??w.stop)])if(v!=null&&v!==false){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  const pad=(hi-lo)*0.08||1;lo-=pad*2;hi+=pad*2;const L=6,R=70,T=8,B=18,cw=(W-L-R)/(bars.length+1);
+  const y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  g.font='10px Segoe UI';g.strokeStyle='#262626';g.lineWidth=1;
+  for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5;g.beginPath();g.moveTo(L,y(v));g.lineTo(W-R,y(v));g.stroke();g.fillStyle='#bdbdbd';g.fillText(v.toFixed(Dm),W-R+6,y(v)+3)}
+  // 20-bar average and Bollinger bands, as on the T4 chart
+  const off=all.length-bars.length,ma=[],up=[],dn=[];
+  for(let i=0;i<bars.length;i++){const j=off+i;if(j<19){ma.push(null);up.push(null);dn.push(null);continue}
+    const w=all.slice(j-19,j+1).map(b=>b.c),mu=w.reduce((a,b)=>a+b,0)/20,sd=Math.sqrt(w.reduce((a,b)=>a+(b-mu)**2,0)/20);ma.push(mu);up.push(mu+2*sd);dn.push(mu-2*sd)}
+  const path=(arr,c)=>{g.strokeStyle=c;g.beginPath();let st=false;arr.forEach((v,i)=>{if(v==null)return;const x=L+i*cw+cw/2;st?g.lineTo(x,y(v)):g.moveTo(x,y(v));st=true});g.stroke()};
+  path(up,'#1f9a3a');path(dn,'#1f9a3a');path(ma,'#2f5fff');
+  const idx={};bars.forEach((b,i)=>{idx[b.t]=i;const x=L+i*cw+cw/2,upb=b.c>=b.o;g.strokeStyle=g.fillStyle=upb?'#2ecc71':'#ff3b3b';
+    g.beginPath();g.moveTo(x,y(b.h));g.lineTo(x,y(b.l));g.stroke();const bw=Math.max(1,cw*0.6);
+    g.fillRect(x-bw/2,Math.min(y(b.o),y(b.c)),bw,Math.max(1,Math.abs(y(b.o)-y(b.c))));
+    if(i%Math.max(1,Math.round(60/cw))===0){g.fillStyle='#bdbdbd';g.fillText(new Date(b.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),x-14,H-4)}});
+  const lastT=bars[bars.length-1].t,slot=t=>{const tb=t-(t%300000);if(idx[tb]!=null)return idx[tb];return tb>lastT?bars.length:null}; // bar in progress: the empty slot at the right
+  const line=(v,c,lab,dash)=>{if(v==null)return;g.strokeStyle=c;g.setLineDash(dash||[5,3]);g.beginPath();g.moveTo(L,y(v));g.lineTo(W-R,y(v));g.stroke();g.setLineDash([]);
+    g.fillStyle=c;g.fillRect(W-R+2,y(v)-7,R-4,14);g.fillStyle='#000';g.fillText(lab+' '+v.toFixed(Dm),W-R+5,y(v)+3)};
+  if(o){line(o.entry,'#f5c542','E');if(!o.stop_removed)line(o.stop,'#ff4d4d','S');line(o.target,'#2ecc71','T')}
+  for(const w of work)line(w.limit??w.stop,'#4dd0e1',(w.buy_sell===1?'B':'S')+'W',[2,3]);
+  g.fillStyle='#c9c9c9';g.fillRect(W-R+2,y(px)-7,R-4,14);g.fillStyle='#000';g.fillText(px.toFixed(Dm),W-R+5,y(px)+3);
+  // The agent's actions: ▲ long entry under the bar, ▼ short entry over it, ● exit at its price, ◆ (orange) a stop
+  // dragged or removed, a red line where order routing halted. T4's fills: ■ at the fill price (blue buy, red sell).
+  g.font='bold 10px Segoe UI';
+  for(const a of m.actions){const t=Date.parse(a.time),tb=t-(t%300000);let i=idx[t];if(i==null)i=idx[tb];if(i==null)continue;
+    const x=L+i*cw+cw/2,b=bars[i],act=a.action||{},nm=act.action||'',side=act.side||'';
+    const name=nm.replace('_ENTRY','').replace(/_/g,' ');g.lineWidth=1.5;g.strokeStyle='#000';
+    if(nm==='ROUTING_HALTED'){g.strokeStyle='#ff4d4d';g.setLineDash([2,2]);g.beginPath();g.moveTo(x,T);g.lineTo(x,H-B);g.stroke();g.setLineDash([]);
+      g.fillStyle='#ff4d4d';g.fillText('ROUTING HALTED',x+4,T+10)}
+    else if(side==='LONG'){const yy=y(b.l)+4;g.fillStyle='#3ddc97';g.beginPath();g.moveTo(x,yy);g.lineTo(x-7,yy+11);g.lineTo(x+7,yy+11);g.closePath();g.stroke();g.fill();g.fillText(name,x-g.measureText(name).width/2,yy+22)}
+    else if(side==='SHORT'){const yy=y(b.h)-4;g.fillStyle='#ff6b6b';g.beginPath();g.moveTo(x,yy);g.lineTo(x-7,yy-11);g.lineTo(x+7,yy-11);g.closePath();g.stroke();g.fill();g.fillText(name,x-g.measureText(name).width/2,yy-15)}
+    else if(nm==='EXIT'&&a.bar_close!=null){const yy=y(a.bar_close);g.fillStyle='#fff';g.beginPath();g.arc(x,yy,5,0,7);g.stroke();g.fill();g.fillText(name+(act.reason?' '+act.reason:''),x+8,yy+3)}
+    else if((nm==='REMOVE_STOP'||nm==='DRAG_STOP')&&a.bar_close!=null){const yy=y(a.bar_close);g.fillStyle='#ffa94d';g.beginPath();g.moveTo(x,yy-5);g.lineTo(x+5,yy);g.lineTo(x,yy+5);g.lineTo(x-5,yy);g.closePath();g.stroke();g.fill();g.fillText(name,x+8,yy+3)}
+    g.lineWidth=1}
+  const ord={};for(const r of rec.orders)ord[r.uid]=r;
+  for(const f of fills){const i=slot(f.time);if(i==null)continue;const x=L+i*cw+cw/2,yy=y(f.price),buy=(ord[f.order_id]||{}).buy_sell===1;
+    g.fillStyle=buy?'#4da3ff':'#ff4d4d';g.strokeStyle='#fff';g.lineWidth=1;g.fillRect(x-4,yy-4,8,8);g.strokeRect(x-4,yy-4,8,8);
+    // label to the left: the agent's own labels sit to the right of (or under/over) the same bar
+    const lab=(buy?'B ':'S ')+f.price.toFixed(Dm);g.font='10px Segoe UI';const lw=g.measureText(lab).width;
+    g.fillStyle='rgba(0,0,0,0.7)';g.fillRect(x-8-lw-2,yy-6,lw+4,12);g.fillStyle='#fff';g.fillText(lab,x-8-lw,yy+3)}
+}
+async function tick(){try{const r=await fetch('/api/state',{cache:'no-store'});D=await r.json();render()}
+  catch(e){document.getElementById('msg').textContent='Dashboard server not reachable: '+e}}
+tick();setInterval(tick,2000);window.addEventListener('resize',render);
+</script></body></html>

@@ -54,6 +54,7 @@ $argList = @(
     '--bars-out', "results/live_bars_v13_t4_$f.jsonl", '--meta-out', "results/live_meta_v13_t4_$f.jsonl",
     '--orders-out', "results/live_orders_v13_t4_$f.jsonl", '--state-file', "results/live_state_v13_t4_$f.pkl",
     '--log-out', "results/t4_live_v13_$f.log",
+    '--t4-journal-out', "results/t4_journal_v13_$runStamp.jsonl", '--t4-live-out', "results/t4_live_snapshot_v13_$runStamp.json",
     '--contracts-fixed', '1', '--size2-prob', '0.5', '--slippage-ticks-per-side', '0',
     '--entry-lookback', '4', '--drag-prob', '0.1', '--remove-prob', '0.95', '--revenge-prob', '0.9',
     '--cut-winner-prob', '0', '--cut-winner-min', '1.0', '--cut-winner-max', '2.5',

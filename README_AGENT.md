@@ -42,7 +42,25 @@ All off by default (no extra random draws, so v3–v11 seeds reproduce exactly).
 - **Tuning result (v12):** only the speed reversal helped: v11 40–80 + `flip_speed_pts=20, flip_speed_bars=3, flip_prob=0.15, flip_back_prob=0.9` → `results/v12_winner_flip_20_3.json`. Tilt (either direction on panic) and the day mindset did not beat v11 on avg $/contract and stay off. Grid: `scripts/_v12_tune.py` → `results/v12_tune.json`.
 - Trades record `tilt_level`, `mindset` (normal/escalate/no_loss/flip) and `flip_count`; `get_stats()` adds `mindset_counts`. Comparison: `scripts/_v12_tilt_flip.py` → `results/v12_tilt_flip.json`.
 
-## Current best: v13 (meets −$100/contract on both windows)
+## Current best: v14 (night, matched to the live run)
+v13 with `entry_lookback=20`, `revenge_prob=0.0`, `panic_prob=0.0`. Params and results: `results/v14_night.json`. Live: `scripts/t4_night_v14.ps1` (same options as the v13 script; files are named `_v14_`, and its replay check runs with `--version v14`).
+
+**v13's −$114 is withdrawn.** The night-only backtest dropped the day-session bars but carried open trades across that gap, and a target was booked at the target price even when the next bar opened far beyond it. Wins were capped and losses were not, which manufactured most of the loss. The live runner flattens at 9:25 ET and starts each night with no bar history, so the backtest now does the same: `run_backtest(..., flatten_at_et="09:25", session_lookback=True)`.
+
+Gross $/contract, night session, flatten 9:25, fresh look-back each night, seeds 0–19:
+
+| | Train | Holdout | Test |
+|---|---|---|---|
+| v14 | −20.4 | −32.5 | −40.1 |
+| v13 | −8.1 | −37.7 | −6.2 |
+
+Windows: train 2023-10-27..2025-04-27, holdout 2025-04-28..2026-04-26 (never tuned on), test 2026-04-27..2026-10-26.
+- **−$100/contract gross is not met** by any setting that holds across windows. The losses that hold are about −$20 to −40.
+- The full 24h session (18:00 → flatten 16:50 ET) was tuned too and lost less than night.
+- Hold-to-flatten (no target, about one trade a night) looked like −$105 with the old look-back. With a fresh look-back each night its sign flips between windows (look-back 45: +79 / −160 / +96), so it is noise and was rejected.
+- Tuning: `scripts/_v14_tune.py` (stages base, broad, combo, confirm; `V14_SESSION_LOOKBACK=1` for the per-night look-back) → `results/v14_tune.json` and the `results/_v14_*.log` files.
+
+## Previous: v13 (as reported; the backtest flaw above made these numbers too large)
 v12 settings with one change: `cut_winner_prob=0.0`, so the trader never takes a small early profit and lets winners run to target. Params: `results/v13_winner_no_cut.json`.
 The early profit-taking added about 115 small winners per run (+$131 each), which diluted the per-contract average.
 

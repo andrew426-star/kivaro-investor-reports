@@ -1,0 +1,9 @@
+frames 0
+backtests 245
+test PF median 0.658 pooled 0.647 range 0.508 0.808 median seed 22 -55538.19511799158
+holdout PF median 0.562 pooled 0.556 range 0.441 0.716 median seed 37 -151635.4057156222
+train PF median 0.607 pooled 0.619 range 0.532 0.771 median seed 7 -152360.59722538214
+test audit {'trades': 25263, 'losers': 2140, 'losers_target_touched': 719, 'losers_target_touched_rth_only': 636, 'losers_target_touched_rth_pnl': np.float64(-2294796.9945243048), 'losers_target_touched_rth_n': 636, 'held_through_rth': 4666, 'target_exits': 23123, 'target_touch_only': 1856, 'target_both_in_bar': 0, 'target_stop_first': 0, 'target_stop_first_pnl_swing': 0.0, 'target_close_loser': 1316, 'target_close_flat': 240, 'target_pnl': np.float64(5302888.885434048), 'target_pnl_at_close': np.float64(7552162.5)}
+holdout audit {'trades': 45432, 'losers': 4330, 'losers_target_touched': 1288, 'losers_target_touched_rth_only': 1109, 'losers_target_touched_rth_pnl': np.float64(-4470977.657984179), 'losers_target_touched_rth_n': 1109, 'held_through_rth': 8553, 'target_exits': 41102, 'target_touch_only': 3331, 'target_both_in_bar': 6, 'target_stop_first': 0, 'target_stop_first_pnl_swing': 0.0, 'target_close_loser': 2294, 'target_close_flat': 197, 'target_pnl': np.float64(9458795.77341362), 'target_pnl_at_close': np.float64(14890575.0)}
+train audit {'trades': 56820, 'losers': 5063, 'losers_target_touched': 1533, 'losers_target_touched_rth_only': 1328, 'losers_target_touched_rth_pnl': np.float64(-5354018.336000431), 'losers_target_touched_rth_n': 1328, 'held_through_rth': 11031, 'target_exits': 51757, 'target_touch_only': 5035, 'target_both_in_bar': 36, 'target_stop_first': 0, 'target_stop_first_pnl_swing': 0.0, 'target_close_loser': 3761, 'target_close_flat': 94, 'target_pnl': np.float64(11840354.104014432), 'target_pnl_at_close': np.float64(17870675.0)}
+done 257

@@ -367,6 +367,12 @@ def parse_args():
     p.add_argument("--meta-out", default=None,
                    help="Append one JSON line per process start: run_id, seed, agent params (needed by the replay check)")
     p.add_argument("--orders-out", default=None, help="Append T4 order updates seen this run (JSONL) at exit")
+    p.add_argument("--t4-journal-out", default=None,
+                   help="Append T4's order updates, fills, rejects and connection events as they arrive (JSONL), "
+                        "for the dashboard's order book, fills and alerts. Account-wide: no {m}.")
+    p.add_argument("--t4-live-out", default=None,
+                   help="Rewrite a JSON snapshot of what T4 shows (account, risk, positions, depth, quotes, time & "
+                        "sales) every second, for the dashboard. Account-wide: no {m}.")
     return p.parse_args()
 
 
@@ -480,6 +486,14 @@ async def main():
                                                 monthly_offset=m.get("monthly_offset", 1)) for m in mkts])
     client = T4Client(config)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    if args.t4_journal_out:
+        journal = Path(args.t4_journal_out)
+        journal.parent.mkdir(parents=True, exist_ok=True)
+
+        def _journal(rec: dict):
+            with journal.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"run_id": run_id, **rec}, default=str) + "\n")
+        client.on_event = _journal
     base = base_agent_kwargs(args)
 
     ctxs = []
@@ -576,6 +590,26 @@ async def main():
                               f"trades={len(ag.state.trades)} actions={len(br.actions)} t4_net={c['view'].net} "
                               f"routing={br.routing} orders={br.orders_sent}")
     status = asyncio.create_task(status_log())
+
+    async def live_snapshot(path: Path):
+        # Dashboard only. A failed write (the dashboard reading the file on Windows) is skipped; the next one replaces it.
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        while not client._stop.is_set():
+            try:
+                snap = client.snapshot()
+                snap["run_id"] = run_id
+                tmp.write_text(json.dumps(snap, default=str), encoding="utf-8")
+                for _ in range(5):          # the dashboard holds the file open for a moment while it reads it
+                    try:
+                        os.replace(tmp, path)
+                        break
+                    except PermissionError:
+                        await asyncio.sleep(0.02)
+            except Exception:
+                pass
+            await asyncio.sleep(1)
+    snapper = asyncio.create_task(live_snapshot(Path(args.t4_live_out))) if args.t4_live_out else None
     try:
         await client.connect()
     finally:
@@ -583,6 +617,14 @@ async def main():
         if stopper:
             stopper.cancel()
         status.cancel()
+        if snapper:
+            snapper.cancel()
+            try:
+                snap = client.snapshot()
+                snap["run_id"] = run_id
+                Path(args.t4_live_out).write_text(json.dumps(snap, default=str), encoding="utf-8")
+            except Exception:
+                pass
         for c in ctxs:
             br, view = c["bridge"], c["view"]
             stats = br.agent.get_stats()

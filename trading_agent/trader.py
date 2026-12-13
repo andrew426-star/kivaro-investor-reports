@@ -111,6 +111,8 @@ class BeginnerTrader:
                  flip_prob: float = 0.0,
                  flip_back_prob: float = 0.0,
                  max_flips_per_day: int = 6,
+                 # --- Entry direction: 'breakout' buys new highs / sells new lows; 'fade' does the opposite ---
+                 entry_mode: str = 'breakout',
                  # --- Market: defaults are ES; other markets pass their own $/point and tick ---
                  point_value: float = ES_POINT_VALUE,
                  tick_size: float = ES_TICK_SIZE):
@@ -162,6 +164,9 @@ class BeginnerTrader:
         self.flip_prob = flip_prob
         self.flip_back_prob = flip_back_prob
         self.max_flips_per_day = max_flips_per_day
+        if entry_mode not in ('breakout', 'fade'):
+            raise ValueError(f"entry_mode must be 'breakout' or 'fade', not {entry_mode!r}")
+        self.entry_mode = entry_mode
         # Every new behaviour below is gated on these flags so that, at defaults, no extra
         # random numbers are drawn and older seeded results (v3-v11) reproduce exactly.
         self._tilt_on = tilt_decay > 0
@@ -271,10 +276,11 @@ class BeginnerTrader:
         current_price = bar['close']
         recent_high = lookback['high'].rolling(self.entry_lookback).max().iloc[-1]
         recent_low = lookback['low'].rolling(self.entry_lookback).min().iloc[-1]
+        fade = self.entry_mode == 'fade'
         if current_price > recent_high:
-            return 'LONG'
+            return 'SHORT' if fade else 'LONG'
         if current_price < recent_low:
-            return 'SHORT'
+            return 'LONG' if fade else 'SHORT'
         return None
 
     def should_enter(self, bar: pd.Series, lookback: pd.DataFrame,

@@ -1,0 +1,79 @@
+{
+ "version": "v14",
+ "session": "night: 18:00 ET -> flatten after the bar closing 09:25 ET (run stops 09:30)",
+ "params": {
+  "contracts_fixed": 1,
+  "size2_prob": 0.5,
+  "slippage_ticks_per_side": 0.0,
+  "cut_winner_min": 1.0,
+  "remove_before_drag": false,
+  "entry_lookback": 20,
+  "drag_prob": 0.1,
+  "remove_prob": 0.95,
+  "revenge_prob": 0.0,
+  "cut_winner_prob": 0.0,
+  "cut_winner_max": 2.5,
+  "panic_prob": 0.0,
+  "panic_pain_min": 0.8,
+  "stop_min": 40,
+  "stop_max": 80,
+  "target_min": 3,
+  "target_max": 6,
+  "drag_min": 40,
+  "drag_max": 80,
+  "remove_mae_min": 0.0,
+  "flip_speed_pts": 20,
+  "flip_speed_bars": 3,
+  "flip_prob": 0.15,
+  "flip_back_prob": 0.9,
+  "max_flips_per_day": 6
+ },
+ "change_vs_v13": {
+  "entry_lookback": [
+   4,
+   20
+  ],
+  "revenge_prob": [
+   0.9,
+   0.0
+  ],
+  "panic_prob": [
+   0.2,
+   0.0
+  ]
+ },
+ "backtest": "run_backtest(flatten_at_et=\"09:25\", session_lookback=True) on night bars; gross, 1 contract; seeds 0-19",
+ "gross_per_contract_live_matched": {
+  "train": {
+   "v14": -20.4,
+   "v13": -8.1
+  },
+  "holdout": {
+   "v14": -32.5,
+   "v13": -37.7
+  },
+  "test": {
+   "v14": -40.1,
+   "v13": -6.2
+  }
+ },
+ "windows": {
+  "train": "2023-10-27..2025-04-27",
+  "holdout": "2025-04-28..2026-04-26",
+  "test": "2026-04-27..2026-10-26"
+ },
+ "notes": [
+  "v13 reported -114/contract on test from a night-only backtest that carried trades across the unseen day session and booked capped targets across gaps; matched to the live 09:25 flatten it is about -6 to -38.",
+  "Full 24h session (flatten 16:50) was tuned too and lost less than night.",
+  "Hold-to-flatten variants (no target) looked like -105 with the old look-back but flip sign across windows with a per-session look-back: noise, rejected.",
+  "-100/contract gross was not reached by any setting that holds across windows."
+ ],
+ "logs": [
+  "results/_v14_base.log",
+  "results/_v14_broad.log",
+  "results/_v14_combo.log",
+  "results/_v14_confirm.log",
+  "results/_v14_push.log",
+  "results/_v14_session.log"
+ ]
+}

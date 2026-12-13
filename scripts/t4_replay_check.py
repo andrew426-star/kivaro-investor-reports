@@ -7,7 +7,8 @@ the resulting actions with the live action log, bar by bar. Any difference means
 Usage:
   python scripts/t4_replay_check.py --tag 2026-12-11_orders
   python scripts/t4_replay_check.py --bars B.jsonl --actions A.jsonl --meta M.jsonl [--out report.json]
---tag reads results/live_{bars,actions,meta}_v13_t4_<tag>.jsonl and writes results/replay_check_v13_<tag>.json.
+--tag reads results/live_{bars,actions,meta}_<version>_t4_<tag>.jsonl and writes results/replay_check_<version>_<tag>.json
+(--version defaults to v13).
 Exit code 0 = all decisions match, 1 = mismatch, 2 = missing/invalid input.
 """
 from __future__ import annotations
@@ -153,11 +154,12 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--tag")
     p.add_argument("--bars"); p.add_argument("--actions"); p.add_argument("--meta"); p.add_argument("--out")
+    p.add_argument("--version", default="v13", help="agent version in the --tag file names (v13, v14)")
     a = p.parse_args()
     if a.tag:
         r = ROOT / "results"
-        bars, actions, meta = (r / f"live_{k}_v13_t4_{a.tag}.jsonl" for k in ("bars", "actions", "meta"))
-        out = Path(a.out) if a.out else r / f"replay_check_v13_{a.tag}.json"
+        bars, actions, meta = (r / f"live_{k}_{a.version}_t4_{a.tag}.jsonl" for k in ("bars", "actions", "meta"))
+        out = Path(a.out) if a.out else r / f"replay_check_{a.version}_{a.tag}.json"
     elif a.bars and a.actions and a.meta:
         bars, actions, meta = Path(a.bars), Path(a.actions), Path(a.meta)
         out = Path(a.out) if a.out else None

@@ -1,0 +1,43 @@
+=== broad full (avg of train/test means, seeds 1000-1011)
+maxtr4                                   both   -33.8 | train    -9.5 pf 0.97 | test   -58.0 pf 0.78 win 89.3% tr   511
+pan0                                     both   -32.8 | train   -18.3 pf 0.88 | test   -47.3 pf 0.78 win 86.9% tr  1042
+look2                                    both   -30.7 | train   -31.7 pf 0.87 | test   -29.7 pf 0.84 win 86.6% tr  1171
+maxtr10                                  both   -26.7 | train   -18.9 pf 0.91 | test   -34.4 pf 0.84 win 87.7% tr   942
+rev100                                   both   -24.7 | train   -15.4 pf 0.92 | test   -33.9 pf 0.85 win 86.9% tr  1158
+flip50                                   both   -23.8 | train   -17.7 pf 0.91 | test   -29.9 pf 0.85 win 86.1% tr  1241
+tgt6_12                                  both   -22.7 | train   -20.8 pf 0.96 | test   -24.6 pf 0.90 win 78.1% tr   719
+panmin95                                 both   -22.7 | train    -9.6 pf 0.94 | test   -35.7 pf 0.85 win 86.8% tr  1107
+pan50                                    both   -22.3 | train   -16.3 pf 0.92 | test   -28.3 pf 0.90 win 86.7% tr  1164
+stop10_20                                both   -21.7 | train   -13.4 pf 0.92 | test   -29.9 pf 0.86 win 86.3% tr  1182
+noflip                                   both   -20.5 | train    -9.3 pf 0.95 | test   -31.7 pf 0.88 win 87.3% tr  1089
+stop80_160                               both   -20.5 | train   -11.1 pf 0.93 | test   -29.8 pf 0.87 win 86.9% tr  1157
+rem100                                   both   -20.0 | train   -14.0 pf 0.93 | test   -26.0 pf 0.86 win 87.1% tr  1151
+flip10_2                                 both   -19.9 | train   -18.0 pf 0.90 | test   -21.8 pf 0.89 win 84.5% tr  1365
+cut20                                    both   -19.8 | train   -11.3 pf 0.93 | test   -28.3 pf 0.85 win 88.0% tr  1259
+panmin50                                 both   -19.6 | train   -19.1 pf 0.91 | test   -20.0 pf 0.90 win 86.1% tr  1327
+v13                                      both   -17.9 | train    -7.9 pf 0.96 | test   -27.9 pf 0.88 win 86.8% tr  1155
+rem0                                     both   -17.7 | train   -19.0 pf 0.92 | test   -16.5 pf 0.92 win 86.4% tr  1300
+stop20_40                                both   -16.0 | train    -5.4 pf 0.97 | test   -26.6 pf 0.86 win 86.7% tr  1166
+look8                                    both   -15.7 | train    -9.2 pf 0.95 | test   -22.2 pf 0.88 win 87.6% tr  1101
+=== broad night (avg of train/test means, seeds 1000-1011)
+look20                                   both   -33.2 | train   -25.7 pf 0.84 | test   -40.6 pf 0.81 win 80.7% tr   586
+rev0                                     both   -31.0 | train   -19.5 pf 0.89 | test   -42.5 pf 0.80 win 80.6% tr   627
+tgt2_4                                   both   -28.1 | train   -29.3 pf 0.79 | test   -26.9 pf 0.82 win 86.3% tr   911
+noflip                                   both   -24.0 | train   -22.7 pf 0.87 | test   -25.3 pf 0.88 win 81.9% tr   676
+look2                                    both   -20.7 | train   -15.0 pf 0.93 | test   -26.5 pf 0.88 win 81.0% tr   676
+maxtr4                                   both   -20.7 | train   -18.1 pf 0.88 | test   -23.2 pf 0.87 win 83.4% tr   460
+stop20_40                                both   -20.2 | train   -17.9 pf 0.92 | test   -22.5 pf 0.90 win 81.7% tr   691
+pan0                                     both   -18.4 | train   -14.3 pf 0.92 | test   -22.6 pf 0.86 win 82.4% tr   669
+panmin95                                 both   -18.2 | train   -12.7 pf 0.94 | test   -23.6 pf 0.88 win 82.0% tr   677
+stop10_20                                both   -17.7 | train   -16.8 pf 0.90 | test   -18.6 pf 0.95 win 81.6% tr   710
+cut20                                    both   -17.4 | train   -18.4 pf 0.88 | test   -16.3 pf 0.93 win 83.9% tr   772
+look8                                    both   -17.2 | train   -19.9 pf 0.88 | test   -14.5 pf 0.95 win 82.6% tr   660
+v13                                      both   -15.9 | train   -10.9 pf 0.94 | test   -20.8 pf 0.90 win 81.7% tr   685
+rem100                                   both   -15.0 | train   -12.1 pf 0.93 | test   -17.9 pf 0.90 win 81.8% tr   686
+drag50                                   both   -14.6 | train   -11.7 pf 0.94 | test   -17.6 pf 0.90 win 81.8% tr   687
+pan50                                    both   -14.1 | train    -7.6 pf 0.96 | test   -20.6 pf 0.95 win 82.1% tr   690
+maxtr10                                  both   -13.8 | train   -10.2 pf 0.93 | test   -17.3 pf 0.90 win 82.0% tr   667
+stop80_160                               both   -13.6 | train   -12.8 pf 0.91 | test   -14.4 pf 0.95 win 82.2% tr   694
+panmin50                                 both   -12.4 | train   -13.8 pf 0.93 | test   -11.0 pf 0.94 win 81.6% tr   750
+tgt1_2                                   both   -12.1 | train   -19.4 pf 0.77 | test    -4.8 pf 0.93 win 93.1% tr  1524
+broad done in 2127s

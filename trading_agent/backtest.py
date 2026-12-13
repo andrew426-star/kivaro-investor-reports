@@ -19,21 +19,39 @@ def resample_to_5min(df: pd.DataFrame) -> pd.DataFrame:
 def run_backtest(df_5min: pd.DataFrame, starting_capital: float = 50000,
                  seed: Optional[int] = None,
                  warmup_bars: int = 20,
-                 agent_kwargs: Optional[dict] = None) -> dict:
-    """Run a backtest of the BeginnerTrader on 5-min OHLCV data."""
+                 agent_kwargs: Optional[dict] = None,
+                 flatten_at_et: Optional[str] = None,
+                 session_lookback: bool = False) -> dict:
+    """Run a backtest of the BeginnerTrader on 5-min OHLCV data.
+
+    flatten_at_et: "HH:MM" New York time. After the bar that closes then (the last bar the live runner sees
+    before its stop), any open trade is closed at that bar's close as FORCED_EOD, as the live runner does at
+    its stop time. None (default) keeps the old behaviour: trades are carried across any gap in the bars.
+    session_lookback: with flatten_at_et, the agent's look-back holds only bars since the last flatten, as a live
+    run that starts fresh each session sees (no bars from the previous session)."""
     kwargs = agent_kwargs or {}
     agent = BeginnerTrader(starting_capital=starting_capital, seed=seed, **kwargs)
     equity_curve = []
     trade_log = []
     action_log = []
+    flat_bar = None
+    if flatten_at_et is not None:
+        close_et = (df_5min['timestamp'] + pd.Timedelta(minutes=5)).dt.tz_convert('America/New_York').dt.strftime('%H:%M')
+        flat_bar = (close_et == flatten_at_et).to_numpy()
 
+    session_start = 0
     for i in range(warmup_bars, len(df_5min)):
         bar = df_5min.iloc[i]
         current_time = bar['timestamp']
-        lookback = df_5min.iloc[max(0, i - 50):i]
+        lookback = df_5min.iloc[max(session_start if session_lookback else 0, i - 50):i]
         result = agent.on_bar(bar, lookback, current_time)
         if result is not None:
             action_log.append({'timestamp': current_time, **result})
+        if flat_bar is not None and flat_bar[i] and agent.state.position != 0:
+            agent.exit_trade({'exit': True, 'exit_price': bar['close'], 'exit_reason': 'FORCED_EOD'}, current_time)
+            action_log.append({'timestamp': current_time, 'action': 'EXIT', 'reason': 'FORCED_EOD'})
+        if flat_bar is not None and flat_bar[i]:
+            session_start = i + 1
 
         equity = agent.cash
         if agent.state.position != 0 and agent.state.current_trade is not None:

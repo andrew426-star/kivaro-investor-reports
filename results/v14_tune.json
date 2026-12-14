@@ -9843,11 +9843,11 @@
   ],
   "night": [
    {
-    "name": "look20_rev0_tgt3_flip1_pan0",
+    "name": "w20_pan0_tgt3_6_flip1",
     "params": {
      "contracts_fixed": 1,
      "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
+     "slippage_ticks_per_side": 1.0,
      "cut_winner_min": 1.0,
      "remove_before_drag": false,
      "entry_lookback": 20,
@@ -9871,2685 +9871,100 @@
      "flip_back_prob": 0.9,
      "max_flips_per_day": 6
     },
-    "mean": -54.90743026517561,
+    "mean": -62.88583954949697,
     "train": {
-     "name": "look20_rev0_tgt3_flip1_pan0",
-     "mean": -25.20897572304992,
-     "median": -27.325904957386882,
-     "worst": -4.800810058140417,
-     "std": 10.212958622855208,
-     "pf": 0.8599679954815671,
-     "win": 0.7750880675987083,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1303.6666666666667,
-     "exits": {
-      "FLIP": {
-       "n": 13.2,
-       "avg": -2474.4,
-       "contrib": -25.0
-      },
-      "FORCED_EOD": {
-       "n": 310.4,
-       "avg": -694.1,
-       "contrib": -165.3
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -3005.5,
-       "contrib": -2.3
-      },
-      "TARGET": {
-       "n": 979.1,
-       "avg": 223.0,
-       "contrib": 167.5
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt3_flip1_pan0",
-     "mean": -84.60588480730131,
-     "median": -84.5044300200664,
-     "worst": -47.46190281263638,
-     "std": 20.161037777712636,
-     "pf": 0.6729141167062783,
-     "win": 0.790455760303077,
-     "pass45": 12,
-     "pass66": 10,
-     "pass80": 8,
-     "pass100": 3,
-     "trades": 515.9166666666666,
-     "exits": {
-      "FLIP": {
-       "n": 4.0,
-       "avg": -2482.3,
-       "contrib": -19.2
-      },
-      "FORCED_EOD": {
-       "n": 108.8,
-       "avg": -1117.4,
-       "contrib": -235.7
-      },
-      "STOP": {
-       "n": 0.6,
-       "avg": -2586.3,
-       "contrib": -2.9
-      },
-      "TARGET": {
-       "n": 402.5,
-       "avg": 222.7,
-       "contrib": 173.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt3_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -54.62571820948218,
-    "train": {
-     "name": "look20_rev0_tgt3_flip0_pan2",
-     "mean": -22.706980685427478,
-     "median": -24.985111640788404,
-     "worst": -8.92765801297033,
-     "std": 8.411140554073874,
-     "pf": 0.8708664523523391,
-     "win": 0.7759991564556129,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1275.5833333333333,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 311.0,
-       "avg": -699.3,
-       "contrib": -170.5
-      },
-      "PANIC": {
-       "n": 4.5,
-       "avg": -4885.9,
-       "contrib": -17.2
-      },
-      "STOP": {
-       "n": 1.2,
-       "avg": -2916.2,
-       "contrib": -2.7
-      },
-      "TARGET": {
-       "n": 958.9,
-       "avg": 223.2,
-       "contrib": 167.8
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt3_flip0_pan2",
-     "mean": -86.54445573353688,
-     "median": -87.00288516541175,
-     "worst": -54.2780816355373,
-     "std": 18.01872465139221,
-     "pf": 0.6638897942032944,
-     "win": 0.7870916325901058,
-     "pass45": 12,
-     "pass66": 10,
-     "pass80": 8,
-     "pass100": 2,
-     "trades": 517.0,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 110.6,
-       "avg": -1031.0,
-       "contrib": -220.5
-      },
-      "PANIC": {
-       "n": 4.5,
-       "avg": -4285.4,
-       "contrib": -37.3
-      },
-      "STOP": {
-       "n": 0.3,
-       "avg": -2787.9,
-       "contrib": -1.8
-      },
-      "TARGET": {
-       "n": 401.6,
-       "avg": 223.4,
-       "contrib": 173.5
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt3_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -53.31627216517544,
-    "train": {
-     "name": "look20_rev0_tgt3_flip1_pan2",
-     "mean": -25.782664000037233,
-     "median": -26.10689721722832,
-     "worst": -6.42287653735874,
-     "std": 10.94090702409965,
-     "pf": 0.8669262755932816,
-     "win": 0.7732856427212921,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1306.1666666666667,
-     "exits": {
-      "FLIP": {
-       "n": 14.9,
-       "avg": -2292.2,
-       "contrib": -26.2
-      },
-      "FORCED_EOD": {
-       "n": 308.4,
-       "avg": -656.2,
-       "contrib": -155.0
-      },
-      "PANIC": {
-       "n": 2.8,
-       "avg": -4571.7,
-       "contrib": -9.9
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2750.6,
-       "contrib": -2.1
-      },
-      "TARGET": {
-       "n": 979.0,
-       "avg": 223.4,
-       "contrib": 167.4
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt3_flip1_pan2",
-     "mean": -80.84988033031365,
-     "median": -80.72842181860008,
-     "worst": -53.71364085343334,
-     "std": 12.164161635000672,
-     "pf": 0.6852140991894888,
-     "win": 0.7902830856079791,
-     "pass45": 12,
-     "pass66": 11,
-     "pass80": 7,
-     "pass100": 1,
-     "trades": 527.5833333333334,
-     "exits": {
-      "FLIP": {
-       "n": 4.4,
-       "avg": -2383.0,
-       "contrib": -19.9
-      },
-      "FORCED_EOD": {
-       "n": 107.1,
-       "avg": -974.4,
-       "contrib": -197.8
-      },
-      "PANIC": {
-       "n": 3.7,
-       "avg": -4361.9,
-       "contrib": -30.3
-      },
-      "STOP": {
-       "n": 1.1,
-       "avg": -2607.0,
-       "contrib": -5.4
-      },
-      "TARGET": {
-       "n": 411.3,
-       "avg": 221.6,
-       "contrib": 172.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt3_flip0_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -52.988516789267656,
-    "train": {
-     "name": "look20_rev0_tgt3_flip0_pan0",
-     "mean": -23.257079722927227,
-     "median": -23.665409085958572,
-     "worst": -10.99136240621862,
-     "std": 6.38763521781372,
-     "pf": 0.8779060170137214,
-     "win": 0.7759678466658982,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1268.9166666666667,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 314.2,
-       "avg": -761.9,
-       "contrib": -188.7
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2827.9,
-       "contrib": -1.9
-      },
-      "TARGET": {
-       "n": 953.8,
-       "avg": 222.6,
-       "contrib": 167.3
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt3_flip0_pan0",
-     "mean": -82.71995385560808,
-     "median": -82.33807117703063,
-     "worst": -54.215709995044534,
-     "std": 15.596552811708683,
-     "pf": 0.6773573906473306,
-     "win": 0.7895106747961432,
-     "pass45": 12,
-     "pass66": 10,
-     "pass80": 7,
-     "pass100": 2,
-     "trades": 513.1666666666666,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 111.7,
-       "avg": -1151.2,
-       "contrib": -250.5
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2808.0,
-       "contrib": -5.5
-      },
-      "TARGET": {
-       "n": 400.5,
-       "avg": 222.5,
-       "contrib": 173.7
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev9_tgt3_flip1_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -39.16775265490633,
-    "train": {
-     "name": "look20_rev9_tgt3_flip1_pan0",
-     "mean": -29.300417130459056,
-     "median": -29.922629785271617,
-     "worst": -10.553597645748473,
-     "std": 7.561019432900498,
-     "pf": 0.8373276949471534,
-     "win": 0.7729723574389067,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1304.5,
-     "exits": {
-      "FLIP": {
-       "n": 17.8,
-       "avg": -2330.4,
-       "contrib": -31.9
-      },
-      "FORCED_EOD": {
-       "n": 308.4,
-       "avg": -681.9,
-       "contrib": -161.2
-      },
-      "STOP": {
-       "n": 1.5,
-       "avg": -2743.9,
-       "contrib": -3.2
-      },
-      "TARGET": {
-       "n": 976.8,
-       "avg": 223.0,
-       "contrib": 167.0
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev9_tgt3_flip1_pan0",
-     "mean": -49.03508817935361,
-     "median": -47.75821643987271,
-     "worst": -15.347908630051242,
-     "std": 21.358370972339543,
-     "pf": 0.7755860636253927,
-     "win": 0.8121207758465475,
-     "pass45": 7,
-     "pass66": 3,
-     "pass80": 1,
-     "pass100": 0,
-     "trades": 560.3333333333334,
-     "exits": {
-      "FLIP": {
-       "n": 4.2,
-       "avg": -2394.1,
-       "contrib": -18.2
-      },
-      "FORCED_EOD": {
-       "n": 105.9,
-       "avg": -1091.9,
-       "contrib": -206.4
-      },
-      "STOP": {
-       "n": 0.6,
-       "avg": -2759.3,
-       "contrib": -2.9
-      },
-      "TARGET": {
-       "n": 449.6,
-       "avg": 223.3,
-       "contrib": 179.1
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev9_tgt3_flip0_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -34.781039081850196,
-    "train": {
-     "name": "look20_rev9_tgt3_flip0_pan0",
-     "mean": -24.17002041924181,
-     "median": -22.306886722913895,
-     "worst": -2.9534108163627693,
-     "std": 11.543342251332744,
-     "pf": 0.860493079435151,
-     "win": 0.7715502197138467,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1263.25,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 318.2,
-       "avg": -741.9,
-       "contrib": -186.9
-      },
-      "STOP": {
-       "n": 1.8,
-       "avg": -2731.9,
-       "contrib": -4.0
-      },
-      "TARGET": {
-       "n": 943.2,
-       "avg": 223.5,
-       "contrib": 166.9
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev9_tgt3_flip0_pan0",
-     "mean": -45.39205774445858,
-     "median": -42.37782280833734,
-     "worst": 4.9565724761157135,
-     "std": 28.620029813091367,
-     "pf": 0.7960412846173406,
-     "win": 0.8113364725039118,
-     "pass45": 5,
-     "pass66": 2,
-     "pass80": 1,
-     "pass100": 1,
-     "trades": 554.3333333333334,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 108.6,
-       "avg": -1119.7,
-       "contrib": -219.3
-      },
-      "STOP": {
-       "n": 0.9,
-       "avg": -2783.2,
-       "contrib": -4.6
-      },
-      "TARGET": {
-       "n": 444.8,
-       "avg": 223.8,
-       "contrib": 179.6
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt3_flip1_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -33.36198573869825,
-    "train": {
-     "name": "look4_rev0_tgt3_flip1_pan0",
-     "mean": -19.516322008224897,
-     "median": -20.55702783775125,
-     "worst": -7.708220641853195,
-     "std": 8.230610635956882,
-     "pf": 0.8929770333637608,
-     "win": 0.7808796585148595,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1490.9166666666667,
-     "exits": {
-      "FLIP": {
-       "n": 18.2,
-       "avg": -2395.7,
-       "contrib": -29.2
-      },
-      "FORCED_EOD": {
-       "n": 342.6,
-       "avg": -688.1,
-       "contrib": -158.1
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -3001.6,
-       "contrib": -1.0
-      },
-      "TARGET": {
-       "n": 1129.7,
-       "avg": 222.9,
-       "contrib": 168.9
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt3_flip1_pan0",
-     "mean": -47.2076494691716,
-     "median": -47.94741084040027,
-     "worst": -7.3525066151641205,
-     "std": 24.65908989462646,
-     "pf": 0.788240194358591,
-     "win": 0.8084654624000714,
-     "pass45": 7,
-     "pass66": 3,
-     "pass80": 2,
-     "pass100": 0,
-     "trades": 615.6666666666666,
-     "exits": {
-      "FLIP": {
-       "n": 4.2,
-       "avg": -2500.7,
-       "contrib": -17.3
-      },
-      "FORCED_EOD": {
-       "n": 120.2,
-       "avg": -1043.0,
-       "contrib": -203.6
-      },
-      "STOP": {
-       "n": 0.7,
-       "avg": -2728.7,
-       "contrib": -3.0
-      },
-      "TARGET": {
-       "n": 490.6,
-       "avg": 223.2,
-       "contrib": 177.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev9_tgt3_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -33.15788027463731,
-    "train": {
-     "name": "look20_rev9_tgt3_flip1_pan2",
-     "mean": -25.67358451439225,
-     "median": -25.554533862800586,
-     "worst": -9.431943916532413,
-     "std": 9.379762505206637,
-     "pf": 0.8382868245004194,
-     "win": 0.7740273704545091,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1316.5,
-     "exits": {
-      "FLIP": {
-       "n": 12.2,
-       "avg": -2337.5,
-       "contrib": -21.6
-      },
-      "FORCED_EOD": {
-       "n": 309.0,
-       "avg": -640.5,
-       "contrib": -150.3
-      },
-      "PANIC": {
-       "n": 7.2,
-       "avg": -3293.0,
-       "contrib": -18.1
-      },
-      "STOP": {
-       "n": 1.2,
-       "avg": -2866.3,
-       "contrib": -2.5
-      },
-      "TARGET": {
-       "n": 986.9,
-       "avg": 222.8,
-       "contrib": 167.0
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev9_tgt3_flip1_pan2",
-     "mean": -40.64217603488237,
-     "median": -37.968431916842825,
-     "worst": -12.368231830396624,
-     "std": 20.031256698363368,
-     "pf": 0.8112139437032246,
-     "win": 0.807426425245295,
-     "pass45": 5,
-     "pass66": 2,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 586.25,
-     "exits": {
-      "FLIP": {
-       "n": 4.2,
-       "avg": -2375.8,
-       "contrib": -16.9
-      },
-      "FORCED_EOD": {
-       "n": 107.4,
-       "avg": -896.6,
-       "contrib": -164.3
-      },
-      "PANIC": {
-       "n": 6.5,
-       "avg": -3088.9,
-       "contrib": -34.2
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -2751.9,
-       "contrib": -2.3
-      },
-      "TARGET": {
-       "n": 467.7,
-       "avg": 222.7,
-       "contrib": 177.6
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt2_flip0_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -31.542495695111903,
-    "train": {
-     "name": "look20_rev0_tgt2_flip0_pan0",
-     "mean": -21.169782951455925,
-     "median": -20.265118139205747,
-     "worst": -12.240390700878532,
-     "std": 6.262273464130523,
-     "pf": 0.8576919537704627,
-     "win": 0.8260525979800583,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1641.3333333333333,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 308.6,
-       "avg": -745.4,
-       "contrib": -140.1
-      },
-      "STOP": {
-       "n": 1.2,
-       "avg": -2695.2,
-       "contrib": -1.9
-      },
-      "TARGET": {
-       "n": 1331.6,
-       "avg": 149.1,
-       "contrib": 120.9
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt2_flip0_pan0",
-     "mean": -41.915208438767884,
-     "median": -39.701719707120176,
-     "worst": -17.79131589189218,
-     "std": 14.00938196456575,
-     "pf": 0.7612786456501526,
-     "win": 0.8542228766618383,
-     "pass45": 5,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 685.6666666666666,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 100.8,
-       "avg": -1128.8,
-       "contrib": -165.9
-      },
-      "STOP": {
-       "n": 0.7,
-       "avg": -2522.9,
-       "contrib": -2.5
-      },
-      "TARGET": {
-       "n": 584.2,
-       "avg": 148.8,
-       "contrib": 126.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt3_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -31.012671764841386,
-    "train": {
-     "name": "look4_rev0_tgt3_flip1_pan2",
-     "mean": -19.478820807861105,
-     "median": -21.66598244168393,
-     "worst": -1.347372606590043,
-     "std": 11.053306139781805,
-     "pf": 0.8869747698237443,
-     "win": 0.7813888499886693,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1498.3333333333333,
-     "exits": {
-      "FLIP": {
-       "n": 16.0,
-       "avg": -2156.3,
-       "contrib": -23.0
-      },
-      "FORCED_EOD": {
-       "n": 341.8,
-       "avg": -663.5,
-       "contrib": -151.4
-      },
-      "PANIC": {
-       "n": 4.1,
-       "avg": -4512.2,
-       "contrib": -12.3
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2765.3,
-       "contrib": -1.4
-      },
-      "TARGET": {
-       "n": 1135.7,
-       "avg": 222.7,
-       "contrib": 168.8
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt3_flip1_pan2",
-     "mean": -42.54652272182167,
-     "median": -44.343699803021345,
-     "worst": -8.843581142964826,
-     "std": 21.090225093042964,
-     "pf": 0.8004593848766024,
-     "win": 0.8060970328948237,
-     "pass45": 6,
-     "pass66": 3,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 627.4166666666666,
-     "exits": {
-      "FLIP": {
-       "n": 3.9,
-       "avg": -2268.9,
-       "contrib": -14.2
-      },
-      "FORCED_EOD": {
-       "n": 119.1,
-       "avg": -872.3,
-       "contrib": -165.6
-      },
-      "PANIC": {
-       "n": 5.6,
-       "avg": -4292.7,
-       "contrib": -38.2
-      },
-      "STOP": {
-       "n": 0.2,
-       "avg": -2475.3,
-       "contrib": -1.0
-      },
-      "TARGET": {
-       "n": 498.6,
-       "avg": 222.9,
-       "contrib": 177.1
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt2_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -30.74183206156205,
-    "train": {
-     "name": "look20_rev0_tgt2_flip0_pan2",
-     "mean": -20.871962365742906,
-     "median": -21.683072971475234,
-     "worst": -8.799923986579332,
-     "std": 7.371484394592799,
-     "pf": 0.848557509046757,
-     "win": 0.8255768497041879,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1644.25,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 305.2,
-       "avg": -689.1,
-       "contrib": -127.9
-      },
-      "PANIC": {
-       "n": 3.8,
-       "avg": -4765.0,
-       "contrib": -10.9
-      },
-      "STOP": {
-       "n": 1.5,
-       "avg": -2943.2,
-       "contrib": -2.7
-      },
-      "TARGET": {
-       "n": 1333.7,
-       "avg": 148.8,
-       "contrib": 120.7
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt2_flip0_pan2",
-     "mean": -40.61170175738119,
-     "median": -39.5266864871292,
-     "worst": -23.38518990135874,
-     "std": 9.908960044578542,
-     "pf": 0.7624542456751209,
-     "win": 0.8537224034590918,
-     "pass45": 5,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 692.5,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 98.7,
-       "avg": -1009.0,
-       "contrib": -143.8
-      },
-      "PANIC": {
-       "n": 3.2,
-       "avg": -4308.6,
-       "contrib": -19.7
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2648.5,
-       "contrib": -3.8
-      },
-      "TARGET": {
-       "n": 589.7,
-       "avg": 148.9,
-       "contrib": 126.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt2_flip1_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -30.311278309628,
-    "train": {
-     "name": "look20_rev0_tgt2_flip1_pan0",
-     "mean": -23.060262275592653,
-     "median": -23.945736884546182,
-     "worst": -7.57432997483145,
-     "std": 7.932605153506623,
-     "pf": 0.8358009252429209,
-     "win": 0.8262318222772903,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1666.9166666666667,
-     "exits": {
-      "FLIP": {
-       "n": 11.4,
-       "avg": -2536.7,
-       "contrib": -17.4
-      },
-      "FORCED_EOD": {
-       "n": 300.8,
-       "avg": -689.4,
-       "contrib": -124.4
-      },
-      "STOP": {
-       "n": 1.3,
-       "avg": -2792.4,
-       "contrib": -2.2
-      },
-      "TARGET": {
-       "n": 1353.4,
-       "avg": 149.1,
-       "contrib": 121.0
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt2_flip1_pan0",
-     "mean": -37.562294343663346,
-     "median": -37.62500923054178,
-     "worst": -21.595830232089657,
-     "std": 9.405075296884622,
-     "pf": 0.770182930821381,
-     "win": 0.8558239442006436,
-     "pass45": 4,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 694.3333333333334,
-     "exits": {
-      "FLIP": {
-       "n": 3.3,
-       "avg": -2579.7,
-       "contrib": -12.4
-      },
-      "FORCED_EOD": {
-       "n": 97.4,
-       "avg": -1054.5,
-       "contrib": -148.0
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2781.3,
-       "contrib": -4.0
-      },
-      "TARGET": {
-       "n": 592.6,
-       "avg": 148.8,
-       "contrib": 127.0
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt2_flip0_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -29.975983272830025,
-    "train": {
-     "name": "look4_rev0_tgt2_flip0_pan0",
-     "mean": -27.209361396710634,
-     "median": -27.404517329946362,
-     "worst": -19.59527997587334,
-     "std": 3.880670993045174,
-     "pf": 0.8168772537472976,
-     "win": 0.8294405984277962,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1822.5,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 335.2,
-       "avg": -801.0,
-       "contrib": -147.3
-      },
-      "STOP": {
-       "n": 1.1,
-       "avg": -2622.9,
-       "contrib": -1.6
-      },
-      "TARGET": {
-       "n": 1486.2,
-       "avg": 149.3,
-       "contrib": 121.7
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt2_flip0_pan0",
-     "mean": -32.742605148949416,
-     "median": -34.248652226956,
-     "worst": -14.491432024581211,
-     "std": 10.278988040143814,
-     "pf": 0.7887452633998457,
-     "win": 0.8606481624287879,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 837.75,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 118.7,
-       "avg": -1102.5,
-       "contrib": -156.3
-      },
-      "STOP": {
-       "n": 1.2,
-       "avg": -2881.2,
-       "contrib": -4.0
-      },
-      "TARGET": {
-       "n": 717.8,
-       "avg": 149.2,
-       "contrib": 127.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev9_tgt3_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -29.587646968899378,
-    "train": {
-     "name": "look20_rev9_tgt3_flip0_pan2",
-     "mean": -24.989532866008812,
-     "median": -25.454901916081603,
-     "worst": -5.322139431452533,
-     "std": 11.62267771593724,
-     "pf": 0.8741085385865583,
-     "win": 0.7736046426488516,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1290.8333333333333,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 311.8,
-       "avg": -674.7,
-       "contrib": -162.9
-      },
-      "PANIC": {
-       "n": 8.8,
-       "avg": -3928.7,
-       "contrib": -26.9
-      },
-      "STOP": {
-       "n": 1.4,
-       "avg": -2627.9,
-       "contrib": -2.9
-      },
-      "TARGET": {
-       "n": 968.8,
-       "avg": 223.7,
-       "contrib": 167.9
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev9_tgt3_flip0_pan2",
-     "mean": -34.18576107178995,
-     "median": -36.90452642370232,
-     "worst": -5.613696054595573,
-     "std": 17.33931803062225,
-     "pf": 0.8396756265878891,
-     "win": 0.8137135320687006,
-     "pass45": 3,
-     "pass66": 1,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 579.9166666666666,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 106.2,
-       "avg": -934.8,
-       "contrib": -171.3
-      },
-      "PANIC": {
-       "n": 6.8,
-       "avg": -3266.4,
-       "contrib": -38.0
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2559.9,
-       "contrib": -3.3
-      },
-      "TARGET": {
-       "n": 466.2,
-       "avg": 222.5,
-       "contrib": 178.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev0_tgt2_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -29.48042255659785,
-    "train": {
-     "name": "look20_rev0_tgt2_flip1_pan2",
-     "mean": -19.72118164224502,
-     "median": -17.64421010631238,
-     "worst": -7.585963292468103,
-     "std": 8.258547816503876,
-     "pf": 0.8741142968051848,
-     "win": 0.8271170503487348,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1677.4166666666667,
-     "exits": {
-      "FLIP": {
-       "n": 10.9,
-       "avg": -2329.1,
-       "contrib": -15.2
-      },
-      "FORCED_EOD": {
-       "n": 298.9,
-       "avg": -659.4,
-       "contrib": -117.5
-      },
-      "PANIC": {
-       "n": 2.2,
-       "avg": -4570.2,
-       "contrib": -5.9
-      },
-      "STOP": {
-       "n": 1.3,
-       "avg": -2988.4,
-       "contrib": -2.4
-      },
-      "TARGET": {
-       "n": 1364.1,
-       "avg": 149.2,
-       "contrib": 121.3
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev0_tgt2_flip1_pan2",
-     "mean": -39.23966347095068,
-     "median": -37.89171239756872,
-     "worst": -24.028110458600434,
-     "std": 9.87271688349066,
-     "pf": 0.7713822041314469,
-     "win": 0.8525565181341599,
-     "pass45": 2,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 697.5833333333334,
-     "exits": {
-      "FLIP": {
-       "n": 2.9,
-       "avg": -2628.2,
-       "contrib": -11.0
-      },
-      "FORCED_EOD": {
-       "n": 98.0,
-       "avg": -972.4,
-       "contrib": -136.6
-      },
-      "PANIC": {
-       "n": 2.4,
-       "avg": -4379.7,
-       "contrib": -15.2
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2941.6,
-       "contrib": -3.2
-      },
-      "TARGET": {
-       "n": 593.5,
-       "avg": 149.2,
-       "contrib": 126.9
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt3_flip0_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -29.132669666544253,
-    "train": {
-     "name": "look4_rev0_tgt3_flip0_pan0",
-     "mean": -14.158643653442361,
-     "median": -13.109640807204316,
-     "worst": 5.007832837384908,
-     "std": 14.223877403065257,
-     "pf": 0.9287304543487346,
-     "win": 0.7831049148732601,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1431.5833333333333,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 344.6,
-       "avg": -750.9,
-       "contrib": -180.7
-      },
-      "STOP": {
-       "n": 1.2,
-       "avg": -2759.9,
-       "contrib": -2.4
-      },
-      "TARGET": {
-       "n": 1085.8,
-       "avg": 223.2,
-       "contrib": 169.3
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt3_flip0_pan0",
-     "mean": -44.106695679646144,
-     "median": -48.838083103745234,
-     "worst": -6.445542285821109,
-     "std": 16.330685448175206,
-     "pf": 0.7865837951944135,
-     "win": 0.8109097337228728,
+     "name": "w20_pan0_tgt3_6_flip1",
+     "mean": -47.718651173562876,
+     "median": -49.72732810374755,
+     "worst": -31.531945509433918,
+     "std": 9.12565907011266,
+     "pf": 0.7436632971670079,
+     "win": 0.7629730306890249,
      "pass45": 7,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 607.6666666666666,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 120.2,
-       "avg": -1111.3,
-       "contrib": -219.8
-      },
-      "STOP": {
-       "n": 0.7,
-       "avg": -2733.2,
-       "contrib": -3.0
-      },
-      "TARGET": {
-       "n": 486.8,
-       "avg": 223.7,
-       "contrib": 179.2
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt3_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -28.8945883632035,
-    "train": {
-     "name": "look4_rev0_tgt3_flip0_pan2",
-     "mean": -22.69292894292643,
-     "median": -22.715170102718773,
-     "worst": 4.415480816360154,
-     "std": 12.25812864288101,
-     "pf": 0.8829645312127035,
-     "win": 0.7823230994254704,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1452.5,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 343.0,
-       "avg": -704.2,
-       "contrib": -166.3
-      },
-      "PANIC": {
-       "n": 7.0,
-       "avg": -4814.6,
-       "contrib": -23.2
-      },
-      "STOP": {
-       "n": 1.1,
-       "avg": -2970.2,
-       "contrib": -2.2
-      },
-      "TARGET": {
-       "n": 1101.4,
-       "avg": 223.2,
-       "contrib": 169.2
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt3_flip0_pan2",
-     "mean": -35.09624778348057,
-     "median": -31.46680185330032,
-     "worst": -11.484441272052155,
-     "std": 16.89936218819573,
-     "pf": 0.8505907504846035,
-     "win": 0.8127989886830232,
-     "pass45": 4,
-     "pass66": 1,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 630.1666666666666,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 120.3,
-       "avg": -898.7,
-       "contrib": -171.6
-      },
-      "PANIC": {
-       "n": 5.2,
-       "avg": -4311.1,
-       "contrib": -35.9
-      },
-      "STOP": {
-       "n": 1.2,
-       "avg": -2628.0,
-       "contrib": -4.9
-      },
-      "TARGET": {
-       "n": 503.4,
-       "avg": 222.5,
-       "contrib": 177.7
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev9_tgt2_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -28.084801531709054,
-    "train": {
-     "name": "look4_rev9_tgt2_flip1_pan2",
-     "mean": -29.258490401537568,
-     "median": -31.20840820374315,
-     "worst": -14.097049811459788,
-     "std": 7.840364070273547,
-     "pf": 0.7912752804315546,
-     "win": 0.8282299675923875,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1913.5833333333333,
-     "exits": {
-      "FLIP": {
-       "n": 15.9,
-       "avg": -2134.9,
-       "contrib": -17.8
-      },
-      "FORCED_EOD": {
-       "n": 329.9,
-       "avg": -669.1,
-       "contrib": -115.4
-      },
-      "PANIC": {
-       "n": 8.0,
-       "avg": -3656.1,
-       "contrib": -15.3
-      },
-      "STOP": {
-       "n": 1.6,
-       "avg": -2941.6,
-       "contrib": -2.4
-      },
-      "TARGET": {
-       "n": 1558.2,
-       "avg": 149.4,
-       "contrib": 121.6
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev9_tgt2_flip1_pan2",
-     "mean": -26.911112661880537,
-     "median": -28.676322535646605,
-     "worst": -2.5151655716998094,
-     "std": 12.922749859269647,
-     "pf": 0.8159647964137048,
-     "win": 0.8627232195683453,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 910.8333333333334,
-     "exits": {
-      "FLIP": {
-       "n": 4.9,
-       "avg": -2525.4,
-       "contrib": -13.6
-      },
-      "FORCED_EOD": {
-       "n": 116.6,
-       "avg": -899.1,
-       "contrib": -115.1
-      },
-      "PANIC": {
-       "n": 7.0,
-       "avg": -3260.9,
-       "contrib": -25.1
-      },
-      "STOP": {
-       "n": 0.4,
-       "avg": -2298.0,
-       "contrib": -1.1
-      },
-      "TARGET": {
-       "n": 781.9,
-       "avg": 149.6,
-       "contrib": 128.4
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt2_flip1_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -28.07946911695305,
-    "train": {
-     "name": "look4_rev0_tgt2_flip1_pan0",
-     "mean": -24.946550119578784,
-     "median": -25.310602188335885,
-     "worst": -17.623488628905907,
-     "std": 4.954170387006142,
-     "pf": 0.8298127052582858,
-     "win": 0.8310894948430655,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1904.25,
-     "exits": {
-      "FLIP": {
-       "n": 16.1,
-       "avg": -2597.9,
-       "contrib": -21.9
-      },
-      "FORCED_EOD": {
-       "n": 330.3,
-       "avg": -711.1,
-       "contrib": -123.3
-      },
-      "STOP": {
-       "n": 1.4,
-       "avg": -2502.6,
-       "contrib": -1.9
-      },
-      "TARGET": {
-       "n": 1556.5,
-       "avg": 149.6,
-       "contrib": 122.2
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt2_flip1_pan0",
-     "mean": -31.21238811432731,
-     "median": -27.884519979366917,
-     "worst": -16.42496612602947,
-     "std": 11.319737138204838,
-     "pf": 0.8222179236223829,
-     "win": 0.8610080566493828,
-     "pass45": 2,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 855.3333333333334,
-     "exits": {
-      "FLIP": {
-       "n": 4.0,
-       "avg": -2756.5,
-       "contrib": -12.9
-      },
-      "FORCED_EOD": {
-       "n": 118.0,
-       "avg": -1040.2,
-       "contrib": -143.5
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2797.7,
-       "contrib": -2.5
-      },
-      "TARGET": {
-       "n": 732.6,
-       "avg": 149.5,
-       "contrib": 128.0
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt2_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -28.029890159440114,
-    "train": {
-     "name": "look4_rev0_tgt2_flip1_pan2",
-     "mean": -27.526651713095873,
-     "median": -28.117907432722074,
-     "worst": -16.891012186330993,
-     "std": 5.965184956396853,
-     "pf": 0.8123508240628057,
-     "win": 0.8296055019655366,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1917.9166666666667,
-     "exits": {
-      "FLIP": {
-       "n": 17.8,
-       "avg": -2245.1,
-       "contrib": -20.9
-      },
-      "FORCED_EOD": {
-       "n": 328.9,
-       "avg": -672.8,
-       "contrib": -115.4
-      },
-      "PANIC": {
-       "n": 4.4,
-       "avg": -4839.2,
-       "contrib": -11.1
-      },
-      "STOP": {
-       "n": 1.3,
-       "avg": -2736.3,
-       "contrib": -1.9
-      },
-      "TARGET": {
-       "n": 1565.4,
-       "avg": 149.2,
-       "contrib": 121.8
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt2_flip1_pan2",
-     "mean": -28.533128605784352,
-     "median": -21.956574625510115,
-     "worst": -13.406200430432298,
-     "std": 14.784546349195873,
-     "pf": 0.8538326254978041,
-     "win": 0.8609832552975076,
-     "pass45": 2,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 871.5833333333334,
-     "exits": {
-      "FLIP": {
-       "n": 3.6,
-       "avg": -2700.0,
-       "contrib": -11.1
-      },
-      "FORCED_EOD": {
-       "n": 116.2,
-       "avg": -912.7,
-       "contrib": -121.7
-      },
-      "PANIC": {
-       "n": 4.0,
-       "avg": -4310.2,
-       "contrib": -19.8
-      },
-      "STOP": {
-       "n": 0.9,
-       "avg": -2703.2,
-       "contrib": -2.8
-      },
-      "TARGET": {
-       "n": 746.8,
-       "avg": 148.8,
-       "contrib": 127.5
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev9_tgt2_flip0_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -27.131632485552366,
-    "train": {
-     "name": "look20_rev9_tgt2_flip0_pan0",
-     "mean": -25.926235901705088,
-     "median": -23.985198243763023,
-     "worst": -15.34122209977397,
-     "std": 8.573474403122479,
-     "pf": 0.8082789569306932,
-     "win": 0.8219523620571457,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1598.75,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 305.3,
-       "avg": -758.5,
-       "contrib": -144.9
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2862.5,
-       "contrib": -1.3
-      },
-      "TARGET": {
-       "n": 1292.7,
-       "avg": 148.9,
-       "contrib": 120.4
-      }
-     }
-    },
-    "test": {
-     "name": "look20_rev9_tgt2_flip0_pan0",
-     "mean": -28.337029069399644,
-     "median": -26.397419389301792,
-     "worst": 2.0295386582416888,
-     "std": 19.084896392379445,
-     "pf": 0.8185995380992057,
-     "win": 0.8652958111540859,
-     "pass45": 3,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 707.8333333333334,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 96.4,
-       "avg": -1124.0,
-       "contrib": -153.1
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -3000.6,
-       "contrib": -3.2
-      },
-      "TARGET": {
-       "n": 610.7,
-       "avg": 149.3,
-       "contrib": 128.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev0_tgt2_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.0,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -26.94689782038379,
-    "train": {
-     "name": "look4_rev0_tgt2_flip0_pan2",
-     "mean": -24.949658250221464,
-     "median": -26.155714706815058,
-     "worst": -11.237560072187216,
-     "std": 8.598811897820072,
-     "pf": 0.8245813558496106,
-     "win": 0.8328821257711988,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1874.5,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 330.6,
-       "avg": -707.6,
-       "contrib": -124.8
-      },
-      "PANIC": {
-       "n": 7.8,
-       "avg": -4793.1,
-       "contrib": -20.0
-      },
-      "STOP": {
-       "n": 1.5,
-       "avg": -2659.1,
-       "contrib": -2.1
-      },
-      "TARGET": {
-       "n": 1534.6,
-       "avg": 149.2,
-       "contrib": 122.2
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev0_tgt2_flip0_pan2",
-     "mean": -28.944137390546118,
-     "median": -26.789526677238843,
-     "worst": -16.92838857757165,
-     "std": 6.83941455382409,
-     "pf": 0.8272161348423224,
-     "win": 0.8618303950995974,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 864.3333333333334,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 118.2,
-       "avg": -952.7,
-       "contrib": -130.3
-      },
-      "PANIC": {
-       "n": 4.7,
-       "avg": -4315.2,
-       "contrib": -23.3
-      },
-      "STOP": {
-       "n": 1.1,
-       "avg": -2515.0,
-       "contrib": -3.2
-      },
-      "TARGET": {
-       "n": 740.3,
-       "avg": 149.4,
-       "contrib": 128.0
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev9_tgt2_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -25.867482554318464,
-    "train": {
-     "name": "look4_rev9_tgt2_flip0_pan2",
-     "mean": -31.612255657324337,
-     "median": -30.600412517342562,
-     "worst": -19.424532704545857,
-     "std": 7.217801953000197,
-     "pf": 0.782390527860242,
-     "win": 0.829819089967489,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1866.75,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 329.2,
-       "avg": -702.3,
-       "contrib": -123.9
-      },
-      "PANIC": {
-       "n": 12.6,
-       "avg": -3829.1,
-       "contrib": -25.8
-      },
-      "STOP": {
-       "n": 2.4,
-       "avg": -2566.1,
-       "contrib": -3.3
-      },
-      "TARGET": {
-       "n": 1522.5,
-       "avg": 149.0,
-       "contrib": 121.5
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev9_tgt2_flip0_pan2",
-     "mean": -20.122709451312588,
-     "median": -18.892132476720924,
-     "worst": -8.423957989269432,
-     "std": 8.116513333307843,
-     "pf": 0.8695997436434248,
-     "win": 0.866812199359397,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 908.25,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 117.7,
-       "avg": -933.4,
-       "contrib": -120.9
-      },
-      "PANIC": {
-       "n": 6.8,
-       "avg": -3463.1,
-       "contrib": -26.1
-      },
-      "STOP": {
-       "n": 0.6,
-       "avg": -2645.4,
-       "contrib": -1.7
-      },
-      "TARGET": {
-       "n": 783.2,
-       "avg": 149.3,
-       "contrib": 128.7
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev9_tgt2_flip1_pan0",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -23.99627876621922,
-    "train": {
-     "name": "look4_rev9_tgt2_flip1_pan0",
-     "mean": -26.171384863629175,
-     "median": -27.917677897523724,
-     "worst": -4.8148570129772255,
-     "std": 10.054597483447672,
-     "pf": 0.7891691169840476,
-     "win": 0.8305367916761667,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1894.9166666666667,
-     "exits": {
-      "FLIP": {
-       "n": 16.4,
-       "avg": -2418.8,
-       "contrib": -21.0
-      },
-      "FORCED_EOD": {
-       "n": 329.8,
-       "avg": -720.2,
-       "contrib": -125.4
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2880.7,
-       "contrib": -1.5
-      },
-      "TARGET": {
-       "n": 1547.7,
-       "avg": 149.2,
-       "contrib": 121.8
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev9_tgt2_flip1_pan0",
-     "mean": -21.821172668809265,
-     "median": -20.182048374666085,
-     "worst": -6.653831922983179,
-     "std": 8.572163001408313,
-     "pf": 0.8472419703620142,
-     "win": 0.8682147697696724,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 890.3333333333334,
-     "exits": {
-      "FLIP": {
-       "n": 4.4,
-       "avg": -2726.9,
-       "contrib": -13.5
-      },
-      "FORCED_EOD": {
-       "n": 116.6,
-       "avg": -1034.7,
-       "contrib": -135.5
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -2483.2,
-       "contrib": -1.4
-      },
-      "TARGET": {
-       "n": 768.8,
-       "avg": 149.1,
-       "contrib": 128.8
-      }
-     }
-    }
-   },
-   {
-    "name": "look4_rev9_tgt3_flip0_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": null,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.0,
-     "flip_back_prob": 0.0,
-     "max_flips_per_day": 6
-    },
-    "mean": -23.988927790370724,
-    "train": {
-     "name": "look4_rev9_tgt3_flip0_pan2",
-     "mean": -22.71517573999753,
-     "median": -26.283155350127878,
-     "worst": 1.8432866343686858,
-     "std": 12.309520009287587,
-     "pf": 0.8674442551380754,
-     "win": 0.7830585426084163,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1463.5833333333333,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 342.2,
-       "avg": -661.8,
-       "contrib": -154.8
-      },
-      "PANIC": {
-       "n": 13.0,
-       "avg": -3835.3,
-       "contrib": -34.1
-      },
-      "STOP": {
-       "n": 1.3,
-       "avg": -2906.6,
-       "contrib": -2.6
-      },
-      "TARGET": {
-       "n": 1107.0,
-       "avg": 223.3,
-       "contrib": 168.9
-      }
-     }
-    },
-    "test": {
-     "name": "look4_rev9_tgt3_flip0_pan2",
-     "mean": -25.262679840743914,
-     "median": -27.800875946945098,
-     "worst": 2.463634148452367,
-     "std": 12.537840294105374,
-     "pf": 0.8848348749484891,
-     "win": 0.8190964792194401,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 676.1666666666666,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 120.7,
-       "avg": -892.8,
-       "contrib": -159.3
-      },
-      "PANIC": {
-       "n": 8.9,
-       "avg": -3337.9,
-       "contrib": -44.0
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -2735.5,
-       "contrib": -2.0
-      },
-      "TARGET": {
-       "n": 546.1,
-       "avg": 223.4,
-       "contrib": 180.4
-      }
-     }
-    }
-   },
-   {
-    "name": "look20_rev9_tgt2_flip1_pan2",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6
-    },
-    "mean": -23.38159569827137,
-    "train": {
-     "name": "look20_rev9_tgt2_flip1_pan2",
-     "mean": -30.257530457852372,
-     "median": -28.152198450980016,
-     "worst": -14.943099077211633,
-     "std": 9.040929769375012,
-     "pf": 0.7879567439915727,
-     "win": 0.8200414982494107,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1644.75,
+     "trades": 1225.6666666666667,
      "exits": {
       "FLIP": {
        "n": 12.3,
-       "avg": -2258.8,
-       "contrib": -16.9
+       "avg": -2515.1,
+       "contrib": -25.1
       },
       "FORCED_EOD": {
-       "n": 297.6,
-       "avg": -666.7,
-       "contrib": -120.6
-      },
-      "PANIC": {
-       "n": 5.9,
-       "avg": -3345.1,
-       "contrib": -12.0
+       "n": 302.2,
+       "avg": -665.9,
+       "contrib": -164.2
       },
       "STOP": {
        "n": 0.7,
-       "avg": -2715.8,
-       "contrib": -1.1
+       "avg": -2502.1,
+       "contrib": -1.4
       },
       "TARGET": {
-       "n": 1328.2,
-       "avg": 149.3,
-       "contrib": 120.6
+       "n": 910.6,
+       "avg": 192.4,
+       "contrib": 143.0
       }
      }
     },
     "test": {
-     "name": "look20_rev9_tgt2_flip1_pan2",
-     "mean": -16.505660938690365,
-     "median": -17.339945860758377,
-     "worst": 4.501398404505177,
-     "std": 12.173848613917324,
-     "pf": 0.88109958726757,
-     "win": 0.869415724539155,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
+     "name": "w20_pan0_tgt3_6_flip1",
+     "mean": -78.05302792543107,
+     "median": -78.27087095773155,
+     "worst": -57.969088935550594,
+     "std": 11.181860223201067,
+     "pf": 0.6626017125938563,
+     "win": 0.7961639487863247,
+     "pass45": 12,
+     "pass66": 9,
+     "pass80": 5,
      "pass100": 0,
-     "trades": 746.6666666666666,
+     "trades": 505.4166666666667,
      "exits": {
       "FLIP": {
-       "n": 2.5,
-       "avg": -2736.2,
-       "contrib": -9.2
+       "n": 2.9,
+       "avg": -2535.4,
+       "contrib": -14.6
       },
       "FORCED_EOD": {
-       "n": 92.2,
-       "avg": -938.5,
-       "contrib": -115.9
-      },
-      "PANIC": {
-       "n": 4.6,
-       "avg": -3059.8,
-       "contrib": -18.8
+       "n": 104.2,
+       "avg": -1030.8,
+       "contrib": -212.6
       },
       "STOP": {
-       "n": 0.4,
-       "avg": -2364.1,
-       "contrib": -1.3
+       "n": 0.6,
+       "avg": -2665.9,
+       "contrib": -3.1
       },
       "TARGET": {
-       "n": 646.9,
-       "avg": 149.0,
-       "contrib": 129.1
+       "n": 397.7,
+       "avg": 193.6,
+       "contrib": 152.3
       }
      }
     }
    },
    {
-    "name": "look20_rev9_tgt2_flip1_pan0",
+    "name": "w20_pan2_tgt3_6_flip1",
     "params": {
      "contracts_fixed": 1,
      "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
+     "slippage_ticks_per_side": 1.0,
      "cut_winner_min": 1.0,
      "remove_before_drag": false,
      "entry_lookback": 20,
      "drag_prob": 0.1,
      "remove_prob": 0.95,
-     "revenge_prob": 0.9,
+     "revenge_prob": 0.0,
      "cut_winner_prob": 0.0,
      "cut_winner_max": 2.5,
-     "panic_prob": 0.0,
+     "panic_prob": 0.2,
      "panic_pain_min": 0.8,
      "stop_min": 40,
      "stop_max": 80,
-     "target_min": 2,
-     "target_max": 4,
+     "target_min": 3,
+     "target_max": 6,
      "drag_min": 40,
      "drag_max": 80,
      "remove_mae_min": 0.0,
@@ -12559,92 +9974,597 @@
      "flip_back_prob": 0.9,
      "max_flips_per_day": 6
     },
-    "mean": -22.717326148238335,
+    "mean": -62.63870772286387,
     "train": {
-     "name": "look20_rev9_tgt2_flip1_pan0",
-     "mean": -27.09332691344153,
-     "median": -27.48134764801572,
-     "worst": -11.509936409820911,
-     "std": 10.1599674998679,
-     "pf": 0.7901065554284311,
-     "win": 0.821708891907333,
-     "pass45": 0,
-     "pass66": 0,
+     "name": "w20_pan2_tgt3_6_flip1",
+     "mean": -48.46518799415255,
+     "median": -47.20112114151766,
+     "worst": -35.18575523247873,
+     "std": 9.971695145158668,
+     "pf": 0.7532319953830876,
+     "win": 0.7624041087609696,
+     "pass45": 7,
+     "pass66": 1,
      "pass80": 0,
      "pass100": 0,
-     "trades": 1632.1666666666667,
+     "trades": 1230.9166666666667,
      "exits": {
       "FLIP": {
-       "n": 12.1,
-       "avg": -2519.8,
-       "contrib": -18.7
+       "n": 12.3,
+       "avg": -2231.7,
+       "contrib": -22.2
       },
       "FORCED_EOD": {
-       "n": 299.8,
-       "avg": -687.1,
-       "contrib": -126.2
+       "n": 301.0,
+       "avg": -635.4,
+       "contrib": -155.4
+      },
+      "PANIC": {
+       "n": 3.0,
+       "avg": -4809.9,
+       "contrib": -11.7
       },
       "STOP": {
-       "n": 1.5,
-       "avg": -2891.2,
-       "contrib": -2.7
+       "n": 1.0,
+       "avg": -2637.2,
+       "contrib": -2.1
       },
       "TARGET": {
-       "n": 1318.8,
-       "avg": 149.1,
-       "contrib": 120.5
+       "n": 913.7,
+       "avg": 192.8,
+       "contrib": 143.1
       }
      }
     },
     "test": {
-     "name": "look20_rev9_tgt2_flip1_pan0",
-     "mean": -18.341325383035137,
-     "median": -19.098449503219236,
-     "worst": 2.739357364250989,
-     "std": 11.044066378051312,
-     "pf": 0.8766089436332516,
-     "win": 0.8685241068841844,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 726.6666666666666,
+     "name": "w20_pan2_tgt3_6_flip1",
+     "mean": -76.81222745157518,
+     "median": -73.41364810289016,
+     "worst": -54.56441127993709,
+     "std": 17.408042908637835,
+     "pf": 0.6733767535674675,
+     "win": 0.7948994847845277,
+     "pass45": 12,
+     "pass66": 9,
+     "pass80": 4,
+     "pass100": 1,
+     "trades": 511.5833333333333,
      "exits": {
       "FLIP": {
-       "n": 2.2,
-       "avg": -2834.3,
-       "contrib": -8.8
+       "n": 3.1,
+       "avg": -2741.5,
+       "contrib": -16.5
       },
       "FORCED_EOD": {
-       "n": 94.0,
-       "avg": -1044.5,
-       "contrib": -135.1
+       "n": 103.9,
+       "avg": -977.1,
+       "contrib": -198.5
+      },
+      "PANIC": {
+       "n": 1.2,
+       "avg": -4241.7,
+       "contrib": -10.4
       },
       "STOP": {
-       "n": 1.0,
-       "avg": -2607.7,
+       "n": 0.8,
+       "avg": -2422.3,
        "contrib": -3.6
       },
       "TARGET": {
-       "n": 629.4,
-       "avg": 149.3,
-       "contrib": 129.4
+       "n": 402.6,
+       "avg": 193.8,
+       "contrib": 152.5
       }
      }
     }
    },
    {
-    "name": "look4_rev9_tgt2_flip0_pan0",
+    "name": "w20_pan2_tgt3_6_flip0",
     "params": {
      "contracts_fixed": 1,
      "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
+     "slippage_ticks_per_side": 1.0,
      "cut_winner_min": 1.0,
      "remove_before_drag": false,
-     "entry_lookback": 4,
+     "entry_lookback": 20,
      "drag_prob": 0.1,
      "remove_prob": 0.95,
-     "revenge_prob": 0.9,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -61.99403159211202,
+    "train": {
+     "name": "w20_pan2_tgt3_6_flip0",
+     "mean": -48.35164520549419,
+     "median": -48.42009815227796,
+     "worst": -26.531937157789777,
+     "std": 12.555079261686224,
+     "pf": 0.7498214894575189,
+     "win": 0.7658532418401846,
+     "pass45": 7,
+     "pass66": 1,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1212.3333333333333,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 303.0,
+       "avg": -679.6,
+       "contrib": -169.9
+      },
+      "PANIC": {
+       "n": 4.3,
+       "avg": -5239.9,
+       "contrib": -18.7
+      },
+      "STOP": {
+       "n": 1.5,
+       "avg": -2505.6,
+       "contrib": -3.1
+      },
+      "TARGET": {
+       "n": 903.5,
+       "avg": 192.6,
+       "contrib": 143.5
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan2_tgt3_6_flip0",
+     "mean": -75.63641797872987,
+     "median": -80.97370266100444,
+     "worst": -44.063136787539364,
+     "std": 14.852463681868638,
+     "pf": 0.6526864791056406,
+     "win": 0.7981470351482586,
+     "pass45": 11,
+     "pass66": 9,
+     "pass80": 6,
+     "pass100": 0,
+     "trades": 509.5,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 104.5,
+       "avg": -1028.3,
+       "contrib": -210.9
+      },
+      "PANIC": {
+       "n": 1.7,
+       "avg": -4256.2,
+       "contrib": -13.9
+      },
+      "STOP": {
+       "n": 0.7,
+       "avg": -2841.1,
+       "contrib": -4.2
+      },
+      "TARGET": {
+       "n": 402.6,
+       "avg": 194.6,
+       "contrib": 153.7
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan0_tgt3_6_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 20,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -61.54589622624636,
+    "train": {
+     "name": "w20_pan0_tgt3_6_flip0",
+     "mean": -48.50584107660467,
+     "median": -47.94784811104171,
+     "worst": -36.8580553362887,
+     "std": 9.252045366789476,
+     "pf": 0.7505375467090526,
+     "win": 0.7638624754834945,
+     "pass45": 7,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1203.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 308.2,
+       "avg": -742.9,
+       "contrib": -190.3
+      },
+      "STOP": {
+       "n": 0.8,
+       "avg": -2521.6,
+       "contrib": -1.7
+      },
+      "TARGET": {
+       "n": 894.0,
+       "avg": 193.3,
+       "contrib": 143.7
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan0_tgt3_6_flip0",
+     "mean": -74.58595137588806,
+     "median": -74.87710719497053,
+     "worst": -48.611086511434955,
+     "std": 13.615253529912314,
+     "pf": 0.670308327164342,
+     "win": 0.7970622004592846,
+     "pass45": 12,
+     "pass66": 9,
+     "pass80": 4,
+     "pass100": 0,
+     "trades": 504.6666666666667,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 106.1,
+       "avg": -1055.8,
+       "contrib": -221.9
+      },
+      "STOP": {
+       "n": 0.9,
+       "avg": -2754.6,
+       "contrib": -5.0
+      },
+      "TARGET": {
+       "n": 397.7,
+       "avg": 193.8,
+       "contrib": 152.7
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan2_tgt6_12_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -59.26553552711814,
+    "train": {
+     "name": "w10_pan2_tgt6_12_flip0",
+     "mean": -35.94631532636815,
+     "median": -35.37567748623559,
+     "worst": -14.155663716898841,
+     "std": 12.082502823550016,
+     "pf": 0.8796555146647902,
+     "win": 0.6693546918662081,
+     "pass45": 2,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 867.9166666666666,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 342.2,
+       "avg": -614.6,
+       "contrib": -242.4
+      },
+      "PANIC": {
+       "n": 6.1,
+       "avg": -5174.9,
+       "contrib": -36.3
+      },
+      "STOP": {
+       "n": 1.1,
+       "avg": -2695.9,
+       "contrib": -3.4
+      },
+      "TARGET": {
+       "n": 518.5,
+       "avg": 412.1,
+       "contrib": 246.2
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan2_tgt6_12_flip0",
+     "mean": -82.58475572786813,
+     "median": -88.35833199151122,
+     "worst": -25.93068135719719,
+     "std": 23.329843117486774,
+     "pf": 0.760724309075461,
+     "win": 0.6924803065722007,
+     "pass45": 11,
+     "pass66": 10,
+     "pass80": 9,
+     "pass100": 3,
+     "trades": 366.4166666666667,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 119.3,
+       "avg": -940.5,
+       "contrib": -306.3
+      },
+      "PANIC": {
+       "n": 4.0,
+       "avg": -4172.2,
+       "contrib": -45.5
+      },
+      "STOP": {
+       "n": 0.5,
+       "avg": -3150.8,
+       "contrib": -4.3
+      },
+      "TARGET": {
+       "n": 242.6,
+       "avg": 414.0,
+       "contrib": 274.1
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan0_tgt6_12_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -54.91055851860525,
+    "train": {
+     "name": "w10_pan0_tgt6_12_flip0",
+     "mean": -24.47207778236064,
+     "median": -23.915858083625302,
+     "worst": -11.962459456334113,
+     "std": 8.823007277140398,
+     "pf": 0.9149123705246708,
+     "win": 0.6676627159189469,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 847.8333333333334,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 342.8,
+       "avg": -663.7,
+       "contrib": -268.3
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2555.3,
+       "contrib": -1.8
+      },
+      "TARGET": {
+       "n": 504.5,
+       "avg": 412.8,
+       "contrib": 245.6
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan0_tgt6_12_flip0",
+     "mean": -85.34903925484986,
+     "median": -87.14304590534798,
+     "worst": -42.205554688620204,
+     "std": 25.439889705368717,
+     "pf": 0.7593121713645385,
+     "win": 0.6914130759611409,
+     "pass45": 11,
+     "pass66": 9,
+     "pass80": 6,
+     "pass100": 4,
+     "trades": 359.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 121.8,
+       "avg": -1033.0,
+       "contrib": -350.3
+      },
+      "STOP": {
+       "n": 0.8,
+       "avg": -2730.5,
+       "contrib": -5.7
+      },
+      "TARGET": {
+       "n": 236.5,
+       "avg": 411.9,
+       "contrib": 271.3
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan0_tgt6_12_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -52.6725989588262,
+    "train": {
+     "name": "w10_pan0_tgt6_12_flip1",
+     "mean": -40.45956203075627,
+     "median": -41.47633346261348,
+     "worst": -9.09931225293092,
+     "std": 11.82444980922768,
+     "pf": 0.8606256263490046,
+     "win": 0.665560078040945,
+     "pass45": 4,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 886.5833333333334,
+     "exits": {
+      "FLIP": {
+       "n": 17.7,
+       "avg": -2407.1,
+       "contrib": -48.0
+      },
+      "FORCED_EOD": {
+       "n": 342.0,
+       "avg": -602.0,
+       "contrib": -232.2
+      },
+      "STOP": {
+       "n": 1.1,
+       "avg": -3087.3,
+       "contrib": -3.8
+      },
+      "TARGET": {
+       "n": 525.8,
+       "avg": 410.8,
+       "contrib": 243.6
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan0_tgt6_12_flip1",
+     "mean": -64.88563588689613,
+     "median": -58.35383721747694,
+     "worst": -38.06861991260406,
+     "std": 19.40177021333858,
+     "pf": 0.8271584967114467,
+     "win": 0.7014468082138948,
+     "pass45": 10,
+     "pass66": 4,
+     "pass80": 3,
+     "pass100": 1,
+     "trades": 368.9166666666667,
+     "exits": {
+      "FLIP": {
+       "n": 3.8,
+       "avg": -2426.1,
+       "contrib": -24.7
+      },
+      "FORCED_EOD": {
+       "n": 119.6,
+       "avg": -959.8,
+       "contrib": -311.1
+      },
+      "STOP": {
+       "n": 0.5,
+       "avg": -2531.8,
+       "contrib": -3.4
+      },
+      "TARGET": {
+       "n": 245.1,
+       "avg": 413.4,
+       "contrib": 274.6
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan0_tgt2_4_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 20,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
      "cut_winner_prob": 0.0,
      "cut_winner_max": 2.5,
      "panic_prob": 0.0,
@@ -12662,82 +10582,195 @@
      "flip_back_prob": 0.0,
      "max_flips_per_day": 6
     },
-    "mean": -22.70156426620781,
+    "mean": -50.21416280990349,
     "train": {
-     "name": "look4_rev9_tgt2_flip0_pan0",
-     "mean": -25.128946835933373,
-     "median": -27.105082946247123,
-     "worst": -7.732513950197488,
-     "std": 10.013869035985767,
-     "pf": 0.8068100374555872,
-     "win": 0.8313347960778592,
-     "pass45": 0,
+     "name": "w20_pan0_tgt2_4_flip0",
+     "mean": -40.87503505466763,
+     "median": -40.503784768462666,
+     "worst": -27.912085987433105,
+     "std": 5.545099424571858,
+     "pf": 0.7060528319271977,
+     "win": 0.8246043674281075,
+     "pass45": 3,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 1833.5,
+     "trades": 1576.1666666666667,
      "exits": {
       "FORCED_EOD": {
-       "n": 335.2,
-       "avg": -790.5,
-       "contrib": -144.5
+       "n": 292.8,
+       "avg": -736.7,
+       "contrib": -136.9
       },
       "STOP": {
-       "n": 1.5,
-       "avg": -2375.5,
-       "contrib": -1.9
+       "n": 0.6,
+       "avg": -2479.7,
+       "contrib": -0.9
       },
       "TARGET": {
-       "n": 1496.8,
-       "avg": 148.9,
-       "contrib": 121.5
+       "n": 1282.7,
+       "avg": 119.1,
+       "contrib": 96.9
       }
      }
     },
     "test": {
-     "name": "look4_rev9_tgt2_flip0_pan0",
-     "mean": -20.274181696482245,
-     "median": -18.840192411731486,
-     "worst": -0.01971155123605492,
-     "std": 11.998796021775048,
-     "pf": 0.8644235517986917,
-     "win": 0.8698351186775612,
-     "pass45": 0,
-     "pass66": 0,
+     "name": "w20_pan0_tgt2_4_flip0",
+     "mean": -59.553290565139356,
+     "median": -60.34105817111212,
+     "worst": -39.06435849760506,
+     "std": 11.677974254634066,
+     "pf": 0.627492373624811,
+     "win": 0.8563270155265648,
+     "pass45": 10,
+     "pass66": 4,
      "pass80": 0,
      "pass100": 0,
-     "trades": 877.8333333333334,
+     "trades": 649.9166666666666,
      "exits": {
       "FORCED_EOD": {
-       "n": 117.6,
-       "avg": -1104.3,
-       "contrib": -147.9
+       "n": 94.3,
+       "avg": -1096.4,
+       "contrib": -159.1
       },
       "STOP": {
-       "n": 0.4,
-       "avg": -2402.8,
-       "contrib": -1.1
+       "n": 0.6,
+       "avg": -2351.3,
+       "contrib": -2.1
       },
       "TARGET": {
-       "n": 759.8,
-       "avg": 149.2,
-       "contrib": 129.2
+       "n": 555.0,
+       "avg": 119.4,
+       "contrib": 102.0
       }
      }
     }
    },
    {
-    "name": "look20_rev9_tgt2_flip0_pan2",
+    "name": "w10_pan2_tgt6_12_flip1",
     "params": {
      "contracts_fixed": 1,
      "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -49.87195465643151,
+    "train": {
+     "name": "w10_pan2_tgt6_12_flip1",
+     "mean": -36.832853217213746,
+     "median": -36.982508754504984,
+     "worst": -6.665040849055732,
+     "std": 22.997149725111292,
+     "pf": 0.8736588500119739,
+     "win": 0.6690894636427834,
+     "pass45": 4,
+     "pass66": 2,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 898.8333333333334,
+     "exits": {
+      "FLIP": {
+       "n": 19.1,
+       "avg": -2136.3,
+       "contrib": -45.4
+      },
+      "FORCED_EOD": {
+       "n": 339.8,
+       "avg": -560.0,
+       "contrib": -211.7
+      },
+      "PANIC": {
+       "n": 4.2,
+       "avg": -4506.5,
+       "contrib": -20.9
+      },
+      "STOP": {
+       "n": 0.9,
+       "avg": -2683.7,
+       "contrib": -2.7
+      },
+      "TARGET": {
+       "n": 534.9,
+       "avg": 410.0,
+       "contrib": 244.0
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan2_tgt6_12_flip1",
+     "mean": -62.911056095649286,
+     "median": -72.6485201909011,
+     "worst": 2.4557150867164452,
+     "std": 25.55959750733723,
+     "pf": 0.7943070021157375,
+     "win": 0.700345989582461,
+     "pass45": 9,
+     "pass66": 8,
+     "pass80": 3,
+     "pass100": 0,
+     "trades": 380.0833333333333,
+     "exits": {
+      "FLIP": {
+       "n": 4.3,
+       "avg": -2486.2,
+       "contrib": -28.3
+      },
+      "FORCED_EOD": {
+       "n": 120.1,
+       "avg": -876.6,
+       "contrib": -276.9
+      },
+      "PANIC": {
+       "n": 2.4,
+       "avg": -4211.0,
+       "contrib": -26.8
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2765.2,
+       "contrib": -4.2
+      },
+      "TARGET": {
+       "n": 252.7,
+       "avg": 412.2,
+       "contrib": 274.0
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan2_tgt2_4_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
      "cut_winner_min": 1.0,
      "remove_before_drag": false,
      "entry_lookback": 20,
      "drag_prob": 0.1,
      "remove_prob": 0.95,
-     "revenge_prob": 0.9,
+     "revenge_prob": 0.0,
      "cut_winner_prob": 0.0,
      "cut_winner_max": 2.5,
      "panic_prob": 0.2,
@@ -12755,92 +10788,195 @@
      "flip_back_prob": 0.0,
      "max_flips_per_day": 6
     },
-    "mean": -21.38197660234282,
+    "mean": -49.5218896228749,
     "train": {
-     "name": "look20_rev9_tgt2_flip0_pan2",
-     "mean": -20.988027882349595,
-     "median": -22.55335698100283,
-     "worst": -9.524107212857084,
-     "std": 7.531449252521522,
-     "pf": 0.8265603265765451,
-     "win": 0.8264970151360571,
-     "pass45": 0,
+     "name": "w20_pan2_tgt2_4_flip0",
+     "mean": -41.765020906243656,
+     "median": -43.00952141909847,
+     "worst": -30.570436460983313,
+     "std": 6.89113732058761,
+     "pf": 0.692382215426049,
+     "win": 0.8225682764981518,
+     "pass45": 4,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 1638.9166666666667,
+     "trades": 1573.25,
      "exits": {
       "FORCED_EOD": {
-       "n": 298.8,
-       "avg": -682.5,
-       "contrib": -124.5
+       "n": 291.7,
+       "avg": -692.9,
+       "contrib": -128.5
       },
       "PANIC": {
-       "n": 7.2,
-       "avg": -3568.4,
-       "contrib": -15.8
+       "n": 2.7,
+       "avg": -5204.2,
+       "contrib": -8.8
       },
       "STOP": {
-       "n": 1.1,
-       "avg": -2675.2,
-       "contrib": -1.8
+       "n": 0.7,
+       "avg": -2656.2,
+       "contrib": -1.1
       },
       "TARGET": {
-       "n": 1331.8,
-       "avg": 149.0,
-       "contrib": 121.1
+       "n": 1278.2,
+       "avg": 119.0,
+       "contrib": 96.7
       }
      }
     },
     "test": {
-     "name": "look20_rev9_tgt2_flip0_pan2",
-     "mean": -21.775925322336047,
-     "median": -19.526854193605708,
-     "worst": -1.8929254062490142,
-     "std": 16.328450638133553,
-     "pf": 0.8573694531471324,
-     "win": 0.8660342149189547,
-     "pass45": 1,
-     "pass66": 1,
+     "name": "w20_pan2_tgt2_4_flip0",
+     "mean": -57.27875833950615,
+     "median": -55.82758983185861,
+     "worst": -48.09962242724723,
+     "std": 7.269877465449727,
+     "pf": 0.6497873863901107,
+     "win": 0.8574337683095772,
+     "pass45": 12,
+     "pass66": 2,
      "pass80": 0,
      "pass100": 0,
-     "trades": 741.4166666666666,
+     "trades": 659.6666666666666,
      "exits": {
       "FORCED_EOD": {
-       "n": 94.5,
-       "avg": -970.2,
-       "contrib": -123.7
+       "n": 92.8,
+       "avg": -1013.4,
+       "contrib": -142.5
       },
       "PANIC": {
-       "n": 5.7,
-       "avg": -3209.2,
-       "contrib": -24.5
+       "n": 2.2,
+       "avg": -4329.5,
+       "contrib": -14.8
       },
       "STOP": {
        "n": 0.6,
-       "avg": -2882.3,
-       "contrib": -2.3
+       "avg": -2388.9,
+       "contrib": -2.1
       },
       "TARGET": {
-       "n": 640.7,
-       "avg": 149.4,
-       "contrib": 129.1
+       "n": 564.1,
+       "avg": 119.6,
+       "contrib": 102.3
       }
      }
     }
    },
    {
-    "name": "look4_rev9_tgt3_flip0_pan0",
+    "name": "w20_pan2_tgt6_12_flip0",
     "params": {
      "contracts_fixed": 1,
      "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
+     "slippage_ticks_per_side": 1.0,
      "cut_winner_min": 1.0,
      "remove_before_drag": false,
-     "entry_lookback": 4,
+     "entry_lookback": 20,
      "drag_prob": 0.1,
      "remove_prob": 0.95,
-     "revenge_prob": 0.9,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -48.594768942072946,
+    "train": {
+     "name": "w20_pan2_tgt6_12_flip0",
+     "mean": -50.96656003663739,
+     "median": -51.254990823046086,
+     "worst": -34.14261473179444,
+     "std": 12.980708754012172,
+     "pf": 0.8297975856323219,
+     "win": 0.6539663998016773,
+     "pass45": 7,
+     "pass66": 1,
+     "pass80": 1,
+     "pass100": 0,
+     "trades": 810.6666666666666,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 338.2,
+       "avg": -592.6,
+       "contrib": -247.2
+      },
+      "PANIC": {
+       "n": 5.8,
+       "avg": -5337.8,
+       "contrib": -37.9
+      },
+      "STOP": {
+       "n": 1.1,
+       "avg": -2862.6,
+       "contrib": -3.8
+      },
+      "TARGET": {
+       "n": 465.7,
+       "avg": 414.3,
+       "contrib": 238.0
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan2_tgt6_12_flip0",
+     "mean": -46.222977847508496,
+     "median": -47.9650398278227,
+     "worst": 2.703289168625679,
+     "std": 22.269288150466778,
+     "pf": 0.8554476676067051,
+     "win": 0.6959980629173742,
+     "pass45": 7,
+     "pass66": 2,
+     "pass80": 1,
+     "pass100": 0,
+     "trades": 335.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 111.7,
+       "avg": -908.3,
+       "contrib": -303.0
+      },
+      "PANIC": {
+       "n": 1.1,
+       "avg": -4253.1,
+       "contrib": -13.8
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2756.0,
+       "contrib": -3.4
+      },
+      "TARGET": {
+       "n": 221.8,
+       "avg": 414.1,
+       "contrib": 274.1
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan0_tgt3_6_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
      "cut_winner_prob": 0.0,
      "cut_winner_max": 2.5,
      "panic_prob": 0.0,
@@ -12858,82 +10994,195 @@
      "flip_back_prob": 0.0,
      "max_flips_per_day": 6
     },
-    "mean": -21.083867245856577,
+    "mean": -47.61603877789124,
     "train": {
-     "name": "look4_rev9_tgt3_flip0_pan0",
-     "mean": -11.767464701511166,
-     "median": -13.033887676437526,
-     "worst": 9.609322482097674,
-     "std": 11.64104003009571,
-     "pf": 0.9097012214486477,
-     "win": 0.7853917245664518,
-     "pass45": 0,
+     "name": "w10_pan0_tgt3_6_flip0",
+     "mean": -41.31029285181514,
+     "median": -43.04386049607901,
+     "worst": -9.759924332169975,
+     "std": 13.689520845312234,
+     "pf": 0.7736768727223424,
+     "win": 0.7760704862454314,
+     "pass45": 6,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 1440.5833333333333,
+     "trades": 1324.9166666666667,
      "exits": {
       "FORCED_EOD": {
-       "n": 345.3,
-       "avg": -740.8,
-       "contrib": -177.6
+       "n": 321.5,
+       "avg": -756.4,
+       "contrib": -183.6
       },
       "STOP": {
        "n": 1.8,
-       "avg": -2734.6,
-       "contrib": -3.3
+       "avg": -2618.8,
+       "contrib": -3.6
       },
       "TARGET": {
-       "n": 1093.5,
-       "avg": 223.1,
-       "contrib": 169.4
+       "n": 1001.6,
+       "avg": 193.3,
+       "contrib": 146.1
       }
      }
     },
     "test": {
-     "name": "look4_rev9_tgt3_flip0_pan0",
-     "mean": -30.40026979020199,
-     "median": -26.151292287754796,
-     "worst": 5.734356005769651,
-     "std": 21.223942180035525,
-     "pf": 0.8870619108546485,
-     "win": 0.8206837832500051,
-     "pass45": 3,
-     "pass66": 1,
+     "name": "w10_pan0_tgt3_6_flip0",
+     "mean": -53.92178470396734,
+     "median": -59.608258557134256,
+     "worst": -27.01728043537923,
+     "std": 15.459940132798307,
+     "pf": 0.7223598814161807,
+     "win": 0.8156345731302874,
+     "pass45": 8,
+     "pass66": 3,
      "pass80": 0,
      "pass100": 0,
-     "trades": 642.9166666666666,
+     "trades": 590.4166666666666,
      "exits": {
       "FORCED_EOD": {
-       "n": 120.4,
-       "avg": -1111.6,
-       "contrib": -208.2
+       "n": 113.2,
+       "avg": -1075.3,
+       "contrib": -206.3
       },
       "STOP": {
-       "n": 0.8,
-       "avg": -2672.7,
+       "n": 0.7,
+       "avg": -2733.1,
        "contrib": -3.1
       },
       "TARGET": {
-       "n": 521.8,
-       "avg": 223.9,
-       "contrib": 181.7
+       "n": 476.5,
+       "avg": 193.0,
+       "contrib": 155.8
       }
      }
     }
    },
    {
-    "name": "look4_rev9_tgt3_flip1_pan0",
+    "name": "w20_pan2_tgt6_12_flip1",
     "params": {
      "contracts_fixed": 1,
      "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
+     "slippage_ticks_per_side": 1.0,
      "cut_winner_min": 1.0,
      "remove_before_drag": false,
-     "entry_lookback": 4,
+     "entry_lookback": 20,
      "drag_prob": 0.1,
      "remove_prob": 0.95,
-     "revenge_prob": 0.9,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -47.48129427516095,
+    "train": {
+     "name": "w20_pan2_tgt6_12_flip1",
+     "mean": -41.69661540169463,
+     "median": -46.78057024018277,
+     "worst": -8.167539831304124,
+     "std": 13.875361924893218,
+     "pf": 0.8428585798314281,
+     "win": 0.6575428906430728,
+     "pass45": 7,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 834.25,
+     "exits": {
+      "FLIP": {
+       "n": 14.8,
+       "avg": -2208.0,
+       "contrib": -39.0
+      },
+      "FORCED_EOD": {
+       "n": 333.4,
+       "avg": -549.7,
+       "contrib": -219.7
+      },
+      "PANIC": {
+       "n": 3.0,
+       "avg": -4588.0,
+       "contrib": -16.5
+      },
+      "STOP": {
+       "n": 1.3,
+       "avg": -2773.6,
+       "contrib": -4.4
+      },
+      "TARGET": {
+       "n": 481.8,
+       "avg": 412.3,
+       "contrib": 238.1
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan2_tgt6_12_flip1",
+     "mean": -53.26597314862727,
+     "median": -51.27956137848804,
+     "worst": -25.34818406280711,
+     "std": 19.664181749311624,
+     "pf": 0.8408759565667538,
+     "win": 0.6909620835804807,
+     "pass45": 7,
+     "pass66": 2,
+     "pass80": 1,
+     "pass100": 0,
+     "trades": 342.6666666666667,
+     "exits": {
+      "FLIP": {
+       "n": 2.6,
+       "avg": -2626.4,
+       "contrib": -19.8
+      },
+      "FORCED_EOD": {
+       "n": 112.9,
+       "avg": -870.3,
+       "contrib": -286.8
+      },
+      "PANIC": {
+       "n": 0.9,
+       "avg": -4280.0,
+       "contrib": -11.4
+      },
+      "STOP": {
+       "n": 0.8,
+       "avg": -2537.3,
+       "contrib": -5.6
+      },
+      "TARGET": {
+       "n": 225.5,
+       "avg": 411.3,
+       "contrib": 270.6
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan0_tgt3_6_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
      "cut_winner_prob": 0.0,
      "cut_winner_max": 2.5,
      "panic_prob": 0.0,
@@ -12951,76 +11200,2352 @@
      "flip_back_prob": 0.9,
      "max_flips_per_day": 6
     },
-    "mean": -18.446650601004638,
+    "mean": -46.87434903404619,
     "train": {
-     "name": "look4_rev9_tgt3_flip1_pan0",
-     "mean": -14.338824175994754,
-     "median": -11.288637765680672,
-     "worst": 9.08850056761964,
-     "std": 16.52774833732456,
-     "pf": 0.9164371393166781,
-     "win": 0.7843754283084158,
-     "pass45": 1,
+     "name": "w10_pan0_tgt3_6_flip1",
+     "mean": -41.7354728067335,
+     "median": -42.71548358145641,
+     "worst": -25.104143543015805,
+     "std": 8.45163265040358,
+     "pf": 0.775666977753793,
+     "win": 0.7799672870922835,
+     "pass45": 5,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 1498.5,
+     "trades": 1377.8333333333333,
      "exits": {
       "FLIP": {
-       "n": 17.1,
-       "avg": -2410.4,
-       "contrib": -27.5
+       "n": 15.5,
+       "avg": -2353.0,
+       "contrib": -26.5
       },
       "FORCED_EOD": {
-       "n": 343.1,
-       "avg": -669.8,
-       "contrib": -153.4
+       "n": 316.1,
+       "avg": -695.5,
+       "contrib": -159.6
       },
       "STOP": {
-       "n": 1.2,
-       "avg": -2723.1,
-       "contrib": -2.1
+       "n": 1.1,
+       "avg": -2782.9,
+       "contrib": -2.2
       },
       "TARGET": {
-       "n": 1137.2,
-       "avg": 222.7,
-       "contrib": 169.0
+       "n": 1045.2,
+       "avg": 193.2,
+       "contrib": 146.5
       }
      }
     },
     "test": {
-     "name": "look4_rev9_tgt3_flip1_pan0",
-     "mean": -22.554477026014524,
-     "median": -30.135750361704517,
-     "worst": 4.380616672495627,
-     "std": 16.45639927732886,
-     "pf": 0.8605023017319748,
-     "win": 0.8238100785483523,
+     "name": "w10_pan0_tgt3_6_flip1",
+     "mean": -52.01322526135888,
+     "median": -48.495538017393336,
+     "worst": -30.59978172884289,
+     "std": 21.7473658725859,
+     "pf": 0.7645885997031412,
+     "win": 0.8169852599448514,
+     "pass45": 7,
+     "pass66": 2,
+     "pass80": 2,
+     "pass100": 1,
+     "trades": 604.6666666666666,
+     "exits": {
+      "FLIP": {
+       "n": 4.3,
+       "avg": -2573.8,
+       "contrib": -18.4
+      },
+      "FORCED_EOD": {
+       "n": 110.9,
+       "avg": -1015.3,
+       "contrib": -186.3
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2702.5,
+       "contrib": -2.6
+      },
+      "TARGET": {
+       "n": 488.8,
+       "avg": 192.7,
+       "contrib": 155.8
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan2_tgt3_6_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -46.1678290507257,
+    "train": {
+     "name": "w10_pan2_tgt3_6_flip0",
+     "mean": -40.376734572244665,
+     "median": -39.447607060590556,
+     "worst": -27.731058584636177,
+     "std": 8.252213486256139,
+     "pf": 0.7912845846656733,
+     "win": 0.7779708548218965,
+     "pass45": 4,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1344.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 319.5,
+       "avg": -691.8,
+       "contrib": -164.5
+      },
+      "PANIC": {
+       "n": 5.1,
+       "avg": -5315.7,
+       "contrib": -20.1
+      },
+      "STOP": {
+       "n": 1.3,
+       "avg": -2596.4,
+       "contrib": -2.6
+      },
+      "TARGET": {
+       "n": 1018.1,
+       "avg": 193.9,
+       "contrib": 146.9
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan2_tgt3_6_flip0",
+     "mean": -51.95892352920674,
+     "median": -52.43126420659111,
+     "worst": -23.76734842734125,
+     "std": 13.58965805315871,
+     "pf": 0.7473790013234416,
+     "win": 0.8141891102051478,
+     "pass45": 9,
+     "pass66": 2,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 604.5833333333334,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 113.8,
+       "avg": -979.6,
+       "contrib": -184.3
+      },
+      "PANIC": {
+       "n": 3.0,
+       "avg": -4278.6,
+       "contrib": -21.2
+      },
+      "STOP": {
+       "n": 0.3,
+       "avg": -2804.4,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 487.5,
+       "avg": 192.7,
+       "contrib": 155.4
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan2_tgt2_4_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 20,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -45.033104572949654,
+    "train": {
+     "name": "w20_pan2_tgt2_4_flip1",
+     "mean": -37.409493092188995,
+     "median": -38.78107484269592,
+     "worst": -30.525165365150812,
+     "std": 3.5091053679092203,
+     "pf": 0.7157266528942021,
+     "win": 0.8243237260819889,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1610.25,
+     "exits": {
+      "FLIP": {
+       "n": 10.8,
+       "avg": -2278.1,
+       "contrib": -15.3
+      },
+      "FORCED_EOD": {
+       "n": 288.4,
+       "avg": -645.8,
+       "contrib": -115.7
+      },
+      "PANIC": {
+       "n": 0.9,
+       "avg": -4356.1,
+       "contrib": -2.5
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2588.8,
+       "contrib": -0.9
+      },
+      "TARGET": {
+       "n": 1309.5,
+       "avg": 119.3,
+       "contrib": 97.0
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan2_tgt2_4_flip1",
+     "mean": -52.65671605371032,
+     "median": -50.76722072869917,
+     "worst": -31.515219352590464,
+     "std": 11.474542239017099,
+     "pf": 0.6702153704358507,
+     "win": 0.8599498606630643,
+     "pass45": 8,
+     "pass66": 1,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 668.3333333333334,
+     "exits": {
+      "FLIP": {
+       "n": 1.8,
+       "avg": -2516.4,
+       "contrib": -6.9
+      },
+      "FORCED_EOD": {
+       "n": 92.0,
+       "avg": -994.7,
+       "contrib": -136.9
+      },
+      "PANIC": {
+       "n": 1.4,
+       "avg": -4271.9,
+       "contrib": -9.1
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2680.6,
+       "contrib": -1.7
+      },
+      "TARGET": {
+       "n": 572.7,
+       "avg": 119.1,
+       "contrib": 102.0
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan2_tgt3_6_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -44.91874978389527,
+    "train": {
+     "name": "w10_pan2_tgt3_6_flip1",
+     "mean": -37.666917745022836,
+     "median": -35.237458059974124,
+     "worst": -23.012403695856122,
+     "std": 10.553684849668343,
+     "pf": 0.8082137244218109,
+     "win": 0.7811064581452899,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1388.0833333333333,
+     "exits": {
+      "FLIP": {
+       "n": 14.2,
+       "avg": -2140.0,
+       "contrib": -22.0
+      },
+      "FORCED_EOD": {
+       "n": 317.4,
+       "avg": -658.4,
+       "contrib": -150.6
+      },
+      "PANIC": {
+       "n": 3.3,
+       "avg": -4550.6,
+       "contrib": -10.9
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2480.8,
+       "contrib": -1.0
+      },
+      "TARGET": {
+       "n": 1052.5,
+       "avg": 193.7,
+       "contrib": 146.9
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan2_tgt3_6_flip1",
+     "mean": -52.17058182276771,
+     "median": -52.28236431676823,
+     "worst": -34.37520083376145,
+     "std": 10.191250428500755,
+     "pf": 0.747963687400085,
+     "win": 0.8131735514477819,
+     "pass45": 8,
+     "pass66": 2,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 605.8333333333334,
+     "exits": {
+      "FLIP": {
+       "n": 3.5,
+       "avg": -2450.5,
+       "contrib": -14.2
+      },
+      "FORCED_EOD": {
+       "n": 111.1,
+       "avg": -931.8,
+       "contrib": -170.9
+      },
+      "PANIC": {
+       "n": 3.0,
+       "avg": -4232.8,
+       "contrib": -21.0
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2251.6,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 487.8,
+       "avg": 193.0,
+       "contrib": 155.4
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan0_tgt6_12_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 20,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -44.84507118511819,
+    "train": {
+     "name": "w20_pan0_tgt6_12_flip0",
+     "mean": -39.398697364249635,
+     "median": -36.98371649735391,
+     "worst": -20.186817279689734,
+     "std": 12.966131182157943,
+     "pf": 0.8714121025798964,
+     "win": 0.6534779101022552,
+     "pass45": 3,
+     "pass66": 1,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 800.1666666666666,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 340.5,
+       "avg": -640.2,
+       "contrib": -272.4
+      },
+      "STOP": {
+       "n": 1.2,
+       "avg": -2807.6,
+       "contrib": -4.1
+      },
+      "TARGET": {
+       "n": 458.5,
+       "avg": 413.9,
+       "contrib": 237.2
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan0_tgt6_12_flip0",
+     "mean": -50.29144500598673,
+     "median": -45.99822612592114,
+     "worst": -26.897827899246437,
+     "std": 19.278173402312397,
+     "pf": 0.85969568518061,
+     "win": 0.6945076628185071,
+     "pass45": 7,
+     "pass66": 4,
+     "pass80": 1,
+     "pass100": 0,
+     "trades": 332.4166666666667,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 112.3,
+       "avg": -946.2,
+       "contrib": -319.7
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2756.0,
+       "contrib": -3.5
+      },
+      "TARGET": {
+       "n": 219.7,
+       "avg": 413.6,
+       "contrib": 273.3
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan0_tgt2_4_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 20,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -43.998507622474044,
+    "train": {
+     "name": "w20_pan0_tgt2_4_flip1",
+     "mean": -36.55537732401707,
+     "median": -37.29235983253486,
+     "worst": -30.525165365150812,
+     "std": 4.502669933236068,
+     "pf": 0.7243642511795871,
+     "win": 0.8252752516715461,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1611.5833333333333,
+     "exits": {
+      "FLIP": {
+       "n": 10.7,
+       "avg": -2356.9,
+       "contrib": -15.6
+      },
+      "FORCED_EOD": {
+       "n": 288.5,
+       "avg": -652.9,
+       "contrib": -116.9
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2823.1,
+       "contrib": -1.0
+      },
+      "TARGET": {
+       "n": 1311.8,
+       "avg": 119.1,
+       "contrib": 97.0
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan0_tgt2_4_flip1",
+     "mean": -51.441637920931015,
+     "median": -53.51120074338518,
+     "worst": -31.515219352590464,
+     "std": 7.904636417959458,
+     "pf": 0.6557621340384153,
+     "win": 0.8610919945251556,
+     "pass45": 10,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 662.3333333333334,
+     "exits": {
+      "FLIP": {
+       "n": 1.8,
+       "avg": -2751.4,
+       "contrib": -7.3
+      },
+      "FORCED_EOD": {
+       "n": 91.5,
+       "avg": -1049.7,
+       "contrib": -145.0
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2326.2,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 568.7,
+       "avg": 119.3,
+       "contrib": 102.4
+      }
+     }
+    }
+   },
+   {
+    "name": "w20_pan0_tgt6_12_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 20,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -43.96249907592296,
+    "train": {
+     "name": "w20_pan0_tgt6_12_flip1",
+     "mean": -47.05157334848141,
+     "median": -48.12197491243825,
+     "worst": -21.342454443082485,
+     "std": 10.76892389738792,
+     "pf": 0.838562402750715,
+     "win": 0.6549227155520608,
+     "pass45": 7,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 834.25,
+     "exits": {
+      "FLIP": {
+       "n": 17.1,
+       "avg": -2325.9,
+       "contrib": -47.6
+      },
+      "FORCED_EOD": {
+       "n": 335.7,
+       "avg": -573.1,
+       "contrib": -230.7
+      },
+      "STOP": {
+       "n": 1.5,
+       "avg": -2855.9,
+       "contrib": -5.1
+      },
+      "TARGET": {
+       "n": 479.9,
+       "avg": 410.8,
+       "contrib": 236.3
+      }
+     }
+    },
+    "test": {
+     "name": "w20_pan0_tgt6_12_flip1",
+     "mean": -40.87342480336452,
+     "median": -44.87337320936993,
+     "worst": 2.1074961455141215,
+     "std": 15.400454802067301,
+     "pf": 0.8596515286252526,
+     "win": 0.6967189572631579,
+     "pass45": 6,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 342.75,
+     "exits": {
+      "FLIP": {
+       "n": 2.0,
+       "avg": -2598.7,
+       "contrib": -15.2
+      },
+      "FORCED_EOD": {
+       "n": 112.7,
+       "avg": -897.4,
+       "contrib": -295.0
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2813.0,
+       "contrib": -3.4
+      },
+      "TARGET": {
+       "n": 227.7,
+       "avg": 410.9,
+       "contrib": 272.9
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan2_tgt2_4_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -41.033111907352676,
+    "train": {
+     "name": "w10_pan2_tgt2_4_flip1",
+     "mean": -37.69740041078158,
+     "median": -35.56213387784756,
+     "worst": -30.58164368755043,
+     "std": 6.00362389042284,
+     "pf": 0.7346237750486385,
+     "win": 0.8281087561889929,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1768.0,
+     "exits": {
+      "FLIP": {
+       "n": 11.5,
+       "avg": -2228.6,
+       "contrib": -14.5
+      },
+      "FORCED_EOD": {
+       "n": 304.6,
+       "avg": -671.4,
+       "contrib": -115.7
+      },
+      "PANIC": {
+       "n": 1.7,
+       "avg": -4358.1,
+       "contrib": -4.1
+      },
+      "STOP": {
+       "n": 0.7,
+       "avg": -2663.5,
+       "contrib": -1.0
+      },
+      "TARGET": {
+       "n": 1449.6,
+       "avg": 119.2,
+       "contrib": 97.7
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan2_tgt2_4_flip1",
+     "mean": -44.36882340392378,
+     "median": -44.49369119492039,
+     "worst": -22.699159746370572,
+     "std": 10.154052336241586,
+     "pf": 0.6997678159964315,
+     "win": 0.8648902055346862,
+     "pass45": 6,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 816.5,
+     "exits": {
+      "FLIP": {
+       "n": 4.0,
+       "avg": -2363.6,
+       "contrib": -11.6
+      },
+      "FORCED_EOD": {
+       "n": 106.5,
+       "avg": -930.9,
+       "contrib": -121.4
+      },
+      "PANIC": {
+       "n": 2.2,
+       "avg": -4253.1,
+       "contrib": -11.3
+      },
+      "STOP": {
+       "n": 0.8,
+       "avg": -2662.1,
+       "contrib": -2.7
+      },
+      "TARGET": {
+       "n": 703.0,
+       "avg": 119.4,
+       "contrib": 102.8
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan0_tgt2_4_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -39.244057879108155,
+    "train": {
+     "name": "w10_pan0_tgt2_4_flip0",
+     "mean": -39.6926305840017,
+     "median": -39.07863258731499,
+     "worst": -29.595511560870275,
+     "std": 5.8119296387914545,
+     "pf": 0.7153125584470117,
+     "win": 0.827278453088942,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1718.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 310.2,
+       "avg": -751.2,
+       "contrib": -135.6
+      },
+      "STOP": {
+       "n": 1.1,
+       "avg": -2533.0,
+       "contrib": -1.6
+      },
+      "TARGET": {
+       "n": 1406.8,
+       "avg": 119.1,
+       "contrib": 97.6
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan0_tgt2_4_flip0",
+     "mean": -38.795485174214605,
+     "median": -42.758083329475866,
+     "worst": -13.531675161958661,
+     "std": 10.236996445810016,
+     "pf": 0.7066247159076849,
+     "win": 0.8726465880583372,
+     "pass45": 5,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 807.9166666666666,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 106.1,
+       "avg": -1061.2,
+       "contrib": -139.3
+      },
+      "STOP": {
+       "n": 0.7,
+       "avg": -2775.4,
+       "contrib": -2.3
+      },
+      "TARGET": {
+       "n": 701.2,
+       "avg": 118.8,
+       "contrib": 103.1
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan2_tgt2_4_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -38.49913332346156,
+    "train": {
+     "name": "w30_pan2_tgt2_4_flip1",
+     "mean": -38.06058173739891,
+     "median": -40.21661378859012,
+     "worst": -26.31737907235914,
+     "std": 6.564554981522255,
+     "pf": 0.701711749255999,
+     "win": 0.8162120305892798,
      "pass45": 1,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 668.75,
+     "trades": 1441.5833333333333,
      "exits": {
       "FLIP": {
-       "n": 4.1,
-       "avg": -2492.1,
-       "contrib": -15.2
+       "n": 8.2,
+       "avg": -1947.7,
+       "contrib": -11.0
       },
       "FORCED_EOD": {
-       "n": 120.8,
-       "avg": -1030.8,
-       "contrib": -186.2
+       "n": 275.4,
+       "avg": -620.4,
+       "contrib": -118.5
+      },
+      "PANIC": {
+       "n": 0.7,
+       "avg": -4290.9,
+       "contrib": -2.0
+      },
+      "STOP": {
+       "n": 1.0,
+       "avg": -2779.4,
+       "contrib": -1.9
+      },
+      "TARGET": {
+       "n": 1156.3,
+       "avg": 119.0,
+       "contrib": 95.5
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan2_tgt2_4_flip1",
+     "mean": -38.9376849095242,
+     "median": -37.52540700697388,
+     "worst": -24.986732934989007,
+     "std": 8.31463028320253,
+     "pf": 0.7279848977650012,
+     "win": 0.8513960810753046,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 595.6666666666666,
+     "exits": {
+      "FLIP": {
+       "n": 2.6,
+       "avg": -2727.6,
+       "contrib": -11.8
+      },
+      "FORCED_EOD": {
+       "n": 86.0,
+       "avg": -837.0,
+       "contrib": -120.8
+      },
+      "PANIC": {
+       "n": 0.8,
+       "avg": -4299.4,
+       "contrib": -5.4
       },
       "STOP": {
        "n": 0.4,
-       "avg": -2395.9,
+       "avg": -2799.5,
+       "contrib": -2.0
+      },
+      "TARGET": {
+       "n": 505.9,
+       "avg": 119.2,
+       "contrib": 101.2
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan0_tgt2_4_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -38.39875631245016,
+    "train": {
+     "name": "w10_pan0_tgt2_4_flip1",
+     "mean": -38.06224194596167,
+     "median": -38.66376737773956,
+     "worst": -30.58164368755043,
+     "std": 5.087876708223225,
+     "pf": 0.7173048446463681,
+     "win": 0.8274483272035353,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1770.5833333333333,
+     "exits": {
+      "FLIP": {
+       "n": 12.7,
+       "avg": -2226.5,
+       "contrib": -15.9
+      },
+      "FORCED_EOD": {
+       "n": 305.6,
+       "avg": -688.0,
+       "contrib": -118.7
+      },
+      "STOP": {
+       "n": 0.8,
+       "avg": -2959.5,
+       "contrib": -1.3
+      },
+      "TARGET": {
+       "n": 1451.6,
+       "avg": 119.4,
+       "contrib": 97.9
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan0_tgt2_4_flip1",
+     "mean": -38.735270678938654,
+     "median": -37.16118147409564,
+     "worst": -27.501882421738845,
+     "std": 8.218777029112164,
+     "pf": 0.7337106338786308,
+     "win": 0.8706703534921322,
+     "pass45": 2,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 820.5833333333334,
+     "exits": {
+      "FLIP": {
+       "n": 3.7,
+       "avg": -2276.9,
+       "contrib": -10.4
+      },
+      "FORCED_EOD": {
+       "n": 104.9,
+       "avg": -1004.4,
+       "contrib": -128.4
+      },
+      "STOP": {
+       "n": 0.8,
+       "avg": -2754.7,
+       "contrib": -2.8
+      },
+      "TARGET": {
+       "n": 711.1,
+       "avg": 118.9,
+       "contrib": 103.0
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan0_tgt3_6_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -38.268799135056796,
+    "train": {
+     "name": "w30_pan0_tgt3_6_flip1",
+     "mean": -48.66264662731234,
+     "median": -45.78377632822297,
+     "worst": -34.311564834961,
+     "std": 11.835742673475789,
+     "pf": 0.7549114815671355,
+     "win": 0.7561592639730623,
+     "pass45": 6,
+     "pass66": 1,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1129.75,
+     "exits": {
+      "FLIP": {
+       "n": 10.8,
+       "avg": -2352.9,
+       "contrib": -22.6
+      },
+      "FORCED_EOD": {
+       "n": 292.1,
+       "avg": -635.6,
+       "contrib": -164.3
+      },
+      "STOP": {
+       "n": 1.0,
+       "avg": -2643.2,
+       "contrib": -2.3
+      },
+      "TARGET": {
+       "n": 825.8,
+       "avg": 192.4,
+       "contrib": 140.6
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan0_tgt3_6_flip1",
+     "mean": -27.874951642801253,
+     "median": -27.12734083498451,
+     "worst": -8.173984878655583,
+     "std": 14.41505234206474,
+     "pf": 0.8505894433929037,
+     "win": 0.8061948048887464,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 481.8333333333333,
+     "exits": {
+      "FLIP": {
+       "n": 2.0,
+       "avg": -2599.3,
+       "contrib": -10.8
+      },
+      "FORCED_EOD": {
+       "n": 93.9,
+       "avg": -862.2,
+       "contrib": -168.0
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2569.8,
+       "contrib": -3.1
+      },
+      "TARGET": {
+       "n": 385.3,
+       "avg": 192.9,
+       "contrib": 154.2
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan0_tgt2_4_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -37.34154531098562,
+    "train": {
+     "name": "w30_pan0_tgt2_4_flip1",
+     "mean": -36.86707653334639,
+     "median": -36.890961283630475,
+     "worst": -24.7358040987666,
+     "std": 6.410456732066305,
+     "pf": 0.7243320804356932,
+     "win": 0.8174329250050701,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1438.75,
+     "exits": {
+      "FLIP": {
+       "n": 7.2,
+       "avg": -1914.4,
+       "contrib": -9.5
+      },
+      "FORCED_EOD": {
+       "n": 274.3,
+       "avg": -638.6,
+       "contrib": -121.8
+      },
+      "STOP": {
+       "n": 0.7,
+       "avg": -2981.7,
+       "contrib": -1.4
+      },
+      "TARGET": {
+       "n": 1156.6,
+       "avg": 119.3,
+       "contrib": 95.9
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan0_tgt2_4_flip1",
+     "mean": -37.816014088624854,
+     "median": -36.28948497089954,
+     "worst": -21.496334946191457,
+     "std": 9.606229062728872,
+     "pf": 0.7368647475716552,
+     "win": 0.8536645348210286,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 596.3333333333334,
+     "exits": {
+      "FLIP": {
+       "n": 2.0,
+       "avg": -2706.6,
+       "contrib": -9.1
+      },
+      "FORCED_EOD": {
+       "n": 86.2,
+       "avg": -893.2,
+       "contrib": -129.2
+      },
+      "STOP": {
+       "n": 0.2,
+       "avg": -2897.9,
+       "contrib": -1.2
+      },
+      "TARGET": {
+       "n": 507.8,
+       "avg": 119.5,
+       "contrib": 101.8
+      }
+     }
+    }
+   },
+   {
+    "name": "w10_pan2_tgt2_4_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 10,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -36.880714161568804,
+    "train": {
+     "name": "w10_pan2_tgt2_4_flip0",
+     "mean": -36.01274783388235,
+     "median": -36.70324134774223,
+     "worst": -24.155161576921195,
+     "std": 5.722411717360407,
+     "pf": 0.7283220589795683,
+     "win": 0.8298572901448603,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1737.75,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 307.4,
+       "avg": -706.1,
+       "contrib": -124.9
+      },
+      "PANIC": {
+       "n": 2.7,
+       "avg": -4841.3,
+       "contrib": -7.4
+      },
+      "STOP": {
+       "n": 1.1,
+       "avg": -2604.2,
+       "contrib": -1.6
+      },
+      "TARGET": {
+       "n": 1426.6,
+       "avg": 119.4,
+       "contrib": 98.0
+      }
+     }
+    },
+    "test": {
+     "name": "w10_pan2_tgt2_4_flip0",
+     "mean": -37.74868048925525,
+     "median": -36.40601343902263,
+     "worst": -25.00710632798083,
+     "std": 10.659801727394102,
+     "pf": 0.7426544734663436,
+     "win": 0.8726000563920464,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 823.1666666666666,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 104.5,
+       "avg": -956.0,
+       "contrib": -121.4
+      },
+      "PANIC": {
+       "n": 3.0,
+       "avg": -4325.8,
+       "contrib": -15.8
+      },
+      "STOP": {
+       "n": 1.3,
+       "avg": -2700.2,
+       "contrib": -4.4
+      },
+      "TARGET": {
+       "n": 714.3,
+       "avg": 119.9,
+       "contrib": 104.0
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan2_tgt3_6_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -36.51128274511288,
+    "train": {
+     "name": "w30_pan2_tgt3_6_flip1",
+     "mean": -44.06321418546299,
+     "median": -40.88686944536096,
+     "worst": -31.76551490529516,
+     "std": 10.18309585485641,
+     "pf": 0.7773639292449372,
+     "win": 0.7571208150348725,
+     "pass45": 4,
+     "pass66": 1,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1133.3333333333333,
+     "exits": {
+      "FLIP": {
+       "n": 9.8,
+       "avg": -1978.3,
+       "contrib": -17.0
+      },
+      "FORCED_EOD": {
+       "n": 291.2,
+       "avg": -623.6,
+       "contrib": -160.3
+      },
+      "PANIC": {
+       "n": 1.2,
+       "avg": -4584.5,
+       "contrib": -4.7
+      },
+      "STOP": {
+       "n": 1.2,
+       "avg": -2668.3,
+       "contrib": -2.7
+      },
+      "TARGET": {
+       "n": 830.0,
+       "avg": 192.2,
+       "contrib": 140.8
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan2_tgt3_6_flip1",
+     "mean": -28.959351304762762,
+     "median": -29.022748931371254,
+     "worst": -14.041213279524415,
+     "std": 9.92695765813111,
+     "pf": 0.8406854264171472,
+     "win": 0.805732749579883,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 481.0,
+     "exits": {
+      "FLIP": {
+       "n": 1.9,
+       "avg": -2739.8,
+       "contrib": -10.9
+      },
+      "FORCED_EOD": {
+       "n": 93.7,
+       "avg": -824.4,
+       "contrib": -160.5
+      },
+      "PANIC": {
+       "n": 1.2,
+       "avg": -4337.1,
+       "contrib": -10.5
+      },
+      "STOP": {
+       "n": 0.2,
+       "avg": -2875.5,
        "contrib": -1.5
       },
       "TARGET": {
-       "n": 543.4,
-       "avg": 222.8,
-       "contrib": 181.1
+       "n": 384.0,
+       "avg": 193.6,
+       "contrib": 154.6
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan2_tgt2_4_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -36.34278346145797,
+    "train": {
+     "name": "w30_pan2_tgt2_4_flip0",
+     "mean": -38.623987729432905,
+     "median": -38.83912673350616,
+     "worst": -28.954758886894545,
+     "std": 4.876403366030677,
+     "pf": 0.7133593618566878,
+     "win": 0.8149503517680002,
+     "pass45": 2,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1430.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 281.9,
+       "avg": -655.3,
+       "contrib": -129.2
+      },
+      "PANIC": {
+       "n": 1.2,
+       "avg": -4429.2,
+       "contrib": -3.9
+      },
+      "STOP": {
+       "n": 0.7,
+       "avg": -2618.5,
+       "contrib": -1.2
+      },
+      "TARGET": {
+       "n": 1146.2,
+       "avg": 119.4,
+       "contrib": 95.7
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan2_tgt2_4_flip0",
+     "mean": -34.061579193483034,
+     "median": -30.421704065521467,
+     "worst": -19.25390234935455,
+     "std": 10.455789498948901,
+     "pf": 0.7719304119135197,
+     "win": 0.8559567892678149,
+     "pass45": 2,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 601.5,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 86.2,
+       "avg": -871.3,
+       "contrib": -124.9
+      },
+      "PANIC": {
+       "n": 1.3,
+       "avg": -4287.8,
+       "contrib": -9.5
+      },
+      "STOP": {
+       "n": 0.4,
+       "avg": -2431.4,
+       "contrib": -1.7
+      },
+      "TARGET": {
+       "n": 513.5,
+       "avg": 119.8,
+       "contrib": 102.3
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan0_tgt3_6_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -35.842748608229364,
+    "train": {
+     "name": "w30_pan0_tgt3_6_flip0",
+     "mean": -45.24055853044863,
+     "median": -48.31280373902631,
+     "worst": -24.279756129932164,
+     "std": 7.936935636712435,
+     "pf": 0.7464133163939639,
+     "win": 0.7578738419716635,
+     "pass45": 7,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1105.9166666666667,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 297.4,
+       "avg": -684.3,
+       "contrib": -184.0
+      },
+      "STOP": {
+       "n": 0.6,
+       "avg": -2605.3,
+       "contrib": -1.4
+      },
+      "TARGET": {
+       "n": 807.9,
+       "avg": 192.0,
+       "contrib": 140.2
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan0_tgt3_6_flip0",
+     "mean": -26.4449386860101,
+     "median": -27.650196813147247,
+     "worst": -4.861941107390241,
+     "std": 14.238215489035822,
+     "pf": 0.8481609142606797,
+     "win": 0.8057496580310581,
+     "pass45": 2,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 475.1666666666667,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 95.0,
+       "avg": -894.4,
+       "contrib": -178.8
+      },
+      "STOP": {
+       "n": 0.2,
+       "avg": -2812.3,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 379.9,
+       "avg": 192.7,
+       "contrib": 154.1
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan0_tgt2_4_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 2,
+     "target_max": 4,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -35.753752936854895,
+    "train": {
+     "name": "w30_pan0_tgt2_4_flip0",
+     "mean": -35.92239906537025,
+     "median": -35.240227232027046,
+     "worst": -25.986166246109168,
+     "std": 6.488350756188926,
+     "pf": 0.7322210922907366,
+     "win": 0.81750531029421,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1430.5,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 279.8,
+       "avg": -667.1,
+       "contrib": -130.5
+      },
+      "STOP": {
+       "n": 0.5,
+       "avg": -2823.2,
+       "contrib": -1.0
+      },
+      "TARGET": {
+       "n": 1150.2,
+       "avg": 118.9,
+       "contrib": 95.6
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan0_tgt2_4_flip0",
+     "mean": -35.58510680833953,
+     "median": -33.265701011872835,
+     "worst": -15.16215238125515,
+     "std": 12.050120161287884,
+     "pf": 0.7541113394300019,
+     "win": 0.8561995229686272,
+     "pass45": 3,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 592.0833333333334,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 86.3,
+       "avg": -933.1,
+       "contrib": -136.1
+      },
+      "STOP": {
+       "n": 0.3,
+       "avg": -2660.2,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 505.4,
+       "avg": 119.7,
+       "contrib": 102.2
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan2_tgt3_6_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 3,
+     "target_max": 6,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -34.35639895505053,
+    "train": {
+     "name": "w30_pan2_tgt3_6_flip0",
+     "mean": -39.49346956994545,
+     "median": -38.659734152527065,
+     "worst": -21.034556546750213,
+     "std": 10.99323041122754,
+     "pf": 0.787708702196088,
+     "win": 0.7629992844663169,
+     "pass45": 5,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 1120.8333333333333,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 293.0,
+       "avg": -643.2,
+       "contrib": -168.1
+      },
+      "PANIC": {
+       "n": 2.2,
+       "avg": -4918.0,
+       "contrib": -9.5
+      },
+      "STOP": {
+       "n": 1.3,
+       "avg": -2650.6,
+       "contrib": -3.2
+      },
+      "TARGET": {
+       "n": 824.3,
+       "avg": 192.3,
+       "contrib": 141.4
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan2_tgt3_6_flip0",
+     "mean": -29.219328340155613,
+     "median": -27.70495490843048,
+     "worst": -8.19483307096254,
+     "std": 14.221927855663507,
+     "pf": 0.8473838348956422,
+     "win": 0.8065902687285601,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 480.3333333333333,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 93.8,
+       "avg": -854.3,
+       "contrib": -166.9
+      },
+      "PANIC": {
+       "n": 1.5,
+       "avg": -4370.3,
+       "contrib": -13.6
+      },
+      "STOP": {
+       "n": 0.5,
+       "avg": -2530.3,
+       "contrib": -2.6
+      },
+      "TARGET": {
+       "n": 384.5,
+       "avg": 192.6,
+       "contrib": 154.2
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan2_tgt6_12_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -32.20116862865083,
+    "train": {
+     "name": "w30_pan2_tgt6_12_flip0",
+     "mean": -60.9128030543624,
+     "median": -63.04153599333014,
+     "worst": -35.919643154741415,
+     "std": 11.808860129122627,
+     "pf": 0.791415400088775,
+     "win": 0.6358699538543288,
+     "pass45": 10,
+     "pass66": 4,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 756.4166666666666,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 332.4,
+       "avg": -580.7,
+       "contrib": -255.2
+      },
+      "PANIC": {
+       "n": 4.4,
+       "avg": -5122.2,
+       "contrib": -29.9
+      },
+      "STOP": {
+       "n": 0.9,
+       "avg": -2766.3,
+       "contrib": -3.4
+      },
+      "TARGET": {
+       "n": 418.7,
+       "avg": 411.2,
+       "contrib": 227.6
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan2_tgt6_12_flip0",
+     "mean": -3.489534202939254,
+     "median": -3.3292320623285745,
+     "worst": 14.197347000765461,
+     "std": 12.779390509873021,
+     "pf": 0.9881841980110545,
+     "win": 0.7037968747238822,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 316.0,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 106.8,
+       "avg": -736.3,
+       "contrib": -248.9
+      },
+      "PANIC": {
+       "n": 1.5,
+       "avg": -4265.4,
+       "contrib": -20.2
+      },
+      "STOP": {
+       "n": 0.5,
+       "avg": -2733.0,
+       "contrib": -4.3
+      },
+      "TARGET": {
+       "n": 207.2,
+       "avg": 412.0,
+       "contrib": 270.1
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan0_tgt6_12_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -22.680397014911748,
+    "train": {
+     "name": "w30_pan0_tgt6_12_flip1",
+     "mean": -51.20279436078267,
+     "median": -52.83431595941269,
+     "worst": -26.691064506916174,
+     "std": 12.096173110820489,
+     "pf": 0.8211687980956244,
+     "win": 0.6384801990786224,
+     "pass45": 9,
+     "pass66": 2,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 767.75,
+     "exits": {
+      "FLIP": {
+       "n": 11.2,
+       "avg": -2383.2,
+       "contrib": -34.7
+      },
+      "FORCED_EOD": {
+       "n": 328.3,
+       "avg": -573.0,
+       "contrib": -245.0
+      },
+      "STOP": {
+       "n": 0.3,
+       "avg": -3642.5,
+       "contrib": -1.6
+      },
+      "TARGET": {
+       "n": 427.9,
+       "avg": 412.9,
+       "contrib": 230.1
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan0_tgt6_12_flip1",
+     "mean": 5.842000330959176,
+     "median": 10.712360360078932,
+     "worst": 47.56742515874417,
+     "std": 26.240395620719596,
+     "pf": 1.039512456732718,
+     "win": 0.7115393498458262,
+     "pass45": 1,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 320.0833333333333,
+     "exits": {
+      "FLIP": {
+       "n": 3.1,
+       "avg": -2297.6,
+       "contrib": -22.1
+      },
+      "FORCED_EOD": {
+       "n": 104.5,
+       "avg": -739.9,
+       "contrib": -241.6
+      },
+      "STOP": {
+       "n": 0.2,
+       "avg": -2826.6,
+       "contrib": -2.2
+      },
+      "TARGET": {
+       "n": 212.2,
+       "avg": 410.0,
+       "contrib": 271.9
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan2_tgt6_12_flip1",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.2,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": 20,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.15,
+     "flip_back_prob": 0.9,
+     "max_flips_per_day": 6
+    },
+    "mean": -19.93064735581039,
+    "train": {
+     "name": "w30_pan2_tgt6_12_flip1",
+     "mean": -52.54893093441015,
+     "median": -51.20517317355688,
+     "worst": -33.53267007485866,
+     "std": 13.951960555921685,
+     "pf": 0.8249842426967424,
+     "win": 0.6364918674103178,
+     "pass45": 9,
+     "pass66": 2,
+     "pass80": 1,
+     "pass100": 0,
+     "trades": 772.8333333333334,
+     "exits": {
+      "FLIP": {
+       "n": 11.2,
+       "avg": -2106.3,
+       "contrib": -30.4
+      },
+      "FORCED_EOD": {
+       "n": 328.3,
+       "avg": -552.5,
+       "contrib": -234.7
+      },
+      "PANIC": {
+       "n": 2.2,
+       "avg": -4736.5,
+       "contrib": -13.8
+      },
+      "STOP": {
+       "n": 0.7,
+       "avg": -2822.9,
+       "contrib": -2.4
+      },
+      "TARGET": {
+       "n": 430.4,
+       "avg": 411.0,
+       "contrib": 228.9
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan2_tgt6_12_flip1",
+     "mean": 12.687636222789374,
+     "median": 13.25092409848746,
+     "worst": 35.05222718441039,
+     "std": 21.0968530041762,
+     "pf": 1.049502917025904,
+     "win": 0.7138834643109461,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 323.9166666666667,
+     "exits": {
+      "FLIP": {
+       "n": 2.8,
+       "avg": -2154.3,
+       "contrib": -18.8
+      },
+      "FORCED_EOD": {
+       "n": 104.0,
+       "avg": -689.7,
+       "contrib": -221.5
+      },
+      "PANIC": {
+       "n": 1.3,
+       "avg": -4226.9,
+       "contrib": -17.4
+      },
+      "STOP": {
+       "n": 0.3,
+       "avg": -3057.2,
+       "contrib": -3.1
+      },
+      "TARGET": {
+       "n": 215.4,
+       "avg": 411.6,
+       "contrib": 273.7
+      }
+     }
+    }
+   },
+   {
+    "name": "w30_pan0_tgt6_12_flip0",
+    "params": {
+     "contracts_fixed": 1,
+     "size2_prob": 0.5,
+     "slippage_ticks_per_side": 1.0,
+     "cut_winner_min": 1.0,
+     "remove_before_drag": false,
+     "entry_lookback": 30,
+     "drag_prob": 0.1,
+     "remove_prob": 0.95,
+     "revenge_prob": 0.0,
+     "cut_winner_prob": 0.0,
+     "cut_winner_max": 2.5,
+     "panic_prob": 0.0,
+     "panic_pain_min": 0.8,
+     "stop_min": 40,
+     "stop_max": 80,
+     "target_min": 6,
+     "target_max": 12,
+     "drag_min": 40,
+     "drag_max": 80,
+     "remove_mae_min": 0.0,
+     "flip_speed_pts": null,
+     "flip_speed_bars": 3,
+     "flip_prob": 0.0,
+     "flip_back_prob": 0.0,
+     "max_flips_per_day": 6
+    },
+    "mean": -18.670010532676066,
+    "train": {
+     "name": "w30_pan0_tgt6_12_flip0",
+     "mean": -42.47157869148496,
+     "median": -42.470279710791395,
+     "worst": -26.661225999553615,
+     "std": 10.514186770204537,
+     "pf": 0.8499023113256527,
+     "win": 0.6376674164106726,
+     "pass45": 5,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 747.3333333333334,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 332.6,
+       "avg": -599.4,
+       "contrib": -266.7
+      },
+      "STOP": {
+       "n": 0.9,
+       "avg": -2955.3,
+       "contrib": -3.6
+      },
+      "TARGET": {
+       "n": 413.8,
+       "avg": 411.7,
+       "contrib": 228.0
+      }
+     }
+    },
+    "test": {
+     "name": "w30_pan0_tgt6_12_flip0",
+     "mean": 5.131557626132826,
+     "median": 11.618262748400618,
+     "worst": 28.89378625323803,
+     "std": 18.68926593107469,
+     "pf": 1.0431705032674543,
+     "win": 0.7057583872328673,
+     "pass45": 0,
+     "pass66": 0,
+     "pass80": 0,
+     "pass100": 0,
+     "trades": 314.4166666666667,
+     "exits": {
+      "FORCED_EOD": {
+       "n": 107.2,
+       "avg": -774.0,
+       "contrib": -264.0
+      },
+      "STOP": {
+       "n": 0.2,
+       "avg": -2743.3,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 207.0,
+       "avg": 411.3,
+       "contrib": 270.8
       }
      }
     }
@@ -13054,428 +13579,86 @@
      "flip_back_prob": 0.9,
      "max_flips_per_day": 6
     },
-    "mean": -15.896065622470779,
+    "mean": -13.798738734497483,
     "train": {
      "name": "v13",
-     "mean": -10.947009063896912,
-     "median": -11.944565048189615,
-     "worst": 4.609267069186899,
-     "std": 11.662245148971621,
-     "pf": 0.9357002650069043,
-     "win": 0.7870644040999454,
+     "mean": -16.468966610181088,
+     "median": -15.289398281569802,
+     "worst": 2.9399532369353985,
+     "std": 9.550573451784482,
+     "pf": 0.9186527007523535,
+     "win": 0.7883311783316168,
      "pass45": 0,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 1534.5833333333333,
+     "trades": 1536.5833333333333,
      "exits": {
       "FLIP": {
-       "n": 16.8,
-       "avg": -2166.7,
-       "contrib": -23.6
+       "n": 17.1,
+       "avg": -2201.0,
+       "contrib": -24.5
       },
       "FORCED_EOD": {
-       "n": 341.6,
-       "avg": -617.9,
-       "contrib": -137.5
+       "n": 340.1,
+       "avg": -618.4,
+       "contrib": -136.9
       },
       "PANIC": {
-       "n": 7.2,
-       "avg": -3478.9,
-       "contrib": -16.2
+       "n": 7.5,
+       "avg": -3515.1,
+       "contrib": -17.2
       },
       "STOP": {
-       "n": 1.7,
-       "avg": -2655.5,
-       "contrib": -2.9
+       "n": 2.3,
+       "avg": -2503.7,
+       "contrib": -3.7
       },
       "TARGET": {
-       "n": 1167.4,
-       "avg": 223.0,
-       "contrib": 169.6
+       "n": 1169.7,
+       "avg": 217.9,
+       "contrib": 165.8
       }
      }
     },
     "test": {
      "name": "v13",
-     "mean": -20.845122181044648,
-     "median": -21.808616968084195,
-     "worst": 8.187856772885073,
-     "std": 14.264095139131609,
-     "pf": 0.9034813842145961,
-     "win": 0.8166550390973871,
+     "mean": -11.12851085881388,
+     "median": -8.14067342279532,
+     "worst": 12.867096948384642,
+     "std": 14.634927094200393,
+     "pf": 0.9769197028626632,
+     "win": 0.8236217643358233,
      "pass45": 0,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 685.3333333333334,
+     "trades": 695.6666666666666,
      "exits": {
       "FLIP": {
-       "n": 4.0,
-       "avg": -2511.2,
-       "contrib": -14.7
+       "n": 4.6,
+       "avg": -2579.5,
+       "contrib": -17.0
       },
       "FORCED_EOD": {
-       "n": 121.8,
-       "avg": -847.7,
-       "contrib": -150.7
+       "n": 118.8,
+       "avg": -797.0,
+       "contrib": -136.1
       },
       "PANIC": {
-       "n": 6.8,
-       "avg": -3284.8,
-       "contrib": -32.8
+       "n": 6.4,
+       "avg": -3343.1,
+       "contrib": -30.8
       },
       "STOP": {
-       "n": 0.7,
-       "avg": -2649.5,
-       "contrib": -2.6
+       "n": 1.1,
+       "avg": -2588.8,
+       "contrib": -4.0
       },
       "TARGET": {
-       "n": 552.0,
-       "avg": 223.8,
-       "contrib": 180.3
-      }
-     }
-    }
-   },
-   {
-    "name": "fade",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 4,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6,
-     "entry_mode": "fade"
-    },
-    "mean": -10.075452565774164,
-    "train": {
-     "name": "fade",
-     "mean": -8.88905443962294,
-     "median": -7.518656808273841,
-     "worst": 6.847807121138613,
-     "std": 9.054874608744209,
-     "pf": 0.9416598827734834,
-     "win": 0.7951642270765346,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1585.9166666666667,
-     "exits": {
-      "FLIP": {
-       "n": 18.3,
-       "avg": -2339.6,
-       "contrib": -27.0
-      },
-      "FORCED_EOD": {
-       "n": 337.0,
-       "avg": -620.2,
-       "contrib": -131.8
-      },
-      "PANIC": {
-       "n": 9.0,
-       "avg": -3478.2,
-       "contrib": -19.7
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2603.4,
-       "contrib": -1.6
-      },
-      "TARGET": {
-       "n": 1220.6,
-       "avg": 222.7,
-       "contrib": 171.4
-      }
-     }
-    },
-    "test": {
-     "name": "fade",
-     "mean": -11.261850691925389,
-     "median": -11.218952922760089,
-     "worst": 2.591785378810906,
-     "std": 10.358357290389293,
-     "pf": 0.9450219289947446,
-     "win": 0.8203563662082964,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 669.8333333333334,
-     "exits": {
-      "FLIP": {
-       "n": 3.2,
-       "avg": -2169.2,
-       "contrib": -10.5
-      },
-      "FORCED_EOD": {
-       "n": 117.2,
-       "avg": -882.4,
-       "contrib": -154.5
-      },
-      "PANIC": {
-       "n": 5.1,
-       "avg": -3104.1,
-       "contrib": -23.6
-      },
-      "STOP": {
-       "n": 1.0,
-       "avg": -2548.4,
-       "contrib": -3.8
-      },
-      "TARGET": {
-       "n": 543.3,
-       "avg": 223.5,
-       "contrib": 181.3
-      }
-     }
-    }
-   },
-   {
-    "name": "fade_look8",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 8,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6,
-     "entry_mode": "fade"
-    },
-    "mean": -2.3178857269676243,
-    "train": {
-     "name": "fade_look8",
-     "mean": -6.67874164884163,
-     "median": -5.883444417876131,
-     "worst": 4.691169518771113,
-     "std": 5.494431639796195,
-     "pf": 0.962151538883906,
-     "win": 0.7958902409693307,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1455.3333333333333,
-     "exits": {
-      "FLIP": {
-       "n": 14.8,
-       "avg": -2389.6,
-       "contrib": -24.2
-      },
-      "FORCED_EOD": {
-       "n": 314.0,
-       "avg": -625.2,
-       "contrib": -134.9
-      },
-      "PANIC": {
-       "n": 6.9,
-       "avg": -3421.1,
-       "contrib": -16.3
-      },
-      "STOP": {
-       "n": 1.4,
-       "avg": -2596.4,
-       "contrib": -2.5
-      },
-      "TARGET": {
-       "n": 1118.2,
-       "avg": 222.9,
-       "contrib": 171.3
-      }
-     }
-    },
-    "test": {
-     "name": "fade_look8",
-     "mean": 2.042970194906381,
-     "median": 0.6078951852735903,
-     "worst": 18.889469146946503,
-     "std": 10.997370815649468,
-     "pf": 1.0059990308592175,
-     "win": 0.8313813551641611,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 648.25,
-     "exits": {
-      "FLIP": {
-       "n": 3.9,
-       "avg": -2278.7,
-       "contrib": -13.8
-      },
-      "FORCED_EOD": {
-       "n": 106.5,
-       "avg": -896.1,
-       "contrib": -147.2
-      },
-      "PANIC": {
-       "n": 4.2,
-       "avg": -2851.5,
-       "contrib": -18.3
-      },
-      "STOP": {
-       "n": 0.4,
-       "avg": -2710.9,
-       "contrib": -1.7
-      },
-      "TARGET": {
-       "n": 533.2,
-       "avg": 223.0,
-       "contrib": 183.4
-      }
-     }
-    }
-   },
-   {
-    "name": "fade_look",
-    "params": {
-     "contracts_fixed": 1,
-     "size2_prob": 0.5,
-     "slippage_ticks_per_side": 0.0,
-     "cut_winner_min": 1.0,
-     "remove_before_drag": false,
-     "entry_lookback": 20,
-     "drag_prob": 0.1,
-     "remove_prob": 0.95,
-     "revenge_prob": 0.9,
-     "cut_winner_prob": 0.0,
-     "cut_winner_max": 2.5,
-     "panic_prob": 0.2,
-     "panic_pain_min": 0.8,
-     "stop_min": 40,
-     "stop_max": 80,
-     "target_min": 3,
-     "target_max": 6,
-     "drag_min": 40,
-     "drag_max": 80,
-     "remove_mae_min": 0.0,
-     "flip_speed_pts": 20,
-     "flip_speed_bars": 3,
-     "flip_prob": 0.15,
-     "flip_back_prob": 0.9,
-     "max_flips_per_day": 6,
-     "entry_mode": "fade"
-    },
-    "mean": 1.2312387696169516,
-    "train": {
-     "name": "fade_look",
-     "mean": -3.1621931493537745,
-     "median": -0.771964507082268,
-     "worst": 7.745404156185994,
-     "std": 6.586040145770274,
-     "pf": 0.9839554734472504,
-     "win": 0.7976185641012297,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 1358.0,
-     "exits": {
-      "FLIP": {
-       "n": 12.6,
-       "avg": -2147.8,
-       "contrib": -19.9
-      },
-      "FORCED_EOD": {
-       "n": 293.8,
-       "avg": -625.7,
-       "contrib": -135.3
-      },
-      "PANIC": {
-       "n": 6.2,
-       "avg": -3460.5,
-       "contrib": -15.9
-      },
-      "STOP": {
-       "n": 1.3,
-       "avg": -2972.9,
-       "contrib": -2.9
-      },
-      "TARGET": {
-       "n": 1044.1,
-       "avg": 222.4,
-       "contrib": 171.0
-      }
-     }
-    },
-    "test": {
-     "name": "fade_look",
-     "mean": 5.624670688587678,
-     "median": 1.583935762712524,
-     "worst": 26.621108966809718,
-     "std": 14.299828320470098,
-     "pf": 0.9938755130567261,
-     "win": 0.8355387432135055,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 559.9166666666666,
-     "exits": {
-      "FLIP": {
-       "n": 2.8,
-       "avg": -2003.0,
-       "contrib": -9.8
-      },
-      "FORCED_EOD": {
-       "n": 87.7,
-       "avg": -929.8,
-       "contrib": -145.6
-      },
-      "PANIC": {
-       "n": 4.2,
-       "avg": -2871.5,
-       "contrib": -21.4
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -3042.3,
-       "contrib": -2.7
-      },
-      "TARGET": {
-       "n": 464.8,
-       "avg": 223.3,
-       "contrib": 185.3
+       "n": 564.7,
+       "avg": 218.2,
+       "contrib": 177.1
       }
      }
     }
@@ -14296,11 +14479,11 @@
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -8.124880334729376,
-     "median": -8.061049370755766,
-     "worst": 8.804350658929911,
+     "mean": -13.124880334729378,
+     "median": -13.061049370755766,
+     "worst": 3.8043506589299114,
      "std": 9.184422818916946,
-     "pf": 0.9615326640023723,
+     "pf": 0.9340861818351931,
      "win": 0.7889005988602786,
      "pass45": 0,
      "pass66": 0,
@@ -14310,196 +14493,37 @@
      "exits": {
       "FLIP": {
        "n": 14.9,
-       "avg": -2138.1,
+       "avg": -2143.1,
        "contrib": -20.8
       },
       "FORCED_EOD": {
        "n": 341.1,
-       "avg": -620.2,
-       "contrib": -137.4
+       "avg": -625.2,
+       "contrib": -138.6
       },
       "PANIC": {
        "n": 8.3,
-       "avg": -3418.3,
-       "contrib": -18.4
+       "avg": -3423.3,
+       "contrib": -18.5
       },
       "STOP": {
        "n": 0.8,
-       "avg": -2648.9,
+       "avg": -2653.9,
        "contrib": -1.3
       },
       "TARGET": {
        "n": 1174.2,
-       "avg": 222.7,
-       "contrib": 169.9
+       "avg": 217.7,
+       "contrib": 166.1
       }
      }
     },
     {
-     "name": "hold_w3",
+     "name": "v14_slip1",
      "params": {
       "contracts_fixed": 1,
       "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 3,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 4.7295604724896005,
-     "median": 5.273842663842522,
-     "worst": 9.529535998692285,
-     "std": 1.9605323860821098,
-     "pf": 1.011333623891893,
-     "win": 0.5085556344686187,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 385.8,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 385.0,
-       "avg": 10.8,
-       "contrib": 10.8
-      },
-      "STOP": {
-       "n": 0.8,
-       "avg": -2912.7,
-       "contrib": -6.0
-      }
-     }
-    },
-    {
-     "name": "hold_w6",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 6,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": -17.803627532875655,
-     "median": -17.24025974025974,
-     "worst": -4.2772113523975515,
-     "std": 6.956226251734211,
-     "pf": 0.9633287292817679,
-     "win": 0.5088699301791924,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 386.15,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 384.9,
-       "avg": -9.1,
-       "contrib": -9.0
-      },
-      "STOP": {
-       "n": 1.3,
-       "avg": -2708.9,
-       "contrib": -8.8
-      }
-     }
-    },
-    {
-     "name": "hold_w10",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 10,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 38.329440496162455,
-     "median": 40.1948051948052,
-     "worst": 49.57420331581531,
-     "std": 6.108099223953553,
-     "pf": 1.090835717954362,
-     "win": 0.49805698441294827,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 385.7,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 384.9,
-       "avg": 45.0,
-       "contrib": 44.9
-      },
-      "STOP": {
-       "n": 0.9,
-       "avg": -2998.4,
-       "contrib": -6.6
-      }
-     }
-    },
-    {
-     "name": "hold_w20",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
+      "slippage_ticks_per_side": 1.0,
       "cut_winner_min": 1.0,
       "remove_before_drag": false,
       "entry_lookback": 20,
@@ -14512,149 +14536,53 @@
       "panic_pain_min": 0.8,
       "stop_min": 40,
       "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
+      "target_min": 3,
+      "target_max": 6,
       "drag_min": 40,
       "drag_max": 80,
       "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
+      "flip_speed_pts": 20,
       "flip_speed_bars": 3,
-      "flip_prob": 0.0,
+      "flip_prob": 0.15,
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -28.416559328817698,
-     "median": -25.357142857142858,
-     "worst": -24.97110316940487,
-     "std": 6.7362629001494465,
-     "pf": 0.9444839351720216,
-     "win": 0.48002151983053293,
-     "pass45": 1,
+     "mean": -49.65220046194439,
+     "median": -49.74019623764383,
+     "worst": -36.816747078104974,
+     "std": 6.059459706549169,
+     "pf": 0.7432901630193733,
+     "win": 0.7621269520775712,
+     "pass45": 15,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
-     "trades": 385.4,
+     "trades": 1222.45,
      "exits": {
+      "FLIP": {
+       "n": 11.4,
+       "avg": -2415.0,
+       "contrib": -22.5
+      },
       "FORCED_EOD": {
-       "n": 384.7,
-       "avg": -24.0,
-       "contrib": -23.9
+       "n": 304.2,
+       "avg": -672.9,
+       "contrib": -167.5
       },
       "STOP": {
-       "n": 0.7,
-       "avg": -2475.4,
-       "contrib": -4.5
+       "n": 0.9,
+       "avg": -2712.0,
+       "contrib": -2.0
+      },
+      "TARGET": {
+       "n": 905.9,
+       "avg": 192.1,
+       "contrib": 142.4
       }
      }
     },
     {
-     "name": "hold_w30",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 30,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": -1.2460695013349334,
-     "median": 0.032467532467532464,
-     "worst": 2.7216452156841546,
-     "std": 4.7076245229204945,
-     "pf": 1.0000757747973024,
-     "win": 0.4933820022475284,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 385.3,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 384.8,
-       "avg": 2.2,
-       "contrib": 2.2
-      },
-      "STOP": {
-       "n": 0.4,
-       "avg": -2949.5,
-       "contrib": -3.4
-      }
-     }
-    },
-    {
-     "name": "hold_w45",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 45,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 78.57035825316125,
-     "median": 78.6038961038961,
-     "worst": 81.90410800286767,
-     "std": 1.5856047318377637,
-     "pf": 1.2142857142857142,
-     "win": 0.5060964985263092,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 385.5,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 384.9,
-       "avg": 82.6,
-       "contrib": 82.5
-      },
-      "STOP": {
-       "n": 0.6,
-       "avg": -2498.8,
-       "contrib": -3.9
-      }
-     }
-    },
-    {
-     "name": "w20_tgt3",
+     "name": "v14_slip0",
      "params": {
       "contracts_fixed": 1,
       "size2_prob": 0.5,
@@ -14682,13 +14610,13 @@
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -20.43438355067382,
-     "median": -23.180856309281353,
-     "worst": 5.8746880628087705,
+     "mean": -25.43438355067382,
+     "median": -28.180856309281353,
+     "worst": 0.8746880628087702,
      "std": 12.533420112818767,
-     "pf": 0.8779560261111592,
+     "pf": 0.8525260012468985,
      "win": 0.7661396127462466,
-     "pass45": 0,
+     "pass45": 1,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
@@ -14696,23 +14624,23 @@
      "exits": {
       "FLIP": {
        "n": 13.7,
-       "avg": -2419.1,
+       "avg": -2424.1,
        "contrib": -26.8
       },
       "FORCED_EOD": {
        "n": 305.3,
-       "avg": -633.8,
-       "contrib": -156.8
+       "avg": -638.8,
+       "contrib": -158.1
       },
       "STOP": {
        "n": 0.9,
-       "avg": -2675.7,
+       "avg": -2680.7,
        "contrib": -2.0
       },
       "TARGET": {
        "n": 913.9,
-       "avg": 223.1,
-       "contrib": 165.2
+       "avg": 218.1,
+       "contrib": 161.5
       }
      }
     }
@@ -14747,210 +14675,51 @@
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -37.66833023427193,
-     "median": -37.18706049781367,
-     "worst": -2.954910396447958,
+     "mean": -42.668330234271934,
+     "median": -42.18706049781367,
+     "worst": -7.954910396447958,
      "std": 17.06040230885121,
-     "pf": 0.8311270970369355,
+     "pf": 0.8087399915734788,
      "win": 0.8048430795174004,
-     "pass45": 6,
+     "pass45": 9,
      "pass66": 2,
-     "pass80": 0,
+     "pass80": 1,
      "pass100": 0,
      "trades": 1251.3,
      "exits": {
       "FLIP": {
        "n": 11.3,
-       "avg": -2332.6,
+       "avg": -2337.6,
        "contrib": -21.0
       },
       "FORCED_EOD": {
        "n": 234.1,
-       "avg": -821.6,
-       "contrib": -153.7
+       "avg": -826.6,
+       "contrib": -154.6
       },
       "PANIC": {
        "n": 13.0,
-       "avg": -3494.1,
-       "contrib": -36.3
+       "avg": -3499.1,
+       "contrib": -36.4
       },
       "STOP": {
        "n": 1.6,
-       "avg": -2520.7,
+       "avg": -2525.7,
        "contrib": -3.1
       },
       "TARGET": {
        "n": 991.4,
-       "avg": 223.2,
-       "contrib": 176.9
+       "avg": 218.2,
+       "contrib": 172.9
       }
      }
     },
     {
-     "name": "hold_w3",
+     "name": "v14_slip1",
      "params": {
       "contracts_fixed": 1,
       "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 3,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 77.7257403991496,
-     "median": 78.45330739299611,
-     "worst": 87.05706400940686,
-     "std": 6.1806975509238296,
-     "pf": 1.1452106589845157,
-     "win": 0.5092186518641137,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 257.65,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 257.0,
-       "avg": 85.9,
-       "contrib": 85.7
-      },
-      "STOP": {
-       "n": 0.7,
-       "avg": -3152.0,
-       "contrib": -8.0
-      }
-     }
-    },
-    {
-     "name": "hold_w6",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 6,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 63.67041577224704,
-     "median": 64.10505836575875,
-     "worst": 80.17059174062175,
-     "std": 5.410631052741556,
-     "pf": 1.1191250903832248,
-     "win": 0.4860320679246568,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 257.7,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 257.0,
-       "avg": 70.7,
-       "contrib": 70.5
-      },
-      "STOP": {
-       "n": 0.7,
-       "avg": -2524.1,
-       "contrib": -6.9
-      }
-     }
-    },
-    {
-     "name": "hold_w10",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 10,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 46.44187067390893,
-     "median": 45.282101167315176,
-     "worst": 64.61887019268752,
-     "std": 6.73603385190246,
-     "pf": 1.0849452554744525,
-     "win": 0.533473702770599,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 257.65,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 256.9,
-       "avg": 53.8,
-       "contrib": 53.6
-      },
-      "STOP": {
-       "n": 0.7,
-       "avg": -2643.7,
-       "contrib": -7.2
-      }
-     }
-    },
-    {
-     "name": "hold_w20",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
+      "slippage_ticks_per_side": 1.0,
       "cut_winner_min": 1.0,
       "remove_before_drag": false,
       "entry_lookback": 20,
@@ -14963,149 +14732,53 @@
       "panic_pain_min": 0.8,
       "stop_min": 40,
       "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
+      "target_min": 3,
+      "target_max": 6,
       "drag_min": 40,
       "drag_max": 80,
       "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
+      "flip_speed_pts": 20,
       "flip_speed_bars": 3,
-      "flip_prob": 0.0,
+      "flip_prob": 0.15,
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -101.42018057645916,
-     "median": -99.90272373540856,
-     "worst": -94.245877709401,
-     "std": 6.652320009831202,
-     "pf": 0.8283039371395134,
-     "win": 0.4897098010662394,
+     "mean": -65.04232918396033,
+     "median": -64.57771139993194,
+     "worst": -46.846939133391075,
+     "std": 12.25868935362899,
+     "pf": 0.700845134363254,
+     "win": 0.7913825599294962,
      "pass45": 20,
-     "pass66": 20,
-     "pass80": 20,
-     "pass100": 3,
-     "trades": 257.5,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 257.0,
-       "avg": -96.2,
-       "contrib": -96.0
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -2767.3,
-       "contrib": -5.4
-      }
-     }
-    },
-    {
-     "name": "hold_w30",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 30,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": -63.280835343618584,
-     "median": -66.05058365758755,
-     "worst": -46.17913165484354,
-     "std": 6.363903844870693,
-     "pf": 0.8763318459156725,
-     "win": 0.49805824219451955,
-     "pass45": 20,
-     "pass66": 13,
-     "pass80": 0,
+     "pass66": 10,
+     "pass80": 2,
      "pass100": 0,
-     "trades": 257.5,
+     "trades": 972.45,
      "exits": {
+      "FLIP": {
+       "n": 8.9,
+       "avg": -2520.9,
+       "contrib": -23.1
+      },
       "FORCED_EOD": {
-       "n": 256.7,
-       "avg": -54.9,
-       "contrib": -54.7
+       "n": 202.4,
+       "avg": -914.3,
+       "contrib": -190.3
       },
       "STOP": {
-       "n": 0.8,
-       "avg": -2746.7,
-       "contrib": -8.5
+       "n": 0.7,
+       "avg": -2909.7,
+       "contrib": -2.1
+      },
+      "TARGET": {
+       "n": 760.4,
+       "avg": 192.6,
+       "contrib": 150.6
       }
      }
     },
     {
-     "name": "hold_w45",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 45,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": -160.50386985388718,
-     "median": -162.939453125,
-     "worst": -145.26034971288172,
-     "std": 4.95992594678938,
-     "pf": 0.7076909600560617,
-     "win": 0.48117549929493564,
-     "pass45": 20,
-     "pass66": 20,
-     "pass80": 20,
-     "pass100": 20,
-     "trades": 256.35,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 255.8,
-       "avg": -155.4,
-       "contrib": -155.1
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -2537.0,
-       "contrib": -5.4
-      }
-     }
-    },
-    {
-     "name": "w20_tgt3",
+     "name": "v14_slip0",
      "params": {
       "contracts_fixed": 1,
       "size2_prob": 0.5,
@@ -15133,37 +14806,37 @@
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -32.54961018847156,
-     "median": -32.17059283840225,
-     "worst": -14.0665697043462,
+     "mean": -37.54961018847156,
+     "median": -37.17059283840225,
+     "worst": -19.066569704346197,
      "std": 12.068598625895916,
-     "pf": 0.8447520688406294,
+     "pf": 0.8214881120796512,
      "win": 0.7955072362146991,
-     "pass45": 2,
-     "pass66": 0,
+     "pass45": 6,
+     "pass66": 1,
      "pass80": 0,
      "pass100": 0,
      "trades": 979.45,
      "exits": {
       "FLIP": {
        "n": 8.2,
-       "avg": -2403.7,
-       "contrib": -20.1
+       "avg": -2408.7,
+       "contrib": -20.2
       },
       "FORCED_EOD": {
        "n": 204.1,
-       "avg": -881.6,
-       "contrib": -183.7
+       "avg": -886.6,
+       "contrib": -184.7
       },
       "STOP": {
        "n": 1.0,
-       "avg": -2742.6,
+       "avg": -2747.6,
        "contrib": -2.8
       },
       "TARGET": {
        "n": 766.1,
-       "avg": 222.7,
-       "contrib": 174.2
+       "avg": 217.7,
+       "contrib": 170.3
       }
      }
     }
@@ -15198,13 +14871,13 @@
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -6.185450260689665,
-     "median": -3.540075909456517,
-     "worst": 11.66015682548709,
+     "mean": -11.185450260689665,
+     "median": -8.540075909456519,
+     "worst": 6.66015682548709,
      "std": 15.555253781729817,
-     "pf": 0.9793620456502201,
+     "pf": 0.9527582550948946,
      "win": 0.8237609798821774,
-     "pass45": 1,
+     "pass45": 2,
      "pass66": 0,
      "pass80": 0,
      "pass100": 0,
@@ -15212,196 +14885,37 @@
      "exits": {
       "FLIP": {
        "n": 4.0,
-       "avg": -2557.4,
+       "avg": -2562.4,
        "contrib": -14.8
       },
       "FORCED_EOD": {
        "n": 119.1,
-       "avg": -812.6,
-       "contrib": -138.4
+       "avg": -817.6,
+       "contrib": -139.2
       },
       "PANIC": {
        "n": 6.8,
-       "avg": -3185.4,
+       "avg": -3190.4,
        "contrib": -31.0
       },
       "STOP": {
        "n": 0.8,
-       "avg": -2584.2,
+       "avg": -2589.2,
        "contrib": -2.8
       },
       "TARGET": {
        "n": 568.6,
-       "avg": 222.8,
-       "contrib": 181.2
+       "avg": 217.8,
+       "contrib": 177.1
       }
      }
     },
     {
-     "name": "hold_w3",
+     "name": "v14_slip1",
      "params": {
       "contracts_fixed": 1,
       "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 3,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 112.16733215455315,
-     "median": 114.32692307692308,
-     "worst": 116.63318554912503,
-     "std": 6.390168087712421,
-     "pf": 1.2161425195419016,
-     "win": 0.5303170874926599,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 130.3,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 130.0,
-       "avg": 118.2,
-       "contrib": 118.0
-      },
-      "STOP": {
-       "n": 0.3,
-       "avg": -2522.4,
-       "contrib": -5.8
-      }
-     }
-    },
-    {
-     "name": "hold_w6",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 6,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 130.04445759375835,
-     "median": 132.69230769230768,
-     "worst": 141.12871406801565,
-     "std": 6.2708876131436835,
-     "pf": 1.2540500736377025,
-     "win": 0.5450445292620865,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 130.45,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 130.0,
-       "avg": 140.0,
-       "contrib": 139.5
-      },
-      "STOP": {
-       "n": 0.5,
-       "avg": -2739.7,
-       "contrib": -9.5
-      }
-     }
-    },
-    {
-     "name": "hold_w10",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 10,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": -70.26820244544129,
-     "median": -71.15384615384616,
-     "worst": -43.18758762889005,
-     "std": 8.668086307170947,
-     "pf": 0.8849502487562189,
-     "win": 0.476793893129771,
-     "pass45": 19,
-     "pass66": 18,
-     "pass80": 2,
-     "pass100": 0,
-     "trades": 130.35,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 129.9,
-       "avg": -61.6,
-       "contrib": -61.4
-      },
-      "STOP": {
-       "n": 0.4,
-       "avg": -2871.0,
-       "contrib": -8.8
-      }
-     }
-    },
-    {
-     "name": "hold_w20",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
+      "slippage_ticks_per_side": 1.0,
       "cut_winner_min": 1.0,
       "remove_before_drag": false,
       "entry_lookback": 20,
@@ -15414,149 +14928,53 @@
       "panic_pain_min": 0.8,
       "stop_min": 40,
       "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
+      "target_min": 3,
+      "target_max": 6,
       "drag_min": 40,
       "drag_max": 80,
       "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
+      "flip_speed_pts": 20,
       "flip_speed_bars": 3,
-      "flip_prob": 0.0,
+      "flip_prob": 0.15,
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -12.897459659842184,
-     "median": -11.346153846153847,
-     "worst": 18.436460606225907,
-     "std": 13.724031530903263,
-     "pf": 0.9789923446679722,
-     "win": 0.538312292033666,
-     "pass45": 1,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 130.5,
+     "mean": -74.26558261877167,
+     "median": -73.35659641564105,
+     "worst": -34.40755909112467,
+     "std": 19.638725031310486,
+     "pf": 0.6762098474082433,
+     "win": 0.7976136863887129,
+     "pass45": 19,
+     "pass66": 14,
+     "pass80": 7,
+     "pass100": 2,
+     "trades": 511.85,
      "exits": {
-      "FORCED_EOD": {
-       "n": 129.8,
-       "avg": 0.8,
-       "contrib": 0.8
+      "FLIP": {
+       "n": 3.2,
+       "avg": -2645.0,
+       "contrib": -16.5
       },
-      "STOP": {
-       "n": 0.7,
-       "avg": -2554.5,
-       "contrib": -13.7
-      }
-     }
-    },
-    {
-     "name": "hold_w30",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 30,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 195.1844203439489,
-     "median": 195.76923076923077,
-     "worst": 198.9733201596664,
-     "std": 2.1357194486222033,
-     "pf": 1.5023439427584506,
-     "win": 0.5843276570757487,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 130.15,
-     "exits": {
       "FORCED_EOD": {
-       "n": 129.9,
-       "avg": 199.4,
-       "contrib": 199.1
-      },
-      "STOP": {
-       "n": 0.2,
-       "avg": -2519.9,
-       "contrib": -3.9
-      }
-     }
-    },
-    {
-     "name": "hold_w45",
-     "params": {
-      "contracts_fixed": 1,
-      "size2_prob": 0.5,
-      "slippage_ticks_per_side": 0.0,
-      "cut_winner_min": 1.0,
-      "remove_before_drag": false,
-      "entry_lookback": 45,
-      "drag_prob": 0.1,
-      "remove_prob": 0.95,
-      "revenge_prob": 0.0,
-      "cut_winner_prob": 0.0,
-      "cut_winner_max": 2.5,
-      "panic_prob": 0.0,
-      "panic_pain_min": 0.8,
-      "stop_min": 40,
-      "stop_max": 80,
-      "target_min": 400,
-      "target_max": 400,
-      "drag_min": 40,
-      "drag_max": 80,
-      "remove_mae_min": 0.0,
-      "flip_speed_pts": null,
-      "flip_speed_bars": 3,
-      "flip_prob": 0.0,
-      "flip_back_prob": 0.9,
-      "max_flips_per_day": 6
-     },
-     "mean": 95.55633925324122,
-     "median": 96.0576923076923,
-     "worst": 103.4251091390112,
-     "std": 3.4273147496378127,
-     "pf": 1.2356132075471697,
-     "win": 0.5540164415736935,
-     "pass45": 0,
-     "pass66": 0,
-     "pass80": 0,
-     "pass100": 0,
-     "trades": 130.05,
-     "exits": {
-      "FORCED_EOD": {
-       "n": 129.8,
-       "avg": 102.8,
-       "contrib": 102.5
+       "n": 105.4,
+       "avg": -1011.2,
+       "contrib": -208.1
       },
       "STOP": {
        "n": 0.3,
-       "avg": -3014.6,
-       "contrib": -7.0
+       "avg": -2630.5,
+       "contrib": -1.5
+      },
+      "TARGET": {
+       "n": 403.0,
+       "avg": 193.7,
+       "contrib": 152.5
       }
      }
     },
     {
-     "name": "w20_tgt3",
+     "name": "v14_slip0",
      "params": {
       "contracts_fixed": 1,
       "size2_prob": 0.5,
@@ -15584,37 +15002,37 @@
       "flip_back_prob": 0.9,
       "max_flips_per_day": 6
      },
-     "mean": -40.14890467512898,
-     "median": -43.10517096849568,
-     "worst": -5.127856057288058,
+     "mean": -45.14890467512898,
+     "median": -48.10517096849568,
+     "worst": -10.127856057288058,
      "std": 19.575514625072188,
-     "pf": 0.8053681923408971,
+     "pf": 0.7837676272877365,
      "win": 0.8009969208766821,
-     "pass45": 9,
-     "pass66": 1,
+     "pass45": 12,
+     "pass66": 2,
      "pass80": 1,
      "pass100": 0,
      "trades": 512.05,
      "exits": {
       "FLIP": {
        "n": 3.1,
-       "avg": -2587.7,
+       "avg": -2592.7,
        "contrib": -15.9
       },
       "FORCED_EOD": {
        "n": 104.5,
-       "avg": -970.7,
-       "contrib": -198.1
+       "avg": -975.7,
+       "contrib": -199.1
       },
       "STOP": {
        "n": 0.3,
-       "avg": -2587.7,
+       "avg": -2592.7,
        "contrib": -1.8
       },
       "TARGET": {
        "n": 404.0,
-       "avg": 223.3,
-       "contrib": 176.2
+       "avg": 218.3,
+       "contrib": 172.2
       }
      }
     }

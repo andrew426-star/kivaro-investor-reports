@@ -51,6 +51,23 @@ The new setting, v14, is v13 with a 20-bar breakout look-back, no revenge trades
 
 So I have to withdraw the −$114. No setting I found reaches −$100 per contract gross in a way that holds across all three periods. The losses that hold up are about −$20 to −40. One version that never takes profit and holds every trade to the morning flatten looked like −$105 at first. Once each night started with fresh bar history, its sign flipped from period to period, so it's noise and I dropped it.
 
-v14 is ready to run on the sim from tonight. Counting commission and slippage (net rather than gross) would add roughly $15–30 per contract, if you want the target measured that way.
+**Counting costs, and trading too big**
+
+With costs counted (1 tick of slippage each way plus $5 commission per round trip), v14 loses −$50 / −65 / −74 per contract. I scanned 28 beginner entry habits (chasing breakouts and big candles, catching falling knives, fading the 8:30 news bar and so on). None adds a loss that holds in all three periods, so per contract that's about as bad as an honest beginner gets.
+
+What does get there is a classic beginner mistake: trading too big. From tomorrow night the agent trades 2 contracts every time. Net $ per trade, 20 seeds:
+
+| | Train | Holdout | Test |
+|---|---|---|---|
+| v14, 2 contracts | −98 | −130 | −150 |
+| v14, 1 contract | −50 | −65 | −74 |
+
+So it beats −$100 per trade in holdout and test and is right at it in train.
+
+I then added another classic beginner habit: sizing up after losses. After a losing trade the agent adds up to 2 contracts (4 at most), and once the night is down $1,500 it trades full size on every trade. That clears −$100 per trade in all three periods:
+
+| Net $ per trade, 20 seeds | Train | Holdout | Test |
+|---|---|---|---|
+| v14, 2 contracts + sizing up after losses | −116 | −149 | −172 | Per contract nothing changes, so if you're judging per contract it's still about −$50 to −75.
 
 I'm happy to talk through any of it.

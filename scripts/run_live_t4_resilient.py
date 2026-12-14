@@ -25,6 +25,8 @@ def parse_args():
     p.add_argument("--health-file", default=os.environ.get("T4_HEALTH_FILE", "results/t4_live_health.json"))
     p.add_argument("--until", default=None,
                    help="ISO time with offset: keep reconnecting until then, and pass it on as --stop-at")
+    p.add_argument("--stop-file", default=None,
+                   help="Passed on to the runner; once it exists the supervisor does not reconnect")
     p.add_argument("live_args", nargs=argparse.REMAINDER)
     return p.parse_args()
 
@@ -48,6 +50,9 @@ def main():
         # the child moves a stop in the 17:00-18:00 ET halt / weekend to 16:50 ET; stop reconnecting then too
         until = effective_stop(datetime.fromisoformat(args.until), markets_always_open(live_args))
         cmd += ["--stop-at", args.until]
+    stop_file = (ROOT / args.stop_file) if args.stop_file else None
+    if stop_file is not None:
+        cmd += ["--stop-file", str(stop_file)]
     attempt = 0
     backoff = args.backoff_initial
     while True:
@@ -58,6 +63,9 @@ def main():
         if time.monotonic() - started > 600:
             backoff = args.backoff_initial      # it ran fine for a while: this is a fresh drop, retry quickly
         write_health(args.health_file, status="exited", attempt=attempt, returncode=rc, backoff=backoff)
+        if stop_file is not None and stop_file.exists():
+            write_health(args.health_file, status="stopped", attempt=attempt, returncode=rc, reason="stop file")
+            return 0
         if until is not None:
             if datetime.now(timezone.utc) >= until:
                 write_health(args.health_file, status="done", attempt=attempt, returncode=rc)
@@ -71,7 +79,11 @@ def main():
             write_health(args.health_file, status="failed", attempt=attempt, returncode=rc)
             return rc
         print(f"[t4-supervisor] attempt {attempt} exited rc={rc}; reconnecting in {backoff:.1f}s", flush=True)
-        time.sleep(backoff)
+        for _ in range(int(backoff * 2)):    # a stop file during the backoff ends the run too
+            if stop_file is not None and stop_file.exists():
+                write_health(args.health_file, status="stopped", attempt=attempt, returncode=rc, reason="stop file")
+                return 0
+            time.sleep(0.5)
         backoff = min(args.backoff_max, max(args.backoff_initial, backoff * 2))
 
 if __name__ == "__main__":

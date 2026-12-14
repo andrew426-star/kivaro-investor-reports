@@ -61,12 +61,14 @@ def _one(job):
                      flatten_at_et=SESSIONS[split.split('_')[0]][2],
                      session_lookback=os.environ.get('V14_SESSION_LOOKBACK') == '1')
     log = r['trade_log']
-    pc = [x.pnl_gross / x.contracts for x in log]
+    net = os.environ.get('V14_METRIC') == 'net'   # net = after slippage (in the fills) and commission
+    per_trade = os.environ.get('V14_PER') == 'trade'   # $ per trade instead of $ per contract
+    pc = [(x.pnl_net if net else x.pnl_gross) / (1 if per_trade else x.contracts) for x in log]
     by = {}
     for x, p in zip(log, pc):
         c = by.setdefault(x.exit_reason, [0, 0.0]); c[0] += 1; c[1] += p
-    return dict(ac=float(np.mean(pc)) if pc else 0.0, trades=len(log), pf=pf([x.pnl_gross for x in log]),
-                total=float(sum(x.pnl_gross for x in log)), win=float(np.mean([p > 0 for p in pc])) if pc else 0.0,
+    return dict(ac=float(np.mean(pc)) if pc else 0.0, trades=len(log), pf=pf([x.pnl_net if net else x.pnl_gross for x in log]),
+                total=float(sum(x.pnl_net if net else x.pnl_gross for x in log)), win=float(np.mean([p > 0 for p in pc])) if pc else 0.0,
                 by={k: (n, s) for k, (n, s) in by.items()})
 
 

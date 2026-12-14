@@ -58,7 +58,11 @@ Windows: train 2023-10-27..2025-04-27, holdout 2025-04-28..2026-04-26 (never tun
 - **−$100/contract gross is not met** by any setting that holds across windows. The losses that hold are about −$20 to −40.
 - The full 24h session (18:00 → flatten 16:50 ET) was tuned too and lost less than night.
 - Hold-to-flatten (no target, about one trade a night) looked like −$105 with the old look-back. With a fresh look-back each night its sign flips between windows (look-back 45: +79 / −160 / +96), so it is noise and was rejected.
-- Tuning: `scripts/_v14_tune.py` (stages base, broad, combo, confirm; `V14_SESSION_LOOKBACK=1` for the per-night look-back) → `results/v14_tune.json` and the `results/_v14_*.log` files.
+- **Tilt sizing on top (live from 2026-12-14):** after losers the trader adds up to 2 contracts (max 4), and once the night is down $1,500 every trade is full size (`tilt_decay=0.7, tilt_loss_ref=1000, tilt_size_extra=2, tilt_max_contracts=4, tilt_day_loss=1500`). Net $/trade with costs: **−115.5 / −149.1 / −172.2** (train / holdout / test, seeds 0–19). Log: `results/_v15_tilt.log`.
+- **Size: 2 contracts per trade** (live from 2026-12-14, `--contracts-fixed 2`). With costs (1 tick slippage per side + $5 round trip), net $/trade is −97.7 / −129.8 / −149.7 (train / holdout / test, seeds 0–19); per contract it stays −49.7 / −65.0 / −74.3. Trading too big is the beginner mistake that gets past −$100 per trade; no entry habit tested adds a loss that holds across windows. Log: `results/_v15_size.log` (`V14_METRIC=net V14_PER=trade`).
+- Tuning: `scripts/_v14_tune.py` (stages base, broad, combo, confirm; `V14_SESSION_LOOKBACK=1` for the per-night look-back, `V14_METRIC=net` to count costs, `V14_PER=trade` for $/trade) → `results/v14_tune.json` and the `results/_v14_*.log` files.
+
+- **Stopping early:** `scripts\t4_stop.ps1 -Account swillson` makes the runner flatten every market, wait for the fills and exit, and the supervisor does not restart it. Never kill the python processes or close the window instead: a killed runner leaves its positions open.
 
 ## Previous: v13 (as reported; the backtest flaw above made these numbers too large)
 v12 settings with one change: `cut_winner_prob=0.0`, so the trader never takes a small early profit and lets winners run to target. Params: `results/v13_winner_no_cut.json`.

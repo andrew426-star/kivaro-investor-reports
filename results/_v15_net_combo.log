@@ -1,0 +1,22 @@
+=== combo night (avg of train/test means, seeds 1000-1011)
+w20_pan0_tgt3_6_flip1                    both   -62.9 | train   -47.7 pf 0.74 | test   -78.1 pf 0.66 win 79.6% tr   505
+w20_pan2_tgt3_6_flip1                    both   -62.6 | train   -48.5 pf 0.75 | test   -76.8 pf 0.67 win 79.5% tr   512
+w20_pan2_tgt3_6_flip0                    both   -62.0 | train   -48.4 pf 0.75 | test   -75.6 pf 0.65 win 79.8% tr   510
+w20_pan0_tgt3_6_flip0                    both   -61.5 | train   -48.5 pf 0.75 | test   -74.6 pf 0.67 win 79.7% tr   505
+w10_pan2_tgt6_12_flip0                   both   -59.3 | train   -35.9 pf 0.88 | test   -82.6 pf 0.76 win 69.2% tr   366
+w10_pan0_tgt6_12_flip0                   both   -54.9 | train   -24.5 pf 0.91 | test   -85.3 pf 0.76 win 69.1% tr   359
+w10_pan0_tgt6_12_flip1                   both   -52.7 | train   -40.5 pf 0.86 | test   -64.9 pf 0.83 win 70.1% tr   369
+w20_pan0_tgt2_4_flip0                    both   -50.2 | train   -40.9 pf 0.71 | test   -59.6 pf 0.63 win 85.6% tr   650
+w10_pan2_tgt6_12_flip1                   both   -49.9 | train   -36.8 pf 0.87 | test   -62.9 pf 0.79 win 70.0% tr   380
+w20_pan2_tgt2_4_flip0                    both   -49.5 | train   -41.8 pf 0.69 | test   -57.3 pf 0.65 win 85.7% tr   660
+w20_pan2_tgt6_12_flip0                   both   -48.6 | train   -51.0 pf 0.83 | test   -46.2 pf 0.86 win 69.6% tr   335
+w10_pan0_tgt3_6_flip0                    both   -47.6 | train   -41.3 pf 0.77 | test   -53.9 pf 0.72 win 81.6% tr   590
+w20_pan2_tgt6_12_flip1                   both   -47.5 | train   -41.7 pf 0.84 | test   -53.3 pf 0.84 win 69.1% tr   343
+w10_pan0_tgt3_6_flip1                    both   -46.9 | train   -41.7 pf 0.78 | test   -52.0 pf 0.76 win 81.7% tr   605
+w10_pan2_tgt3_6_flip0                    both   -46.2 | train   -40.4 pf 0.79 | test   -52.0 pf 0.75 win 81.4% tr   605
+w20_pan2_tgt2_4_flip1                    both   -45.0 | train   -37.4 pf 0.72 | test   -52.7 pf 0.67 win 86.0% tr   668
+w10_pan2_tgt3_6_flip1                    both   -44.9 | train   -37.7 pf 0.81 | test   -52.2 pf 0.75 win 81.3% tr   606
+w20_pan0_tgt6_12_flip0                   both   -44.8 | train   -39.4 pf 0.87 | test   -50.3 pf 0.86 win 69.5% tr   332
+w20_pan0_tgt2_4_flip1                    both   -44.0 | train   -36.6 pf 0.72 | test   -51.4 pf 0.66 win 86.1% tr   662
+w20_pan0_tgt6_12_flip1                   both   -44.0 | train   -47.1 pf 0.84 | test   -40.9 pf 0.86 win 69.7% tr   343
+combo done in 1357s

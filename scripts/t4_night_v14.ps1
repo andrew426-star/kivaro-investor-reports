@@ -2,7 +2,7 @@
 # tuned with the 9:25 ET flatten and a fresh look-back each night, as this run does -- see README_AGENT.md v14). DRY-RUN by default: no orders are sent.
 # -LiveOrders sends the agents' trades to the sim account (and flattens any position the account holds at start in
 # those markets, so use it only on an account dedicated to the agent). Positions are flattened at the stop time.
-# Reconnects on drops and stops cleanly at the next 9:30 ET. Keeps the PC awake while running.
+# Reconnects on drops and stops cleanly at the next 9:30 ET, or earlier with scripts\t4_stop.ps1. Keeps the PC awake while running.
 # Needs the key saved once with scripts\t4_save_key.ps1.
 #
 # -Market ES,NQ runs one agent per market in ONE runner process on ONE T4 login. T4 allows one session per API key:
@@ -48,20 +48,26 @@ $log = Join-Path $repo "results\t4_night_v14_$runStamp.log"
 $err = Join-Path $repo "results\t4_night_v14_$runStamp.err.log"
 $py = (Get-Command python).Source
 $f = "$date{m}$Tag"      # {m} -> '' for ES, '_NQ' for NQ (filled in by the runner)
+# scripts\t4_stop.ps1 -Account <name> creates this file: the runner flattens every market and exits, and is not restarted
+$stopFile = "results/t4_stop_$Account.flag"
+if (Test-Path $stopFile) { Remove-Item $stopFile -Force }   # a flag left from an earlier stop must not end this run
 $argList = @(
-    '-u', 'scripts/run_live_t4_resilient.py', '--health-file', "results/t4_live_health_$runStamp.json", '--until', $until, '--',
+    '-u', 'scripts/run_live_t4_resilient.py', '--health-file', "results/t4_live_health_$runStamp.json", '--until', $until,
+    '--stop-file', $stopFile, '--',
     '--env', 'sim', '--seed', '42', '--markets', ($Market -join ','),
     '--actions-out', "results/live_actions_v14_t4_$f.jsonl", '--stats-out', "results/live_stats_v14_t4{m}$Tag.jsonl",
     '--bars-out', "results/live_bars_v14_t4_$f.jsonl", '--meta-out', "results/live_meta_v14_t4_$f.jsonl",
     '--orders-out', "results/live_orders_v14_t4_$f.jsonl", '--state-file', "results/live_state_v14_t4_$f.pkl",
     '--log-out', "results/t4_live_v14_$f.log",
     '--t4-journal-out', "results/t4_journal_v14_$runStamp.jsonl", '--t4-live-out', "results/t4_live_snapshot_v14_$runStamp.json",
-    '--contracts-fixed', '1', '--size2-prob', '0.5', '--slippage-ticks-per-side', '0',
+    '--contracts-fixed', '2', '--size2-prob', '0.5', '--slippage-ticks-per-side', '0',
     '--entry-lookback', '20', '--drag-prob', '0.1', '--remove-prob', '0.95', '--revenge-prob', '0',
     '--cut-winner-prob', '0', '--cut-winner-min', '1.0', '--cut-winner-max', '2.5',
     '--panic-prob', '0', '--panic-pain-min', '0.8', '--remove-mae-min', '0',
     '--stop-min', '40', '--stop-max', '80', '--target-min', '3', '--target-max', '6', '--drag-min', '40', '--drag-max', '80',
-    '--flip-speed-pts', '20', '--flip-speed-bars', '3', '--flip-prob', '0.15', '--flip-back-prob', '0.9', '--max-flips-per-day', '6'
+    '--flip-speed-pts', '20', '--flip-speed-bars', '3', '--flip-prob', '0.15', '--flip-back-prob', '0.9', '--max-flips-per-day', '6',
+    # tilt sizing: up to 2 more contracts after losses (max 4), full size once the night is down $1,500
+    '--tilt-decay', '0.7', '--tilt-loss-ref', '1000', '--tilt-size-extra', '2', '--tilt-max-contracts', '4', '--tilt-day-loss', '1500'
 )
 if ($LiveOrders) { $argList += @('--live-orders', '--flatten-orphans') }
 "[$((Get-Date).ToString('s'))] starting v14 $($Market -join '+') run on $Account until $until (orders: $(if ($LiveOrders) { 'SENT to sim' } else { 'dry-run' }))" | Add-Content $log

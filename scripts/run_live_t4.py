@@ -232,13 +232,17 @@ class LiveTraderBridge:
                 if self.agent.state.position != 0 and self.last_bar_t is not None:
                     self.force_close(self.last_bar_close, pd.Timestamp(self.last_bar_t, unit="ms", tz="UTC"),
                                      "FORCED_EOD", "post")
-                if self.client.net:
-                    self.client.log(f"Flattening T4 position {self.client.net} before disconnecting.", "warn")
+                if self.client.net or self.expected_net:
+                    self.client.log(f"Flattening T4 position {self.client.net or self.expected_net} before disconnecting.", "warn")
                     await self.flatten_account("TJ-FLAT-EOD")
             self.save_state(ended=True)
 
     async def flatten_account(self, tag: str = "TJ-FLAT"):
         net = self.client.net
+        if not net and self.expected_net:
+            # T4 has not reported a position (e.g. none since a reconnect): close what our own orders opened
+            self.client.log(f"T4 reports no position; flattening the {self.expected_net} our orders hold.", "warn")
+            net = self.expected_net
         if net:
             await self.client.submit_market("short" if net > 0 else "long", abs(net), tag=tag)
             self.expected_net = 0
@@ -354,6 +358,9 @@ def parse_args():
     p.add_argument("--flip-back-prob", type=float, default=0.0)
     p.add_argument("--max-flips-per-day", type=int, default=6)
     p.add_argument("--actions-out", default="results/live_actions.jsonl")
+    p.add_argument("--stop-file", default=None,
+                   help="Path checked every 2s: when it exists, flatten every market, wait for the fills, and exit "
+                        "(an early clean stop; scripts/t4_stop.ps1 creates it)")
     p.add_argument("--stop-at", default=None,
                    help="ISO time with offset (e.g. 2026-12-09T09:30:00-05:00): flatten and disconnect at this time. "
                         "A time in the 17:00-18:00 ET halt or the weekend is moved to 16:50 ET, when a flatten still fills")
@@ -540,11 +547,27 @@ async def main():
                          stats_out=per_market_path(args.stats_out, name, multi),
                          orders_out=per_market_path(args.orders_out, name, multi)))
 
+    shutting_down = asyncio.Event()
+
     async def stop_at(when: datetime):
         delay = (when - datetime.now(timezone.utc)).total_seconds()
         if delay > 0:
             await asyncio.sleep(delay)
-        client.log(f"Reached stop time {when.isoformat()}; disconnecting.", "warn")
+        await shutdown(f"Reached stop time {when.isoformat()}; disconnecting.")
+
+    async def watch_stop_file(path: Path):
+        while not client._stop.is_set():
+            if path.exists():
+                await shutdown(f"Stop file {path} found; flattening and disconnecting.")
+                return
+            await asyncio.sleep(2)
+
+    async def shutdown(msg: str):
+        """Clean stop: flatten every market, wait for the fills, then disconnect. Runs once."""
+        if shutting_down.is_set():
+            return
+        shutting_down.set()
+        client.log(msg, "warn")
         for c in ctxs:
             await c["bridge"].end_of_run()
         if not dry_run and any(c["view"].net for c in ctxs):
@@ -578,6 +601,11 @@ async def main():
         client.log(f"Stop time {stop_when.isoformat()} already passed; not connecting.", "warn")
         return 0
     stopper = asyncio.create_task(stop_at(stop_when)) if stop_when else None
+    stop_file = Path(args.stop_file) if args.stop_file else None
+    if stop_file is not None and stop_file.exists():
+        client.log(f"Stop file {stop_file} already exists; not connecting.", "warn")
+        return 0
+    file_stopper = asyncio.create_task(watch_stop_file(stop_file)) if stop_file else None
 
     async def status_log():
         # every 15 min: proves each feed is alive even when its agent is quiet
@@ -616,6 +644,8 @@ async def main():
         client._stop.set()
         if stopper:
             stopper.cancel()
+        if file_stopper:
+            file_stopper.cancel()
         status.cancel()
         if snapper:
             snapper.cancel()

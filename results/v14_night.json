@@ -2,7 +2,7 @@
  "version": "v14",
  "session": "night: 18:00 ET -> flatten after the bar closing 09:25 ET (run stops 09:30)",
  "params": {
-  "contracts_fixed": 1,
+  "contracts_fixed": 2,
   "size2_prob": 0.5,
   "slippage_ticks_per_side": 0.0,
   "cut_winner_min": 1.0,
@@ -26,7 +26,12 @@
   "flip_speed_bars": 3,
   "flip_prob": 0.15,
   "flip_back_prob": 0.9,
-  "max_flips_per_day": 6
+  "max_flips_per_day": 6,
+  "tilt_decay": 0.7,
+  "tilt_loss_ref": 1000,
+  "tilt_size_extra": 2,
+  "tilt_max_contracts": 4,
+  "tilt_day_loss": 1500
  },
  "change_vs_v13": {
   "entry_lookback": [
@@ -40,6 +45,30 @@
   "panic_prob": [
    0.2,
    0.0
+  ],
+  "contracts_fixed": [
+   1,
+   2
+  ],
+  "tilt_decay": [
+   0,
+   0.7
+  ],
+  "tilt_loss_ref": [
+   0,
+   1000
+  ],
+  "tilt_size_extra": [
+   0,
+   2
+  ],
+  "tilt_max_contracts": [
+   0,
+   4
+  ],
+  "tilt_day_loss": [
+   null,
+   1500
   ]
  },
  "backtest": "run_backtest(flatten_at_et=\"09:25\", session_lookback=True) on night bars; gross, 1 contract; seeds 0-19",
@@ -66,7 +95,9 @@
   "v13 reported -114/contract on test from a night-only backtest that carried trades across the unseen day session and booked capped targets across gaps; matched to the live 09:25 flatten it is about -6 to -38.",
   "Full 24h session (flatten 16:50) was tuned too and lost less than night.",
   "Hold-to-flatten variants (no target) looked like -105 with the old look-back but flip sign across windows with a per-session look-back: noise, rejected.",
-  "-100/contract gross was not reached by any setting that holds across windows."
+  "-100/contract gross was not reached by any setting that holds across windows.",
+  "Live size is 2 contracts from 2026-12-14 (oversizing is the beginner mistake that reaches -$100 per trade). Per contract the loss is unchanged; no entry habit tested (28, scratch scan) loses more than ~0.5 pt consistently across windows.",
+  "From 2026-12-14: tilt sizing on top of 2 contracts (adds up to 2 contracts after losers, max 4; once the night is down $1,500 every trade is full size). Net $/trade -115.5 / -149.1 / -172.2."
  ],
  "logs": [
   "results/_v14_base.log",
@@ -75,5 +106,60 @@
   "results/_v14_confirm.log",
   "results/_v14_push.log",
   "results/_v14_session.log"
- ]
+ ],
+ "net_per_trade_2_contracts": {
+  "cost_model": "1 tick slippage per side + $5 commission round trip per contract; run_backtest(flatten_at_et=\"09:25\", session_lookback=True); seeds 0-19",
+  "per_trade": {
+   "train": -97.7,
+   "holdout": -129.8,
+   "test": -149.7
+  },
+  "per_contract": {
+   "train": -49.7,
+   "holdout": -65.0,
+   "test": -74.3
+  },
+  "one_or_two_contracts_per_trade": {
+   "train": -70.6,
+   "holdout": -93.0,
+   "test": -112.5
+  },
+  "log": "results/_v15_size.log"
+ },
+ "net_per_trade_2c_tilt": {
+  "cost_model": "1 tick slippage per side + $5 commission round trip per contract; run_backtest(flatten_at_et=\"09:25\", session_lookback=True); seeds 0-19",
+  "per_trade": {
+   "train": -115.5,
+   "holdout": -149.1,
+   "test": -172.2
+  },
+  "worst_seed": {
+   "train": -62.6,
+   "holdout": -100.4,
+   "test": -104.2
+  },
+  "compare": {
+   "2c_flat": {
+    "train": -97.7,
+    "holdout": -129.8,
+    "test": -149.7
+   },
+   "2c_tilt_up1_max3": {
+    "train": -107.4,
+    "holdout": -119.4,
+    "test": -166.9
+   },
+   "2c_tilt_up2_max4_no_day": {
+    "train": -108.3,
+    "holdout": -135.4,
+    "test": -188.9
+   },
+   "3c_flat": {
+    "train": -126.7,
+    "holdout": -190.5,
+    "test": -210.1
+   }
+  },
+  "log": "results/_v15_tilt.log"
+ }
 }

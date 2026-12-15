@@ -2,7 +2,7 @@
  "version": "v14",
  "session": "night: 18:00 ET -> flatten after the bar closing 09:25 ET (run stops 09:30)",
  "params": {
-  "contracts_fixed": 2,
+  "contracts_fixed": 3,
   "size2_prob": 0.5,
   "slippage_ticks_per_side": 0.0,
   "cut_winner_min": 1.0,
@@ -29,9 +29,10 @@
   "max_flips_per_day": 6,
   "tilt_decay": 0.7,
   "tilt_loss_ref": 1000,
-  "tilt_size_extra": 2,
-  "tilt_max_contracts": 4,
-  "tilt_day_loss": 1500
+  "tilt_size_extra": 3,
+  "tilt_max_contracts": 6,
+  "tilt_day_loss": 1500,
+  "target_limit": true
  },
  "change_vs_v13": {
   "entry_lookback": [
@@ -48,7 +49,7 @@
   ],
   "contracts_fixed": [
    1,
-   2
+   3
   ],
   "tilt_decay": [
    0,
@@ -60,15 +61,19 @@
   ],
   "tilt_size_extra": [
    0,
-   2
+   3
   ],
   "tilt_max_contracts": [
    0,
-   4
+   6
   ],
   "tilt_day_loss": [
    null,
    1500
+  ],
+  "target_limit": [
+   false,
+   true
   ]
  },
  "backtest": "run_backtest(flatten_at_et=\"09:25\", session_lookback=True) on night bars; gross, 1 contract; seeds 0-19",
@@ -97,7 +102,8 @@
   "Hold-to-flatten variants (no target) looked like -105 with the old look-back but flip sign across windows with a per-session look-back: noise, rejected.",
   "-100/contract gross was not reached by any setting that holds across windows.",
   "Live size is 2 contracts from 2026-12-14 (oversizing is the beginner mistake that reaches -$100 per trade). Per contract the loss is unchanged; no entry habit tested (28, scratch scan) loses more than ~0.5 pt consistently across windows.",
-  "From 2026-12-14: tilt sizing on top of 2 contracts (adds up to 2 contracts after losers, max 4; once the night is down $1,500 every trade is full size). Net $/trade -115.5 / -149.1 / -172.2."
+  "From 2026-12-14: tilt sizing on top of 2 contracts (adds up to 2 contracts after losers, max 4; once the night is down $1,500 every trade is full size). Net $/trade -115.5 / -149.1 / -172.2.",
+  "2026-12-14: targets became resting T4 limit orders; booking them as a limit fills (no slippage) cut the 2-contract tilt to -73.6/-104.9/-142.5 per trade, so size was re-tuned to 3 contracts tilting to 6: -102.2/-159.3/-248.8. Train clears -$100 only just. Assumes a limit fills when price touches it."
  ],
  "logs": [
   "results/_v14_base.log",
@@ -161,5 +167,101 @@
    }
   },
   "log": "results/_v15_tilt.log"
+ },
+ "net_per_trade_limit_targets": {
+  "what": "Profit targets rest at T4 as limit orders (--target-orders) and fill inside the bar at the target rounded to a tick, no slippage (target_limit). Net $/trade after 1 tick slippage per side on other fills and $5 round trip; seeds 0-19; log results/_v15_limit_size.log (spec _v15_limit_size_spec.json); first check results/_v15_limit.log.",
+  "chosen": "L_3c_up3_max6: 3 contracts, up to 3 more after losses (max 6), full size once the night is down $1,500",
+  "chosen_result": {
+   "train": {
+    "mean": -102.2,
+    "worst": -52.8
+   },
+   "holdout": {
+    "mean": -159.3,
+    "worst": -46.1
+   },
+   "test": {
+    "mean": -248.8,
+    "worst": -169.2
+   }
+  },
+  "previous_2c_tilt_with_limit_targets": {
+   "train": {
+    "mean": -73.6,
+    "worst": -9.7
+   },
+   "holdout": {
+    "mean": -104.9,
+    "worst": -45.6
+   },
+   "test": {
+    "mean": -142.5,
+    "worst": -68.3
+   }
+  },
+  "previous_2c_tilt_as_booked_before": {
+   "train": -115.5,
+   "holdout": -149.1,
+   "test": -172.2,
+   "note": "charged a tick of slippage on target exits a resting limit does not pay"
+  },
+  "others": {
+   "L_3c_up2_max5": {
+    "train": {
+     "mean": -106.7,
+     "worst": -25.9
+    },
+    "holdout": {
+     "mean": -140.2,
+     "worst": -26.8
+    },
+    "test": {
+     "mean": -193.3,
+     "worst": -127.0
+    }
+   },
+   "L_2c_up3_max5": {
+    "train": {
+     "mean": -86.6,
+     "worst": -29.8
+    },
+    "holdout": {
+     "mean": -96.6,
+     "worst": -32.1
+    },
+    "test": {
+     "mean": -179.7,
+     "worst": -107.1
+    }
+   },
+   "L_3c_fixed": {
+    "train": {
+     "mean": -84.8,
+     "worst": -16.3
+    },
+    "holdout": {
+     "mean": -146.5,
+     "worst": -69.2
+    },
+    "test": {
+     "mean": -165.6,
+     "worst": -62.5
+    }
+   },
+   "L_2c_up2_max4_day1000": {
+    "train": {
+     "mean": -75.1,
+     "worst": -17.0
+    },
+    "holdout": {
+     "mean": -107.3,
+     "worst": -68.0
+    },
+    "test": {
+     "mean": -152.2,
+     "worst": -104.5
+    }
+   }
+  }
  }
 }

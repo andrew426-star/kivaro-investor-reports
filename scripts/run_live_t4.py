@@ -30,7 +30,10 @@ from trading_agent.trader import BeginnerTrader, STARTING_CAPITAL
 class LiveTraderBridge:
     """Feeds completed bars to the agent and, with order routing on, keeps the T4 position equal to the
     agent's by sending a market order for every change in the agent's signed position (entry, exit,
-    flip, exit+revenge in one bar). Stops/targets live inside the agent, so exits go out at bar close.
+    flip, exit+revenge in one bar). Stops live inside the agent, so a stop exit goes out at bar close (the
+    beginner decides then whether to take, drag or pull it). With target_orders on, each trade's profit target
+    rests at T4 as a day limit order, so it fills inside the bar at the target, as the backtest books it
+    (target_limit); the limit is pulled before any other exit, and its fills count toward the expected position.
 
     Safety: on the first bar the T4 position is checked against the agent's (flat, or the position a resumed
     agent holds). A T4 position the agent does not hold is flattened (--flatten-orphans) or halts routing; an
@@ -48,7 +51,8 @@ class LiveTraderBridge:
     def __init__(self, client: T4Client, agent: BeginnerTrader, dry_run: bool = True,
                  flatten_orphans: bool = False, run_id: str = "", bars_out: Optional[Path] = None,
                  actions_out: Optional[Path] = None, state_file: Optional[Path] = None,
-                 state_key: Optional[dict] = None, history: Optional[list] = None):
+                 state_key: Optional[dict] = None, history: Optional[list] = None,
+                 target_orders: bool = False):
         self.client = client
         self.agent = agent
         tick = getattr(agent, "tick_size", 0.25)
@@ -61,6 +65,8 @@ class LiveTraderBridge:
         self.start_checked = False
         self.halt_reason: Optional[str] = None
         self.orders_sent = 0
+        self.target_orders = target_orders
+        self.tgt: Optional[dict] = None   # resting target: cl, uid, sign (+1 buy / -1 sell), qty, price, filled, key
         self._lock = asyncio.Lock()
         self.actions: list[dict] = []
         self.bars_seen = 0
@@ -139,8 +145,23 @@ class LiveTraderBridge:
                 return
             bar_s = pd.Series({"open": bar.o, "high": bar.h, "low": bar.l, "close": bar.c, "volume": bar.v})
             pos_before = self.agent.state.position
+            key_before = self._trade_key()
             action = self.agent.on_bar(bar_s, lookback, ts)
             pos_after = self.agent.state.position
+            if self.routing and self.tgt and self.tgt["filled"] >= self.tgt["qty"] and pos_after \
+                    and self._trade_key() == self.tgt["key"]:
+                # T4 filled the target but this bar did not reach it in our bars (a missed print): book it
+                self.client.log(f"Target limit filled at {self.tgt['price']} but the bar did not reach it; "
+                                f"closing the agent's trade there.", "warn")
+                self.agent.exit_trade({"exit": True, "exit_price": self.tgt["price"], "exit_reason": "TARGET"}, ts)
+                # The replay check applies a 'pre' record before the bar it names: the next bar, which is the same
+                # point in the agent's sequence as right after this one.
+                self._record({"run_id": self.run_id, "time": (ts + pd.Timedelta(minutes=5)).isoformat(),
+                              "bar_close": self.tgt["price"], "action": {"action": "EXIT", "reason": "TARGET"},
+                              "note": "target limit filled; our bars missed the print", "net_pos_state": 0,
+                              "routed": False, "forced": "pre"})
+                action = action or {"action": "EXIT", "reason": "TARGET_FILL"}
+                pos_after = self.agent.state.position
             self.save_state()
             tr = self.agent.state.current_trade
             def _px(v):
@@ -153,11 +174,12 @@ class LiveTraderBridge:
                             f"pos={pos_after:+d}{held} trades={len(self.agent.state.trades)}{self._t4_pnl()}")
             if not action:
                 return
+            changed = pos_after != pos_before or self._trade_key() != key_before
             self._record({"run_id": self.run_id, "time": ts.isoformat(), "bar_close": bar.c, "action": action,
-                          "net_pos_state": pos_after, "routed": self.routing and pos_after != pos_before})
+                          "net_pos_state": pos_after, "routed": self.routing and changed})
             self.client.log(f"AGENT ACTION {action} agent_pos={pos_after} routing={self.routing}", "warn")
-            if self.routing and pos_after != pos_before:
-                await self._send_delta(pos_after - pos_before, f"TJ-{action.get('action')}")
+            if self.routing and changed:
+                await self._route_to(pos_after, f"TJ-{action.get('action')}")
 
     def _t4_pnl(self) -> str:
         """T4's own position P&L (USD) for the per-bar log line, when T4 has sent it (live orders only)."""
@@ -167,6 +189,96 @@ class LiveTraderBridge:
         return (" " + " ".join(parts)) if parts else ""
 
     # ---- orders ------------------------------------------------------------------------------------------
+    def _trade_key(self):
+        tr = self.agent.state.current_trade
+        if tr is None or not self.agent.state.position:
+            return None
+        return (str(tr.entry_time), tr.side, tr.entry_price, tr.contracts)
+
+    async def _route_to(self, target_pos: int, tag: str):
+        """Bring T4 to the agent's position: pull the resting target (counting any fills it got first), send a
+        market order for the difference, then rest the new trade's target."""
+        await self._cancel_target()
+        delta = target_pos - self.expected_net
+        if delta:
+            await self._send_delta(delta, tag)
+        if target_pos and self.routing:
+            await self._place_target()
+
+    async def _place_target(self):
+        tr = self.agent.state.current_trade
+        if not self.target_orders or tr is None or tr.target_price is None:
+            return
+        pos = self.agent.state.position
+        price = self.agent.limit_price(tr.side, tr.target_price)
+        side = "short" if pos > 0 else "long"
+        cl = await self.client.submit_limit(side, abs(pos), price, tag="TJ-TGT")
+        if cl is None:
+            self.client.log("Target limit not sent; this trade's target exits at bar close instead.", "warn")
+            return
+        self.orders_sent += 1
+        self.tgt = {"cl": cl, "uid": None, "sign": 1 if side == "long" else -1, "qty": abs(pos),
+                    "price": price, "filled": 0, "key": self._trade_key()}
+
+    @staticmethod
+    def _dec(v) -> float:
+        try:
+            return float(v.get("value") if isinstance(v, dict) else v or 0)
+        except Exception:
+            return 0.0
+
+    def _sync_target(self) -> Optional[dict]:
+        """Count new fills of the resting target into expected_net; returns T4's latest update for it."""
+        if not self.tgt:
+            return None
+        o = self.client.order_by_clordid(self.tgt["cl"])
+        if o is None:
+            return None
+        self.tgt["uid"] = o.get("uniqueId") or self.tgt["uid"]
+        filled = int(round(self._dec(o.get("totalFillVolume"))))
+        if filled > self.tgt["filled"]:
+            self.expected_net += self.tgt["sign"] * (filled - self.tgt["filled"])
+            self.client.log(f"Target limit filled {filled}/{self.tgt['qty']} at {self.tgt['price']}", "warn")
+            self.tgt["filled"] = filled
+        return o
+
+    @staticmethod
+    def _working(o: Optional[dict]) -> bool:
+        return o is not None and o.get("status") in (1, "ORDER_STATUS_WORKING", 4, "ORDER_STATUS_HELD")
+
+    async def _cancel_target(self, wait_s: float = 5.0):
+        """Pull the resting target and wait until T4 confirms it is done, so a late fill is not missed."""
+        if not self.tgt:
+            return
+        o = self._sync_target()
+        if self.tgt["filled"] < self.tgt["qty"]:
+            if o is None:   # T4 has not reported the order yet: give it a moment
+                for _ in range(int(wait_s / 0.1)):
+                    await asyncio.sleep(0.1)
+                    o = self._sync_target()
+                    if o is not None:
+                        break
+            if self._working(o) and self.tgt["uid"]:
+                await self.client.pull_order(self.tgt["uid"])
+                for _ in range(int(wait_s / 0.1)):
+                    await asyncio.sleep(0.1)
+                    o = self._sync_target()
+                    if not self._working(o):
+                        break
+                if self._working(o):
+                    self.client.log("Target limit still working after the pull; checking again next bar.", "err")
+            elif o is None:
+                self.client.log("T4 never reported the target limit; it may still be working.", "err")
+        self.tgt = None
+
+    async def _pull_stale_targets(self):
+        """A target limit left working by an earlier process (a crash, a restart) is pulled before trading."""
+        raw = getattr(self.client, "raw_orders", {}) or {}
+        for uid, o in list(raw.items()):
+            if str(o.get("tag", "")).startswith("TJ-TGT") and self._working(o):
+                self.client.log(f"Pulling a target limit left working by an earlier run ({uid}).", "warn")
+                await self.client.pull_order(uid)
+
     async def _send_delta(self, delta: int, tag: str):
         side = "long" if delta > 0 else "short"
         oid = await self.client.submit_market(side, abs(delta), tag=tag)
@@ -193,6 +305,10 @@ class LiveTraderBridge:
         self.save_state()
 
     async def _reconcile(self, ts: pd.Timestamp, bar: LiveBar):
+        if not self.start_checked and self.target_orders:
+            await self._pull_stale_targets()
+            await asyncio.sleep(1.0)    # let a fill that raced the pull reach the position
+        self._sync_target()
         net = self.client.net
         if not self.start_checked:
             self.start_checked = True
@@ -201,6 +317,7 @@ class LiveTraderBridge:
             if net == agent_pos:
                 if net:
                     self.client.log(f"Resumed: T4 position {net} matches the agent's open trade.", "warn")
+                    await self._place_target()
                 return
             if agent_pos != 0:
                 self.client.log(f"T4 holds {net} but the resumed agent holds {agent_pos}; closing the agent's "
@@ -228,7 +345,14 @@ class LiveTraderBridge:
         """Clean stop: flatten T4 and book the agent's open trade at the last bar close (FORCED_EOD)."""
         async with self._lock:
             if self.routing:
+                tgt = self.tgt
+                await self._cancel_target()
                 self.routing = False
+                if tgt and tgt["filled"] >= tgt["qty"] and self.agent.state.position != 0 \
+                        and self._trade_key() == tgt["key"] and self.last_bar_t is not None:
+                    # T4 filled the target after the last bar closed: the trade ended there, not at the close
+                    self.force_close(tgt["price"], pd.Timestamp(self.last_bar_t, unit="ms", tz="UTC"),
+                                     "TARGET", "post")
                 if self.agent.state.position != 0 and self.last_bar_t is not None:
                     self.force_close(self.last_bar_close, pd.Timestamp(self.last_bar_t, unit="ms", tz="UTC"),
                                      "FORCED_EOD", "post")
@@ -252,6 +376,7 @@ class LiveTraderBridge:
         self.routing = False
         self.halt_reason = reason
         self.client.log(f"ORDER ROUTING HALTED: {reason}", "err")
+        await self._cancel_target()
         self._record({"run_id": self.run_id, "time": datetime.now(timezone.utc).isoformat(),
                       "action": {"action": "ROUTING_HALTED"},
                       "reason": reason, "t4_net": self.client.net})
@@ -349,6 +474,9 @@ def parse_args():
     p.add_argument("--tilt-stop-widen", type=float, default=0.0)
     p.add_argument("--tilt-revenge-boost", type=float, default=0.0)
     p.add_argument("--tilt-panic-cut", type=float, default=0.0)
+    p.add_argument("--target-orders", action="store_true",
+                   help="Rest each trade's profit target at T4 as a day limit order, so it fills inside the bar at "
+                        "the target (the agent books TARGET exits as that limit fills: target_limit)")
     p.add_argument("--tilt-day-loss", type=float, default=None)
     p.add_argument("--tilt-hold-prob", type=float, default=0.0)
     p.add_argument("--tilt-quit-prob", type=float, default=0.0)
@@ -451,6 +579,7 @@ def base_agent_kwargs(args) -> dict:
         tilt_day_loss=args.tilt_day_loss, tilt_hold_prob=args.tilt_hold_prob, tilt_quit_prob=args.tilt_quit_prob,
         flip_speed_pts=args.flip_speed_pts, flip_speed_bars=args.flip_speed_bars, flip_prob=args.flip_prob,
         flip_back_prob=args.flip_back_prob, max_flips_per_day=args.max_flips_per_day,
+        target_limit=bool(getattr(args, "target_orders", False)),
     )
 
 
@@ -539,7 +668,8 @@ async def main():
         out_path.parent.mkdir(parents=True, exist_ok=True)
         bridge = LiveTraderBridge(view, agent, dry_run=dry_run, flatten_orphans=args.flatten_orphans,
                                   run_id=run_id, bars_out=bars_path, actions_out=out_path,
-                                  state_file=state_path, state_key=state_key, history=history)
+                                  state_file=state_path, state_key=state_key, history=history,
+                                  target_orders=args.target_orders)
         view.log(f"Agent ready: market={name} point_value={m['point_value']} point_scale={m['point_scale']} "
                  f"stop={kw['stop_min']:g}-{kw['stop_max']:g} target={kw['target_min']:g}-{kw['target_max']:g} "
                  f"orders={'SENT to sim' if not dry_run else 'dry-run'}")

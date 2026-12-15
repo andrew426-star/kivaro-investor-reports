@@ -1,0 +1,29 @@
+{
+ "night": {
+  "2c_tilt (bar-close targets)": {
+   "entry_lookback": 20,
+   "revenge_prob": 0,
+   "panic_prob": 0,
+   "slippage_ticks_per_side": 1,
+   "contracts_fixed": 2,
+   "tilt_decay": 0.7,
+   "tilt_loss_ref": 1000,
+   "tilt_size_extra": 2,
+   "tilt_max_contracts": 4,
+   "tilt_day_loss": 1500
+  },
+  "2c_tilt_limit_target": {
+   "entry_lookback": 20,
+   "revenge_prob": 0,
+   "panic_prob": 0,
+   "slippage_ticks_per_side": 1,
+   "contracts_fixed": 2,
+   "tilt_decay": 0.7,
+   "tilt_loss_ref": 1000,
+   "tilt_size_extra": 2,
+   "tilt_max_contracts": 4,
+   "tilt_day_loss": 1500,
+   "target_limit": true
+  }
+ }
+}

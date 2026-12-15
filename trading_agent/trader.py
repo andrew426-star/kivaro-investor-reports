@@ -4,6 +4,7 @@ Per Tyson's direction: no constraints, trade overnight, wider stops, more entrie
 larger losses per trade. Goal is maximum average trade net loss and a tight
 falling equity curve.
 """
+import math
 import pandas as pd
 import numpy as np
 from dataclasses import dataclass, field
@@ -113,6 +114,9 @@ class BeginnerTrader:
                  max_flips_per_day: int = 6,
                  # --- Entry direction: 'breakout' buys new highs / sells new lows; 'fade' does the opposite ---
                  entry_mode: str = 'breakout',
+                 # --- Target as a resting limit order (live: a T4 limit order fills inside the bar at its own
+                 # price): TARGET exits fill at the target rounded to a tick the limit can sit on, no slippage ---
+                 target_limit: bool = False,
                  # --- Market: defaults are ES; other markets pass their own $/point and tick ---
                  point_value: float = ES_POINT_VALUE,
                  tick_size: float = ES_TICK_SIZE):
@@ -137,6 +141,7 @@ class BeginnerTrader:
         self.point_value = point_value
         self.tick_size = tick_size
         self.slippage_points_per_side = slippage_ticks_per_side * tick_size
+        self.target_limit = target_limit
         self.contracts_fixed = contracts_fixed
         self.drag_min = drag_min
         self.drag_max = drag_max
@@ -464,6 +469,13 @@ class BeginnerTrader:
             trade.mistake_type = 'revenge'
         self.state.current_trade = trade
 
+    def limit_price(self, side: str, target: float) -> float:
+        """The tick a target limit order sits on: the first tick at or beyond the target (up for a LONG's sell,
+        down for a SHORT's buy). A bar reaches the target exactly when it trades at this tick."""
+        k = target / self.tick_size
+        k = math.ceil(k - 1e-9) if side == 'LONG' else math.floor(k + 1e-9)
+        return round(k * self.tick_size, 10)
+
     def exit_trade(self, exit_info: dict, current_time: pd.Timestamp):
         trade = self.state.current_trade
         if trade is None:
@@ -472,7 +484,12 @@ class BeginnerTrader:
         trade.exit_time = current_time
         trade.exit_price = exit_price
         slip_pts = self.slippage_points_per_side
-        trade.fill_exit_price = exit_price - slip_pts if trade.side == 'LONG' else exit_price + slip_pts
+        exit_slip = slip_pts
+        if exit_info.get('exit_reason') == 'TARGET' and getattr(self, 'target_limit', False):
+            exit_price = self.limit_price(trade.side, exit_price)   # where the resting limit sits and fills
+            trade.exit_price = exit_price
+            exit_slip = 0.0
+        trade.fill_exit_price = exit_price - exit_slip if trade.side == 'LONG' else exit_price + exit_slip
         trade.exit_reason = exit_info.get('exit_reason', 'UNKNOWN')
         exit_mistake = exit_info.get('mistake_type')
         if exit_mistake is not None:
@@ -483,7 +500,7 @@ class BeginnerTrader:
             points = trade.fill_entry_price - trade.fill_exit_price
         gross_pnl = points * self.point_value * trade.contracts
         commission = COMMISSION_PER_CONTRACT * trade.contracts
-        slippage_cost = (slip_pts * 2) * self.point_value * trade.contracts
+        slippage_cost = (slip_pts + exit_slip) * self.point_value * trade.contracts
         net_pnl = gross_pnl - commission
         trade.pnl_gross = gross_pnl
         trade.commission = commission

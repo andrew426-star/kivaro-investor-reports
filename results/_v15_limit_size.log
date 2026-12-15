@@ -1,0 +1,25 @@
+--- confirm night_train seeds 0-19
+L_3c_up2_max5                      mean  -106.7 med  -109.4 worst   -25.9 pf 0.83 win 76.5% <=-45:18 <=-80:13 tr   1238 | FLIP:13.7/-97 FORCED_EOD:302.4/-540 STOP:0.8/-7 TARGET:921.3/+537
+L_3c_up3_max6                      mean  -102.2 med  -103.2 worst   -52.8 pf 0.85 win 76.4% <=-45:20 <=-80:12 tr   1241 | FLIP:14/-101 FORCED_EOD:303/-571 STOP:0.4/-3 TARGET:923.7/+573
+L_2c_up3_max5                      mean   -86.6 med   -79.1 worst   -29.8 pf 0.84 win 76.4% <=-45:18 <=-80:10 tr   1237 | FLIP:13.8/-75 FORCED_EOD:302.3/-415 STOP:0.7/-4 TARGET:920/+407
+L_3c_fixed                         mean   -84.8 med   -90.3 worst   -16.3 pf 0.84 win 76.6% <=-45:18 <=-80:11 tr   1247 | FLIP:13.9/-86 FORCED_EOD:302.6/-465 STOP:1/-6 TARGET:929.8/+473
+L_2c_up2_max4_day1000              mean   -75.1 med   -75.8 worst   -17.0 pf 0.84 win 76.4% <=-45:18 <=-80: 8 tr   1234 | FLIP:12.2/-62 FORCED_EOD:301.8/-387 STOP:0.7/-3 TARGET:919.1/+377
+L_2c_up2_max4                      mean   -73.6 med   -80.6 worst    -9.7 pf 0.82 win 76.4% <=-45:15 <=-80:11 tr   1238 | FLIP:14.1/-66 FORCED_EOD:301.7/-378 STOP:0.7/-4 TARGET:921.8/+374
+v13                                mean   -14.9 med   -13.2 worst    -1.9 pf 0.93 win 78.9% <=-45: 0 <=-80: 0 tr   1539 | FLIP:14.9/-22 FORCED_EOD:341.1/-151 PANIC:8.3/-25 STOP:0.8/-1 TARGET:1174.2/+184
+--- confirm night_holdout seeds 0-19
+L_3c_up3_max6                      mean  -159.3 med  -155.5 worst   -46.1 pf 0.79 win 79.3% <=-45:20 <=-80:18 tr    975 | FLIP:8.2/-72 FORCED_EOD:202.5/-676 STOP:0.9/-9 TARGET:763.1/+599
+L_3c_fixed                         mean  -146.5 med  -156.1 worst   -69.2 pf 0.76 win 79.1% <=-45:20 <=-80:19 tr    973 | FLIP:7.9/-58 FORCED_EOD:202.7/-577 STOP:0.9/-7 TARGET:761.8/+497
+L_3c_up2_max5                      mean  -140.2 med  -141.4 worst   -26.8 pf 0.80 win 79.3% <=-45:19 <=-80:17 tr    977 | FLIP:7.3/-59 FORCED_EOD:202.2/-632 STOP:1.3/-11 TARGET:766/+564
+L_2c_up2_max4_day1000              mean  -107.3 med  -108.4 worst   -68.0 pf 0.79 win 79.1% <=-45:20 <=-80:15 tr    971 | FLIP:8.8/-50 FORCED_EOD:202.1/-449 STOP:0.5/-4 TARGET:759.3/+395
+L_2c_up2_max4                      mean  -104.9 med  -108.2 worst   -45.6 pf 0.79 win 79.0% <=-45:20 <=-80:16 tr    973 | FLIP:8/-44 FORCED_EOD:203.2/-449 STOP:1.1/-7 TARGET:760.6/+396
+L_2c_up3_max5                      mean   -96.6 med  -102.6 worst   -32.1 pf 0.81 win 79.3% <=-45:19 <=-80:13 tr    974 | FLIP:8.3/-48 FORCED_EOD:201.4/-466 STOP:1.4/-10 TARGET:762.6/+428
+v13                                mean   -42.8 med   -45.0 worst   -14.2 pf 0.81 win 80.5% <=-45:10 <=-80: 2 tr   1251 | FLIP:11.3/-22 FORCED_EOD:234.1/-161 PANIC:13/-46 STOP:1.6/-3 TARGET:991.4/+190
+--- confirm night_test seeds 0-19
+L_3c_up3_max6                      mean  -248.8 med  -236.5 worst  -169.2 pf 0.72 win 79.5% <=-45:20 <=-80:20 tr    509 | FLIP:3.2/-63 FORCED_EOD:104.5/-780 STOP:0.6/-11 TARGET:400.6/+606
+L_3c_up2_max5                      mean  -193.3 med  -194.4 worst  -127.0 pf 0.75 win 80.1% <=-45:20 <=-80:20 tr    514 | FLIP:3.2/-55 FORCED_EOD:103.5/-699 STOP:0.4/-8 TARGET:406.9/+570
+L_2c_up3_max5                      mean  -179.7 med  -184.9 worst  -107.1 pf 0.70 win 79.8% <=-45:20 <=-80:20 tr    507 | FLIP:3/-50 FORCED_EOD:104.2/-553 STOP:0.6/-10 TARGET:399.2/+434
+L_3c_fixed                         mean  -165.6 med  -166.9 worst   -62.5 pf 0.75 win 80.0% <=-45:20 <=-80:19 tr    515 | FLIP:3.4/-54 FORCED_EOD:104.2/-609 STOP:0.3/-5 TARGET:406.8/+504
+L_2c_up2_max4_day1000              mean  -152.2 med  -152.7 worst  -104.5 pf 0.73 win 80.0% <=-45:20 <=-80:20 tr    511 | FLIP:3/-42 FORCED_EOD:103.5/-507 STOP:0.3/-4 TARGET:403.8/+402
+L_2c_up2_max4                      mean  -142.5 med  -142.4 worst   -68.3 pf 0.74 win 80.1% <=-45:20 <=-80:19 tr    514 | FLIP:3.4/-48 FORCED_EOD:103.2/-490 STOP:0.4/-5 TARGET:406.8/+402
+v13                                mean   -13.4 med    -9.5 worst    14.7 pf 0.95 win 82.4% <=-45: 2 <=-80: 0 tr    699 | FLIP:4/-16 FORCED_EOD:119.1/-144 PANIC:6.8/-43 STOP:0.8/-3 TARGET:568.6/+193
+confirm done in 637s

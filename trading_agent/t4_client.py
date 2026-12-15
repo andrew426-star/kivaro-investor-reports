@@ -751,6 +751,67 @@ class T4Client:
         self.log(f"Submitted MARKET side={side} qty={qty}", feed=feed)
         return order["ClOrdId"]
 
+    @staticmethod
+    def price_msg(feed: MarketFeed, px: float) -> dict:
+        """A market price as a T4 Price message, in T4 price units (the inverse of scale_price)."""
+        div = feed.aggregator.pscale or feed.spec.price_divisor or 1.0
+        return {"value": f"{px * div:.6f}".rstrip("0").rstrip(".")}
+
+    async def submit_limit(self, side: str, qty: int, price: float, tag: str = "TJ-TGT",
+                           feed: Optional[MarketFeed] = None):
+        """A resting day limit order (the agent's profit target). Returns its ClOrdId, or None if not sent."""
+        feed = feed or self.feeds[0]
+        if self.config.dry_run:
+            self.log(f"DRY RUN limit {side} qty={qty} @ {price} tag={tag}", "warn", feed=feed)
+            return None
+        if self.status != "live" or not self.account_id or not feed.market_id:
+            self.log("submit_limit: not ready", "err", feed=feed)
+            return None
+        order = {
+            "buySell": 1 if side.lower() in ("long", "buy") else 2,
+            "priceType": 1,  # LIMIT
+            "timeType": 0,   # day order: never left working past the trading day
+            "volume": {"value": str(qty)},
+            "limitPrice": self.price_msg(feed, price),
+            "tag": tag,
+            "ClOrdId": str(uuid.uuid4()),
+        }
+        await self._send({
+            "orderSubmit": {
+                "accountId": self.account_id,
+                "marketId": feed.market_id,
+                "orderLink": 0,
+                "manualOrderIndicator": True,
+                "orders": [order],
+            }
+        })
+        self.log(f"Submitted LIMIT side={side} qty={qty} @ {price} tag={tag}", feed=feed)
+        return order["ClOrdId"]
+
+    async def pull_order(self, unique_id: str, feed: Optional[MarketFeed] = None):
+        """Cancel a working order by its T4 uniqueId."""
+        feed = feed or self.feeds[0]
+        if self.config.dry_run or not unique_id:
+            return
+        await self._send({
+            "orderPull": {
+                "accountId": self.account_id,
+                "marketId": feed.market_id,
+                "manualOrderIndicator": True,
+                "pulls": [{"uniqueId": unique_id}],
+            }
+        })
+        self.log(f"Pulled order {unique_id}", feed=feed)
+
+    def order_by_clordid(self, cl_ord_id: Optional[str]) -> Optional[dict]:
+        """The latest T4 update for the order we submitted with this ClOrdId, once T4 has reported it."""
+        if not cl_ord_id:
+            return None
+        for o in self.raw_orders.values():
+            if cl_ord_id in (o.get("ClOrdId"), o.get("tagClOrdId")):
+                return o
+        return None
+
     async def flatten(self):
         if self.config.dry_run:
             self.log(f"DRY RUN flatten net={self.net}", "warn")
@@ -835,4 +896,14 @@ class MarketView:
 
     async def submit_market(self, side: str, qty: int, tag: str = "TJ-ENTRY"):
         return await self.client.submit_market(side, qty, tag=tag, feed=self.feed)
+
+    async def submit_limit(self, side: str, qty: int, price: float, tag: str = "TJ-TGT"):
+        return await self.client.submit_limit(side, qty, price, tag=tag, feed=self.feed)
+
+    async def pull_order(self, unique_id: str):
+        return await self.client.pull_order(unique_id, feed=self.feed)
+
+    def order_by_clordid(self, cl_ord_id: Optional[str]) -> Optional[dict]:
+        o = self.client.order_by_clordid(cl_ord_id)
+        return o if o is not None and self.feed.matches(o.get("marketId"), o.get("contractId")) else None
 

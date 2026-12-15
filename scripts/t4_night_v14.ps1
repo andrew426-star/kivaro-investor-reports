@@ -60,14 +60,16 @@ $argList = @(
     '--orders-out', "results/live_orders_v14_t4_$f.jsonl", '--state-file', "results/live_state_v14_t4_$f.pkl",
     '--log-out', "results/t4_live_v14_$f.log",
     '--t4-journal-out', "results/t4_journal_v14_$runStamp.jsonl", '--t4-live-out', "results/t4_live_snapshot_v14_$runStamp.json",
-    '--contracts-fixed', '2', '--size2-prob', '0.5', '--slippage-ticks-per-side', '0',
+    '--contracts-fixed', '3', '--size2-prob', '0.5', '--slippage-ticks-per-side', '0',
     '--entry-lookback', '20', '--drag-prob', '0.1', '--remove-prob', '0.95', '--revenge-prob', '0',
     '--cut-winner-prob', '0', '--cut-winner-min', '1.0', '--cut-winner-max', '2.5',
     '--panic-prob', '0', '--panic-pain-min', '0.8', '--remove-mae-min', '0',
     '--stop-min', '40', '--stop-max', '80', '--target-min', '3', '--target-max', '6', '--drag-min', '40', '--drag-max', '80',
     '--flip-speed-pts', '20', '--flip-speed-bars', '3', '--flip-prob', '0.15', '--flip-back-prob', '0.9', '--max-flips-per-day', '6',
-    # tilt sizing: up to 2 more contracts after losses (max 4), full size once the night is down $1,500
-    '--tilt-decay', '0.7', '--tilt-loss-ref', '1000', '--tilt-size-extra', '2', '--tilt-max-contracts', '4', '--tilt-day-loss', '1500'
+    # tilt sizing: up to 3 more contracts after losses (max 6), full size once the night is down $1,500
+    '--tilt-decay', '0.7', '--tilt-loss-ref', '1000', '--tilt-size-extra', '3', '--tilt-max-contracts', '6', '--tilt-day-loss', '1500',
+    # profit targets rest at T4 as limit orders and fill inside the bar at the target, as the backtest books them
+    '--target-orders'
 )
 if ($LiveOrders) { $argList += @('--live-orders', '--flatten-orphans') }
 "[$((Get-Date).ToString('s'))] starting v14 $($Market -join '+') run on $Account until $until (orders: $(if ($LiveOrders) { 'SENT to sim' } else { 'dry-run' }))" | Add-Content $log

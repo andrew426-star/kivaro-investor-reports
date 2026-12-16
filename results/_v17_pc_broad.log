@@ -1,0 +1,22 @@
+=== combo night (avg of train/test means, seeds 1000-1009)
+stop60_120                               both   -79.9 | train   -78.2 pf 0.81 | test   -81.6 pf 0.80 win 58.2% tr   238
+rem0                                     both   -74.0 | train   -64.1 pf 0.81 | test   -83.9 pf 0.79 win 58.8% tr   251
+look10                                   both   -73.3 | train   -42.9 pf 0.89 | test  -103.7 pf 0.76 win 59.8% tr   262
+hold90                                   both   -70.6 | train   -70.2 pf 0.83 | test   -71.1 pf 0.83 win 59.7% tr   238
+T12_24                                   both   -70.0 | train   -77.3 pf 0.83 | test   -62.6 pf 0.85 win 56.5% tr   220
+stop20_40                                both   -65.1 | train   -65.5 pf 0.86 | test   -64.7 pf 0.83 win 59.8% tr   245
+widen                                    both   -62.2 | train   -74.1 pf 0.80 | test   -50.4 pf 0.87 win 59.7% tr   243
+T15_30                                   both   -61.8 | train   -66.7 pf 0.85 | test   -56.9 pf 0.86 win 54.3% tr   197
+maxtr4                                   both   -61.5 | train   -70.6 pf 0.82 | test   -52.3 pf 0.86 win 60.0% tr   236
+B                                        both   -60.9 | train   -66.4 pf 0.83 | test   -55.4 pf 0.84 win 59.4% tr   242
+drag50                                   both   -60.9 | train   -73.1 pf 0.82 | test   -48.7 pf 0.86 win 59.8% tr   243
+flip50                                   both   -59.5 | train   -63.6 pf 0.84 | test   -55.4 pf 0.86 win 59.3% tr   246
+maxtr2                                   both   -58.7 | train   -71.6 pf 0.84 | test   -45.8 pf 0.86 win 61.2% tr   197
+rem100                                   both   -58.1 | train   -71.6 pf 0.81 | test   -44.6 pf 0.86 win 60.0% tr   242
+fade_look5                               both   -54.9 | train   -64.9 pf 0.84 | test   -44.8 pf 0.93 win 60.5% tr   270
+noflip                                   both   -54.8 | train   -62.4 pf 0.85 | test   -47.1 pf 0.89 win 60.1% tr   240
+T8_16                                    both   -50.9 | train   -51.5 pf 0.88 | test   -50.4 pf 0.87 win 64.4% tr   281
+pan50                                    both   -49.6 | train   -42.6 pf 0.87 | test   -56.5 pf 0.83 win 51.5% tr   377
+cutw40                                   both   -42.9 | train   -39.6 pf 0.77 | test   -46.3 pf 0.80 win 81.7% tr   555
+fade                                     both   -38.9 | train   -54.8 pf 0.89 | test   -23.1 pf 0.94 win 58.4% tr   255
+combo done in 1496s

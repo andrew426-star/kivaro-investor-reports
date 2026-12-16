@@ -1,5 +1,0 @@
-{"night": {
- "v14_1c": {"entry_lookback": 20, "revenge_prob": 0, "panic_prob": 0, "slippage_ticks_per_side": 1},
- "v14_size1or2": {"entry_lookback": 20, "revenge_prob": 0, "panic_prob": 0, "slippage_ticks_per_side": 1, "contracts_fixed": null, "size2_prob": 0.5},
- "v14_2c": {"entry_lookback": 20, "revenge_prob": 0, "panic_prob": 0, "slippage_ticks_per_side": 1, "contracts_fixed": 2}
-}}

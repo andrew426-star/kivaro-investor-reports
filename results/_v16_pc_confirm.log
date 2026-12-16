@@ -1,0 +1,28 @@
+--- confirm night_train seeds 0-19
+T20                                mean   -95.9 med   -94.1 worst   -62.6 pf 0.81 win 48.4% <=-45:20 <=-80:16 tr    487 | FLIP:27.3/-119 FORCED_EOD:371.8/-225 STOP:0.8/-4 TARGET:87.1/+252
+L_T20_S80                          mean   -93.4 med   -92.5 worst   -50.5 pf 0.82 win 48.5% <=-45:20 <=-80:15 tr    483 | FLIP:23.9/-102 FORCED_EOD:372/-241 STOP:0.2/-2 TARGET:87/+251
+L_T10                              mean   -62.6 med   -61.9 worst   -22.9 pf 0.86 win 57.1% <=-45:17 <=-80: 3 tr    638 | FLIP:21/-74 FORCED_EOD:353.8/-268 STOP:1.3/-6 TARGET:261.9/+285
+L_S80                              mean   -51.5 med   -49.2 worst   -35.5 pf 0.74 win 76.0% <=-45:16 <=-80: 0 tr   1226 | FLIP:13.9/-27 FORCED_EOD:305.1/-166 STOP:0.2/-1 TARGET:907.1/+142
+L_S80_H9                           mean   -49.0 med   -49.8 worst   -33.0 pf 0.75 win 76.2% <=-45:14 <=-80: 0 tr   1234 | FLIP:13.6/-27 FORCED_EOD:305.1/-164 STOP:0.1/-0 TARGET:914.8/+143
+L                                  mean   -48.9 med   -47.8 worst   -33.2 pf 0.76 win 76.3% <=-45:13 <=-80: 1 tr   1231 | FLIP:13/-26 FORCED_EOD:303.1/-164 STOP:0.8/-2 TARGET:914.1/+143
+C                                  mean   -28.0 med   -27.4 worst   -15.7 pf 0.85 win 76.4% <=-45: 0 <=-80: 0 tr   1241 | FLIP:14/-27 FORCED_EOD:303/-158 STOP:0.4/-1 TARGET:923.7/+158
+v13                                mean   -13.1 med   -13.1 worst     3.8 pf 0.93 win 78.9% <=-45: 0 <=-80: 0 tr   1539 | FLIP:14.9/-21 FORCED_EOD:341.1/-139 PANIC:8.3/-18 STOP:0.8/-1 TARGET:1174.2/+166
+--- confirm night_holdout seeds 0-19
+L_T20_S80                          mean  -104.8 med  -100.5 worst   -51.2 pf 0.82 win 48.6% <=-45:20 <=-80:15 tr    338 | FLIP:13.1/-88 FORCED_EOD:245/-337 STOP:0.2/-3 TARGET:79.2/+323
+L_T10                              mean   -91.3 med   -88.1 worst   -36.3 pf 0.81 win 57.6% <=-45:18 <=-80:13 tr    478 | FLIP:14/-72 FORCED_EOD:236/-346 STOP:0.9/-5 TARGET:227.4/+333
+T20                                mean   -90.7 med   -89.4 worst   -38.5 pf 0.85 win 48.8% <=-45:19 <=-80:11 tr    340 | FLIP:13.1/-87 FORCED_EOD:245.9/-327 STOP:0.7/-6 TARGET:80/+329
+L_S80                              mean   -63.4 med   -62.5 worst   -36.7 pf 0.72 win 79.1% <=-45:18 <=-80: 2 tr    970 | FLIP:7.9/-20 FORCED_EOD:202.7/-194 STOP:0.1/-0 TARGET:759/+151
+L                                  mean   -62.5 med   -58.4 worst   -30.6 pf 0.74 win 79.3% <=-45:16 <=-80: 4 tr    976 | FLIP:9.2/-23 FORCED_EOD:201/-189 STOP:0.6/-2 TARGET:765.7/+152
+L_S80_H9                           mean   -60.5 med   -63.3 worst   -39.9 pf 0.72 win 79.3% <=-45:18 <=-80: 0 tr    972 | FLIP:8.6/-21 FORCED_EOD:201.9/-190 STOP:0.1/-0 TARGET:761.2/+151
+C                                  mean   -48.0 med   -48.2 worst   -15.1 pf 0.79 win 79.3% <=-45:12 <=-80: 0 tr    975 | FLIP:8.2/-21 FORCED_EOD:202.5/-190 STOP:0.9/-3 TARGET:763.1/+166
+v13                                mean   -42.7 med   -42.2 worst    -8.0 pf 0.81 win 80.5% <=-45: 9 <=-80: 1 tr   1251 | FLIP:11.3/-21 FORCED_EOD:234.1/-155 PANIC:13/-36 STOP:1.6/-3 TARGET:991.4/+173
+--- confirm night_test seeds 0-19
+L                                  mean   -76.5 med   -74.5 worst   -55.2 pf 0.66 win 79.5% <=-45:20 <=-80: 9 tr    508 | FLIP:3.1/-16 FORCED_EOD:105.1/-210 STOP:0.4/-2 TARGET:399.4/+152
+L_S80                              mean   -73.1 med   -72.0 worst   -56.5 pf 0.66 win 79.8% <=-45:20 <=-80: 4 tr    510 | FLIP:3.1/-16 FORCED_EOD:104.3/-210 TARGET:403/+152
+L_S80_H9                           mean   -70.4 med   -67.6 worst   -52.9 pf 0.68 win 79.9% <=-45:20 <=-80: 4 tr    511 | FLIP:3/-15 FORCED_EOD:104.3/-208 TARGET:403.2/+153
+C                                  mean   -63.9 med   -64.6 worst   -38.7 pf 0.72 win 79.5% <=-45:19 <=-80: 2 tr    509 | FLIP:3.2/-16 FORCED_EOD:104.5/-212 STOP:0.6/-3 TARGET:400.6/+167
+L_T10                              mean   -61.9 med   -56.3 worst   -29.1 pf 0.85 win 59.6% <=-45:15 <=-80: 4 tr    242 | FLIP:3.9/-36 FORCED_EOD:121/-357 STOP:0.5/-6 TARGET:117.2/+337
+L_T20_S80                          mean   -45.8 med   -52.3 worst    83.7 pf 0.87 win 52.1% <=-45:12 <=-80: 4 tr    172 | FLIP:3.4/-42 FORCED_EOD:124.2/-356 TARGET:44.2/+352
+T20                                mean   -43.7 med   -39.4 worst     8.0 pf 0.88 win 51.9% <=-45: 9 <=-80: 3 tr    171 | FLIP:3.1/-40 FORCED_EOD:124.6/-347 STOP:0.4/-6 TARGET:43/+349
+v13                                mean   -11.2 med    -8.5 worst     6.7 pf 0.95 win 82.4% <=-45: 2 <=-80: 0 tr    699 | FLIP:4/-15 FORCED_EOD:119.1/-139 PANIC:6.8/-31 STOP:0.8/-3 TARGET:568.6/+177
+confirm done in 1053s

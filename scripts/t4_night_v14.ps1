@@ -64,12 +64,11 @@ $argList = @(
     '--entry-lookback', '20', '--drag-prob', '0.1', '--remove-prob', '0.95', '--revenge-prob', '0',
     '--cut-winner-prob', '0', '--cut-winner-min', '1.0', '--cut-winner-max', '2.5',
     '--panic-prob', '0', '--panic-pain-min', '0.8', '--remove-mae-min', '0',
-    '--stop-min', '40', '--stop-max', '80', '--target-min', '3', '--target-max', '6', '--drag-min', '40', '--drag-max', '80',
+    '--stop-min', '40', '--stop-max', '80', '--target-min', '10', '--target-max', '20', '--drag-min', '40', '--drag-max', '80',
     '--flip-speed-pts', '20', '--flip-speed-bars', '3', '--flip-prob', '0.15', '--flip-back-prob', '0.9', '--max-flips-per-day', '6',
     # tilt sizing: up to 3 more contracts after losses (max 6), full size once the night is down $1,500
-    '--tilt-decay', '0.7', '--tilt-loss-ref', '1000', '--tilt-size-extra', '3', '--tilt-max-contracts', '6', '--tilt-day-loss', '1500',
-    # profit targets rest at T4 as limit orders and fill inside the bar at the target, as the backtest books them
-    '--target-orders'
+    '--tilt-decay', '0.7', '--tilt-loss-ref', '1000', '--tilt-size-extra', '3', '--tilt-max-contracts', '6', '--tilt-day-loss', '1500'
+    # profit targets of 10-20 points exit by market order at the bar close (no resting limit): tuned for net $/contract
 )
 if ($LiveOrders) { $argList += @('--live-orders', '--flatten-orphans') }
 "[$((Get-Date).ToString('s'))] starting v14 $($Market -join '+') run on $Account until $until (orders: $(if ($LiveOrders) { 'SENT to sim' } else { 'dry-run' }))" | Add-Content $log
